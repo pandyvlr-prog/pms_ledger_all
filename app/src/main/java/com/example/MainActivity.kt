@@ -523,13 +523,77 @@ class MainActivity : ComponentActivity() {
           val status = conn.responseCode
           val stream = if (status in 200..299) conn.inputStream else conn.errorStream
           val responseBody = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
-          deliverAppUpdateResult(requestId, status in 200..299, status, responseBody, "")
+          if (status in 200..299) {
+            deliverAppUpdateResult(requestId, true, status, responseBody, "")
+            return@Thread
+          }
+          if (status == 404) {
+            deliverAppUpdateResult(requestId, false, 404, responseBody, "No release published yet")
+            return@Thread
+          }
+          // Fallback for GitHub API rate limits (e.g. HTTP 403 on shared 5G CGNAT IPs)
+          val webFallback = checkGitHubReleaseViaWebRedirect(repoSlug)
+          if (webFallback != null) {
+            deliverAppUpdateResult(requestId, webFallback.first, webFallback.second, webFallback.third, if (webFallback.first) "" else "No release published yet")
+          } else {
+            deliverAppUpdateResult(requestId, false, status, responseBody, "HTTP $status")
+          }
         } catch (e: Exception) {
-          deliverAppUpdateResult(requestId, false, 0, "", e.message ?: "Network error")
+          val webFallback = runCatching { checkGitHubReleaseViaWebRedirect(repoSlug) }.getOrNull()
+          if (webFallback != null && webFallback.first) {
+            deliverAppUpdateResult(requestId, true, 200, webFallback.third, "")
+          } else {
+            deliverAppUpdateResult(requestId, false, 0, "", e.message ?: "Network error")
+          }
         } finally {
           conn?.disconnect()
         }
       }.start()
+    }
+  }
+
+  private fun checkGitHubReleaseViaWebRedirect(repoSlug: String): Triple<Boolean, Int, String>? {
+    var webConn: HttpURLConnection? = null
+    return try {
+      val webUrl = URL("https://github.com/$repoSlug/releases/latest")
+      webConn = (webUrl.openConnection() as HttpURLConnection).apply {
+        requestMethod = "GET"
+        instanceFollowRedirects = false
+        connectTimeout = 10000
+        readTimeout = 10000
+        setRequestProperty("User-Agent", "PMS-Ledger-Android/${BuildConfig.VERSION_NAME}")
+      }
+      val code = webConn.responseCode
+      val location = webConn.getHeaderField("Location").orEmpty()
+      val tagMarker = "/releases/tag/"
+      val tagIdx = location.indexOf(tagMarker)
+      if (code in 300..399 && tagIdx >= 0) {
+        val tag = location.substring(tagIdx + tagMarker.length).substringBefore('?').substringBefore('#').trim()
+        if (tag.isNotEmpty()) {
+          val apkName = "PMS-Ledger-$tag.apk"
+          val apkUrl = "https://github.com/$repoSlug/releases/download/$tag/$apkName"
+          val assetObj = JSONObject().apply {
+            put("name", apkName)
+            put("browser_download_url", apkUrl)
+          }
+          val synthetic = JSONObject().apply {
+            put("tag_name", tag)
+            put("name", "PMS Ledger $tag")
+            put("body", "New PMS Ledger update ($tag) is ready to install.")
+            put("html_url", location)
+            put("assets", org.json.JSONArray().put(assetObj))
+          }.toString()
+          Triple(true, 200, synthetic)
+        } else null
+      } else if (code in 300..399 && location.endsWith("/releases")) {
+        Triple(false, 404, "")
+      } else {
+        null
+      }
+    } catch (_: Exception) {
+      null
+    } finally {
+      webConn?.disconnect()
     }
   }
 

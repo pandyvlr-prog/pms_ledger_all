@@ -11631,12 +11631,13 @@
       if (!silent) renderUpdateSettingsUi('Checking GitHub Releases...');
 
       const res = await fetchLatestGitHubRelease(repo);
-      if (!silent && btn) { btn.disabled = false; btn.textContent = 'Check Update'; }
+      if (!silent && btn) { btn.disabled = false; btn.textContent = 'Check Now'; }
 
       if (!res || !res.ok) {
+        const errDetail = (res && res.error) || (res && res.status ? `HTTP ${res.status}` : 'Network error');
         const msg = res && res.status === 404
           ? 'No GitHub Release published yet in ' + repo
-          : `Could not check updates (${(res && res.error) || 'Network error'})`;
+          : `Could not check updates (${errDetail})`;
         if (!silent) {
           renderUpdateSettingsUi(msg);
           showToast(msg);
