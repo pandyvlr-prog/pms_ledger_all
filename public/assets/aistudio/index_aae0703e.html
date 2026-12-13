@@ -5045,11 +5045,11 @@
               Connected GitHub repository. Whenever you publish a new Release APK here, all phones get an automatic update popup.
             </div>
             <div style="display:flex;gap:6px;">
-              <input id="setUpdateRepo" type="text" autocomplete="off" spellcheck="false" placeholder="pandyvlr-prog/pms_ledger" style="flex:1;height:38px;padding:0 10px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;font-size:12.5px;font-weight:700;color:var(--slate-900);min-width:0;" />
+              <input id="setUpdateRepo" type="text" autocomplete="off" spellcheck="false" placeholder="pandyvlr-prog/pms_ledger_all" style="flex:1;height:38px;padding:0 10px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;font-size:12.5px;font-weight:700;color:var(--slate-900);min-width:0;" />
               <button class="btn-sm btn-primary" type="button" style="height:38px;padding:0 14px;" onclick="saveUpdateRepoSetting()">Save</button>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
-              <span id="updateStatusText" style="font-size:11.5px;color:var(--slate-600);font-weight:700;flex:1;min-width:0;">Connected to pandyvlr-prog/pms_ledger</span>
+              <span id="updateStatusText" style="font-size:11.5px;color:var(--slate-600);font-weight:700;flex:1;min-width:0;">Connected to pandyvlr-prog/pms_ledger_all</span>
               <button class="btn-sm btn-emerald" type="button" id="checkUpdateBtn" style="height:34px;padding:0 14px;white-space:nowrap;" onclick="checkAppUpdate({ silent: false })">Check Now</button>
             </div>
           </div>
@@ -11480,7 +11480,7 @@
     // GITHUB RELEASES IN-APP UPDATE ALERT (OPTION 2 — PLAY-POLICY SAFE BROWSER DOWNLOAD)
     const UPDATE_REPO_LS_KEY = 'pms_update_repo_v1';
     const UPDATE_DISMISSED_LS_KEY = 'pms_update_dismissed_tag_v1';
-    const DEFAULT_UPDATE_REPO = 'pandyvlr-prog/pms_ledger';
+    const DEFAULT_UPDATE_REPO = 'pandyvlr-prog/pms_ledger_all';
     const FALLBACK_APP_VERSION = '1.0';
     let _pendingAppUpdate = null;
     const _appUpdatePendingResolvers = {};
@@ -11520,7 +11520,9 @@
       let stored = '';
       try { stored = localStorage.getItem(UPDATE_REPO_LS_KEY) || ''; } catch (e) {}
       if (!stored && state.settings && state.settings.updateRepo) stored = state.settings.updateRepo;
-      return normalizeGitHubRepoSlug(stored) || DEFAULT_UPDATE_REPO;
+      const norm = normalizeGitHubRepoSlug(stored);
+      if (!norm || norm === 'pandyvlr-prog/pms_ledger') return DEFAULT_UPDATE_REPO;
+      return norm;
     }
 
     function compareSemver(latestRaw, currentRaw) {
