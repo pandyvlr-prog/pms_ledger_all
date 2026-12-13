@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/assets/aistudio/index_aae0703e.html"
+    }
+  ]
+}

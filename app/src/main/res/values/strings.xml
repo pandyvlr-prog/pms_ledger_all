@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">PMS Ledger</string>
+    <string name="webview_title">PMS Ledger</string>
+    <string name="saved_to_downloads">Saved to Downloads: %1$s</string>
+    <string name="save_failed">Could not save file</string>
+    <string name="print_job_name">PMS Ledger Document</string>
+    <string name="share_bill_title">Share WhatsApp Bill Card</string>
+    <string name="notif_channel_reminders_name">Smart Reminders</string>
+    <string name="notif_channel_reminders_desc">Chit Needed alerts and Payment Promise reminders from PMS Ledger</string>
+    <string name="notif_action_done">Done</string>
+    <string name="notif_action_snooze">Snooze</string>
+    <string name="notif_summary_title">PMS Ledger Smart Reminders</string>
+    <string name="notif_summary_text">%1$d pending reminder(s) remaining</string>
+    <string name="notif_permission_denied">Enable notifications in Android Settings to receive Smart Reminders</string>
+</resources>

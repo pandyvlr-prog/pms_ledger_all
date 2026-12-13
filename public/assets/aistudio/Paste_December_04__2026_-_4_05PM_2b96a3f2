@@ -1,0 +1,1810 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PMS Ledger — WhatsApp Bill Card Generator</title>
+  <style>
+    :root {
+      --bg-cream: #FBF8EE;
+      --surface-ivory: #FFFDF8;
+      --border-warm: #E5DFCA;
+      --forest-green: #0D5C3E;
+      --forest-dark: #08422C;
+      --forest-tint: #ECFDF5;
+      --cream-header: #FDF8E2;
+      --cream-sub: #FDF3C7;
+      --vivid-yellow: #FFE600;
+      --royal-blue: #14218C;
+      --check-blue: #1D4ED8;
+      --slate-900: #0F172A;
+      --slate-600: #475569;
+      --rose: #E11D48;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px 12px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
+      background: var(--bg-cream);
+      color: var(--slate-900);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* HEADER BAR */
+    .top-header {
+      background: linear-gradient(135deg, #FBF6E2 0%, #EEF7EC 100%);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .top-header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--forest-green);
+      line-height: 1.2;
+    }
+
+    .top-header p {
+      margin: 3px 0 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+
+    .badge-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--forest-green);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 3 ONE-TAP PRESETS */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .presets-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preset-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-warm);
+      background: var(--surface-ivory);
+      color: var(--slate-900);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:active {
+      transform: scale(0.99);
+    }
+
+    .preset-btn.active {
+      border-color: var(--forest-green);
+      background: var(--forest-tint);
+      color: var(--forest-dark);
+      box-shadow: 0 3px 10px rgba(13, 92, 62, 0.12);
+    }
+
+    .preset-amt {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--cream-sub);
+      color: var(--royal-blue);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* MAIN WORKSPACE SPLIT */
+    .workspace {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* =================================================================
+       1. LIVE WHATSAPP BILL CARD DESIGN
+       ================================================================= */
+    .wa-card-wrapper {
+      width: 100%;
+      max-width: 420px;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 14px;
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Top standalone dark forest green rounded pill banner */
+    .month-pill-banner {
+      background: var(--forest-green);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 16px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(13, 92, 62, 0.18);
+    }
+
+    .month-pill-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+    }
+
+    .family-combine-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(253, 243, 199, 0.6);
+      color: var(--cream-sub);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Main white card container with 3px #0D5C3E border */
+    .due-card-box {
+      margin-top: 12px;
+      background: #FFFFFF;
+      border: 3px solid var(--forest-green);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .due-header-bar {
+      background: var(--forest-green);
+      color: #FFFFFF;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 9px 12px;
+      letter-spacing: 0.2px;
+    }
+
+    table.due-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    table.due-table th {
+      background: var(--cream-header);
+      color: var(--slate-900);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 9px 4px;
+      border-right: 1.5px solid #CBD5E1;
+      border-bottom: 1.5px solid #CBD5E1;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    table.due-table th:last-child {
+      border-right: none;
+    }
+
+    table.due-table td {
+      background: #FFFFFF;
+      color: var(--slate-900);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 4px;
+      border-right: 1.5px solid #E2E8F0;
+      border-bottom: 1.5px solid #E2E8F0;
+      text-align: center;
+      vertical-align: middle;
+      line-height: 1.25;
+      word-wrap: break-word;
+    }
+
+    table.due-table td:last-child {
+      border-right: none;
+    }
+
+    .taken-check {
+      color: var(--check-blue);
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .member-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--forest-tint);
+      border: 1px solid #A7F3D0;
+      color: var(--forest-dark);
+      font-size: 9.5px;
+      font-weight: 800;
+    }
+
+    .scheme-line1 {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .scheme-dur-badge {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E40AF;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .amt-right {
+      text-align: right !important;
+      padding-right: 8px !important;
+      font-weight: 800 !important;
+    }
+
+    /* Cream/gold summary bar (#FDF3C7) at bottom of chit table */
+    .chit-summary-bar {
+      background: var(--cream-sub);
+      padding: 9px 12px;
+      text-align: right;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--royal-blue);
+    }
+
+    /* Conditional Loan, Principal & Discount section */
+    .loan-section {
+      border-top: 2px solid var(--forest-green);
+      background: #FFFFFF;
+    }
+
+    .loan-sec-head {
+      background: var(--cream-header);
+      color: var(--forest-dark);
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .calc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom: 1px solid #F1F5F9;
+      color: var(--slate-900);
+    }
+
+    .calc-row:last-child {
+      border-bottom: none;
+    }
+
+    .calc-row.total-payable-row {
+      background: var(--cream-sub);
+      color: var(--royal-blue);
+      font-size: 13.5px;
+      font-weight: 900;
+      border-top: 1.5px solid #E2E8F0;
+    }
+
+    /* Conditional Chit Taken (Payout) Settlement section */
+    .gt-section {
+      border-top: 2px solid var(--forest-green);
+      background: var(--forest-tint);
+    }
+
+    .gt-sec-head {
+      background: var(--forest-green);
+      color: #FFFFFF;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gt-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--forest-dark);
+      border-bottom: 1px dashed #A7F3D0;
+    }
+
+    .gt-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      background: #D1FAE5;
+      color: var(--forest-dark);
+      font-size: 12.5px;
+      font-weight: 900;
+      border-bottom: 1px solid #A7F3D0;
+    }
+
+    .gt-deduct-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      background: #FFF1F2;
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Bottom detached yellow card (#FFE600, 3px #0D5C3E border) */
+    .net-yellow-card {
+      position: relative;
+      margin-top: 24px;
+      background: var(--vivid-yellow);
+      border: 3px solid var(--forest-green);
+      border-radius: 20px;
+      padding: 24px 14px 16px;
+      text-align: center;
+    }
+
+    .net-pill-badge {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--forest-green);
+      color: #FFFFFF;
+      padding: 5px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .net-big-amount {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--royal-blue);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .net-status-sub {
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+
+    /* ACTION BUTTONS */
+    .actions-box {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .actions-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-forest {
+      background: var(--forest-green);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(13, 92, 62, 0.25);
+    }
+
+    .btn-blue {
+      background: var(--check-blue);
+      color: #FFFFFF;
+    }
+
+    .btn-ivory {
+      background: var(--surface-ivory);
+      color: var(--slate-900);
+      border: 1.5px solid var(--border-warm);
+    }
+
+    .btn-sm-add {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: none;
+      background: var(--forest-green);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sm-del {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid #FECDD3;
+      background: #FFF1F2;
+      color: var(--rose);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* CONTROLS PANEL */
+    .controls-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ctrl-card {
+      background: var(--surface-ivory);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ctrl-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--forest-green);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.75fr 1.05fr;
+      gap: 7px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--slate-600);
+    }
+
+    .field input,
+    .field select {
+      height: 35px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-warm);
+      background: #FFFFFF;
+      color: var(--slate-900);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .family-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fam-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-warm);
+      background: var(--bg-cream);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .fam-pill input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--forest-green);
+    }
+
+    .taken-toggles {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .taken-row-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .taken-row-ctrl label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: var(--check-blue);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .taken-row-ctrl input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--check-blue);
+    }
+
+    .gt-editor-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* MODAL FOR HD PNG PREVIEW */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 430px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--surface-ivory);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.35);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--forest-green);
+    }
+
+    .fallback-note {
+      background: var(--forest-tint);
+      border: 1px solid #A7F3D0;
+      color: var(--forest-dark);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .modal-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 2px solid var(--forest-green);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--slate-900);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- TOP BAR -->
+    <header class="top-header">
+      <div>
+        <h1>PMS Ledger — WhatsApp Bill Card Generator</h1>
+        <p>Live HD Image Statement • Family Combine, Loans &amp; Multi-Chit Payout Settlement</p>
+      </div>
+      <span class="badge-chip">2x HD PNG</span>
+    </header>
+
+    <!-- 3 ONE-TAP PRESETS -->
+    <section class="presets-grid">
+      <button type="button" class="preset-btn active" data-preset="1">
+        <span>1. Reference Card (₹20,000)</span>
+        <span class="preset-amt">₹20,000</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="2">
+        <span>2. Family + Loan + Prin − Disc</span>
+        <span class="preset-amt">₹30,400</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="3">
+        <span>3. Multi-Chit Taken (Net Payout)</span>
+        <span class="preset-amt">Net ₹94,000</span>
+      </button>
+    </section>
+
+    <!-- MAIN SPLIT WORKSPACE -->
+    <div class="workspace">
+      <!-- LEFT: LIVE WHATSAPP BILL CARD + ACTION BUTTONS -->
+      <div class="preview-column">
+        <div class="wa-card-wrapper">
+          <!-- Standalone Dark Forest Green Month Pill Banner -->
+          <div class="month-pill-banner">
+            <div class="month-pill-title" id="cardMonthTitle">December 2026</div>
+            <div class="family-combine-pill" id="cardFamilyPill" style="display:none;"></div>
+          </div>
+
+          <!-- Main White Card with 3px #0D5C3E Border -->
+          <div class="due-card-box">
+            <div class="due-header-bar">Due Details</div>
+            <table class="due-table">
+              <thead>
+                <tr>
+                  <th style="width:11%;">Sl.No.</th>
+                  <th style="width:8%;">✓</th>
+                  <th style="width:24%;">Group<br>Month</th>
+                  <th style="width:24%;">Scheme</th>
+                  <th style="width:13%;">Month<br>Due</th>
+                  <th style="width:20%;">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="cardTableBody"></tbody>
+            </table>
+            <div class="chit-summary-bar" id="cardChitSubtotal">Total Amount ₹20,000</div>
+
+            <!-- Conditional Loan, Principal & Discount Section -->
+            <div class="loan-section" id="cardLoanSection" style="display:none;">
+              <div class="loan-sec-head">Loan, Principal &amp; Discount</div>
+              <div class="calc-row" id="rowLoanAmount" style="display:none;">
+                <span>Loan Amount</span>
+                <strong id="valLoanAmount">₹1,00,000</strong>
+              </div>
+              <div class="calc-row" id="rowLoanInterest" style="display:none;">
+                <span>Interest</span>
+                <strong id="valLoanInterest">+ ₹1,500</strong>
+              </div>
+              <div class="calc-row" id="rowPrincipalPaid" style="display:none;">
+                <span>Principal Paid</span>
+                <strong id="valPrincipalPaid">+ ₹5,000</strong>
+              </div>
+              <div class="calc-row" id="rowDiscount" style="display:none;">
+                <span style="color:var(--forest-green);">Discount</span>
+                <strong style="color:var(--forest-green);" id="valDiscount">- ₹500</strong>
+              </div>
+              <div class="calc-row total-payable-row">
+                <span>Total Payable</span>
+                <span id="valTotalPayable">₹26,000</span>
+              </div>
+            </div>
+
+            <!-- Conditional Chit Taken (Payout) Settlement Section -->
+            <div class="gt-section" id="cardGtSection" style="display:none;">
+              <div class="gt-sec-head">
+                <span>Chit Taken (Payout) Settlement</span>
+                <span id="gtCountPill">2 Chits</span>
+              </div>
+              <div id="cardGtList"></div>
+              <div class="gt-total-row">
+                <span>Total Chit Taken Payout</span>
+                <span id="valTotalGtPayout">₹1,20,000</span>
+              </div>
+              <div class="gt-deduct-row">
+                <span>Less: Total Payable</span>
+                <span id="valLessPayable">- ₹26,000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Detached Yellow Card (#FFE600, 3px #0D5C3E Border) -->
+          <div class="net-yellow-card">
+            <div class="net-pill-badge">Net Total Amount</div>
+            <div class="net-big-amount" id="cardNetAmount">₹20,000</div>
+            <div class="net-status-sub" id="cardNetSubLabel" style="display:none;"></div>
+          </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="actions-box">
+          <button type="button" class="btn btn-forest" id="btnShareWaImage">
+            📲 Share Image to WhatsApp
+          </button>
+          <div class="actions-row-2">
+            <button type="button" class="btn btn-ivory" id="btnPreviewPng">
+              🖼️ Preview HD PNG
+            </button>
+            <button type="button" class="btn btn-blue" id="btnDownloadPng">
+              ⬇️ Download PNG
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: INTERACTIVE CONTROL PANEL -->
+      <div class="controls-column">
+        <!-- 1. Billing Month & Year -->
+        <div class="ctrl-card">
+          <div class="ctrl-title"><span>1. Billing Month &amp; Year</span></div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="selBillMonth">Billing Month</label>
+              <select id="selBillMonth">
+                <option value="January">January</option>
+                <option value="February">February</option>
+                <option value="March">March</option>
+                <option value="April">April</option>
+                <option value="May">May</option>
+                <option value="June">June</option>
+                <option value="July">July</option>
+                <option value="August">August</option>
+                <option value="September">September</option>
+                <option value="October">October</option>
+                <option value="November">November</option>
+                <option value="December" selected>December</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="selBillYear">Billing Year</label>
+              <select id="selBillYear">
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+                <option value="2027">2027</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Family Member Checkboxes -->
+        <div class="ctrl-card">
+          <div class="ctrl-title"><span>2. Family Member Combine</span></div>
+          <div class="family-pills">
+            <label class="fam-pill">
+              <input type="checkbox" id="chkAnitha" checked />
+              <span>ANITHA (Primary)</span>
+            </label>
+            <label class="fam-pill">
+              <input type="checkbox" id="chkAmma" />
+              <span>AMMA</span>
+            </label>
+            <label class="fam-pill">
+              <input type="checkbox" id="chkThambi" />
+              <span>THAMBI</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. Toggleable "✓" (Chit Already Taken) Checkboxes -->
+        <div class="ctrl-card">
+          <div class="ctrl-title"><span>3. Chit Rows &amp; "✓" Already Taken Status</span></div>
+          <div class="taken-toggles" id="takenTogglesList"></div>
+        </div>
+
+        <!-- 4. Loan, Principal & Discount -->
+        <div class="ctrl-card">
+          <div class="ctrl-title"><span>4. Loan Principal, Interest &amp; Discount</span></div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="inpLoanAmount">Loan Principal (₹)</label>
+              <input type="number" id="inpLoanAmount" value="0" min="0" />
+            </div>
+            <div class="field">
+              <label for="inpLoanInterest">Monthly Interest / EMI (₹)</label>
+              <input type="number" id="inpLoanInterest" value="0" min="0" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="inpPrincipalPaid">Principal Paid (₹)</label>
+              <input type="number" id="inpPrincipalPaid" value="0" min="0" />
+            </div>
+            <div class="field">
+              <label for="inpDiscount">Discount (₹)</label>
+              <input type="number" id="inpDiscount" value="0" min="0" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Multi-Chit Taken Manager -->
+        <div class="ctrl-card">
+          <div class="ctrl-title">
+            <span>5. Chit Taken (Payout) Settlement</span>
+            <button type="button" class="btn-sm-add" id="btnAddGt">+ Add Chit Taken</button>
+          </div>
+          <div id="gtEditorContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HD PNG PREVIEW MODAL -->
+  <div class="modal-backdrop" id="pngModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>2x HD PNG WhatsApp Bill Card</h3>
+        <button type="button" class="btn btn-ivory" style="height:30px;padding:0 10px;" data-close-modal="pngModal">✕</button>
+      </div>
+      <div class="fallback-note" id="modalNotice" style="display:none;"></div>
+      <img id="pngPreviewImg" alt="PMS Ledger WhatsApp Bill Card HD PNG" />
+      <button type="button" class="btn btn-blue" id="btnModalDownload">⬇️ Download PNG</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // OFFICIAL HARDCODED 12M & 20M PAYOUT CHARTS
+      const PAYOUT_CHARTS = {
+        12: {
+          25000:  [20000, 20250, 20500, 21000, 21500, 22000, 22500, 23250, 23750, 24250, 24750, 25000],
+          50000:  [40000, 40500, 41000, 42000, 43000, 44000, 45000, 46500, 47500, 48500, 49500, 50000],
+          100000: [80000, 81000, 82000, 84000, 86000, 88000, 90000, 93000, 95000, 97000, 99000, 100000],
+          200000: [160000, 162000, 164000, 168000, 172000, 176000, 180000, 186000, 190000, 194000, 198000, 200000],
+          300000: [240000, 243000, 246000, 252000, 258000, 264000, 270000, 279000, 285000, 291000, 297000, 300000],
+          400000: [320000, 324000, 328000, 336000, 344000, 352000, 360000, 372000, 380000, 388000, 396000, 400000],
+          500000: [400000, 405000, 410000, 420000, 430000, 440000, 450000, 465000, 475000, 485000, 495000, 500000]
+        },
+        20: {
+          100000: [73000, 74000, 76000, 78000, 79000, 80000, 81500, 83000, 84000, 85000, 86500, 87500, 89000, 90000, 91500, 93000, 95000, 96000, 98000, 100000],
+          200000: [146000, 148000, 152000, 156000, 158000, 160000, 163000, 166000, 168000, 170000, 173000, 175000, 178000, 180000, 183000, 186000, 190000, 192000, 196000, 200000],
+          300000: [219000, 222000, 228000, 234000, 237000, 240000, 244500, 249000, 252000, 255000, 259500, 262000, 267000, 270000, 274500, 279000, 285000, 288000, 294000, 300000],
+          400000: [292000, 296000, 304000, 312000, 316000, 320000, 326000, 332000, 336000, 340000, 346000, 350000, 356000, 360000, 366000, 372000, 380000, 384000, 392000, 400000],
+          500000: [365000, 370000, 380000, 390000, 395000, 400000, 407500, 415000, 420000, 425000, 432500, 437500, 445000, 450000, 457500, 465000, 475000, 480000, 490000, 500000]
+        }
+      };
+
+      const MEMBER_CHITS = [
+        { id: 'c_anitha_1', member: 'ANITHA', group: 'January 2026', schemeVal: 100000, dur: 12, due: 12, amount: 8000, taken: true },
+        { id: 'c_anitha_2', member: 'ANITHA', group: 'January 2026', schemeVal: 50000,  dur: 12, due: 12, amount: 4000, taken: true },
+        { id: 'c_anitha_3', member: 'ANITHA', group: 'April 2026',   schemeVal: 100000, dur: 12, due: 9,  amount: 8000, taken: false },
+        { id: 'c_amma_1',   member: 'AMMA',   group: 'April 2026',   schemeVal: 50000,  dur: 12, due: 9,  amount: 4000, taken: false },
+        { id: 'c_thambi_1', member: 'THAMBI', group: 'January 2026', schemeVal: 100000, dur: 20, due: 12, amount: 4400, taken: false }
+      ];
+
+      let gtSettlementList = [];
+
+      function fmtINR(num) {
+        const val = Math.round(Number(num) || 0);
+        return (val < 0 ? '-₹' : '₹') + Math.abs(val).toLocaleString('en-IN');
+      }
+
+      function fmtSchemeCompact(val) {
+        const v = Number(val) || 0;
+        if (v >= 100000) {
+          const l = v / 100000;
+          return '₹' + (Number.isInteger(l) ? l : l.toFixed(1)) + ' Lakh';
+        }
+        return '₹' + v.toLocaleString('en-IN');
+      }
+
+      function getAutoPayout(dur, schemeVal, monthNum) {
+        const table = PAYOUT_CHARTS[dur] && PAYOUT_CHARTS[dur][schemeVal];
+        if (!table) return 0;
+        const idx = Math.max(1, Math.min(dur, Number(monthNum) || 1)) - 1;
+        return table[idx] || 0;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toastEl');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2300);
+      }
+
+      function getFilteredChitRows() {
+        const hasAnitha = document.getElementById('chkAnitha').checked;
+        const hasAmma = document.getElementById('chkAmma').checked;
+        const hasThambi = document.getElementById('chkThambi').checked;
+        const isCombined = (hasAnitha && (hasAmma || hasThambi)) || (!hasAnitha && (hasAmma || hasThambi));
+
+        return MEMBER_CHITS.filter(function (c) {
+          if (c.member === 'ANITHA') return hasAnitha;
+          if (c.member === 'AMMA') return hasAmma;
+          if (c.member === 'THAMBI') return hasThambi;
+          return false;
+        }).map(function (c) {
+          return {
+            id: c.id,
+            member: c.member,
+            showMemberTag: isCombined,
+            group: c.group,
+            schemeVal: c.schemeVal,
+            dur: c.dur,
+            due: c.due,
+            amount: c.amount,
+            taken: c.taken
+          };
+        });
+      }
+
+      function getStatementModel() {
+        const billMonth = document.getElementById('selBillMonth').value;
+        const billYear = document.getElementById('selBillYear').value;
+        const rows = getFilteredChitRows();
+        const chitSubtotal = rows.reduce(function (sum, r) { return sum + r.amount; }, 0);
+
+        const loanAmount = Math.max(0, Number(document.getElementById('inpLoanAmount').value) || 0);
+        const loanInterest = Math.max(0, Number(document.getElementById('inpLoanInterest').value) || 0);
+        const principalPaid = Math.max(0, Number(document.getElementById('inpPrincipalPaid').value) || 0);
+        const discount = Math.max(0, Number(document.getElementById('inpDiscount').value) || 0);
+
+        const hasLoanSection = loanAmount > 0 || loanInterest > 0 || principalPaid > 0 || discount > 0;
+        const totalPayable = Math.max(0, chitSubtotal + loanInterest + principalPaid - discount);
+
+        const totalGtPayout = gtSettlementList.reduce(function (sum, g) { return sum + (Number(g.payout) || 0); }, 0);
+        const hasGtSection = gtSettlementList.length > 0;
+
+        // If chit taken payout exists: payout - totalPayable (positive = net payout to customer, negative = balance due from customer)
+        const netSettlement = hasGtSection ? (totalGtPayout - totalPayable) : totalPayable;
+
+        const members = [];
+        if (document.getElementById('chkAnitha').checked) members.push('ANITHA');
+        if (document.getElementById('chkAmma').checked) members.push('AMMA');
+        if (document.getElementById('chkThambi').checked) members.push('THAMBI');
+
+        return {
+          title: billMonth + ' ' + billYear,
+          familySummary: members.length > 1 ? members.join(' + ') : '',
+          rows: rows,
+          chitSubtotal: chitSubtotal,
+          loanAmount: loanAmount,
+          loanInterest: loanInterest,
+          principalPaid: principalPaid,
+          discount: discount,
+          hasLoanSection: hasLoanSection,
+          totalPayable: totalPayable,
+          gtList: gtSettlementList,
+          totalGtPayout: totalGtPayout,
+          hasGtSection: hasGtSection,
+          netSettlement: netSettlement
+        };
+      }
+
+      function renderTakenToggles() {
+        const rows = getFilteredChitRows();
+        const box = document.getElementById('takenTogglesList');
+        if (!rows.length) {
+          box.innerHTML = '<div style="font-size:11.5px;color:var(--slate-600);">Select at least one family member above.</div>';
+          return;
+        }
+        box.innerHTML = rows.map(function (r, idx) {
+          return (
+            '<div class="taken-row-ctrl">' +
+              '<span><strong>#' + (idx + 1) + '</strong> ' + r.member + ' • ' + r.group + ' (' + fmtSchemeCompact(r.schemeVal) + ' • ' + r.dur + 'M)</span>' +
+              '<label><input type="checkbox" data-toggle-taken="' + r.id + '" ' + (r.taken ? 'checked' : '') + ' /> ✓ Taken</label>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderGtEditor() {
+        const box = document.getElementById('gtEditorContainer');
+        if (!gtSettlementList.length) {
+          box.innerHTML = '<div style="font-size:11.5px;color:var(--slate-600);font-weight:600;">No chits taken this month. Click <strong>+ Add Chit Taken</strong> to add 1, 2, or more chits.</div>';
+          return;
+        }
+        const groupOptions = ['January 2026', 'April 2026', 'July 2026', 'October 2026', 'December 2026'];
+        const schemeOptions = [
+          { val: 25000, label: '₹25,000 (25K)' },
+          { val: 50000, label: '₹50,000 (50K)' },
+          { val: 100000, label: '₹1 Lakh (1L)' },
+          { val: 200000, label: '₹2 Lakh (2L)' },
+          { val: 300000, label: '₹3 Lakh (3L)' },
+          { val: 400000, label: '₹4 Lakh (4L)' },
+          { val: 500000, label: '₹5 Lakh (5L)' }
+        ];
+
+        box.innerHTML = gtSettlementList.map(function (g, idx) {
+          const validSchemes = g.dur === 20
+            ? schemeOptions.filter(function (s) { return s.val >= 100000; })
+            : schemeOptions;
+          const shortCode = g.group.slice(0, 3).toUpperCase() + ' ' + g.group.slice(-4);
+          return (
+            '<div class="gt-editor-box" data-gt-index="' + idx + '">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+                '<strong style="font-size:11.5px;color:var(--forest-green);">#' + (idx + 1) + ' ' + shortCode + ' • ' + fmtSchemeCompact(g.schemeVal) + ' (' + g.dur + 'M) M' + g.takenMonth + '</strong>' +
+                '<button type="button" class="btn-sm-del" data-remove-gt="' + idx + '">Remove</button>' +
+              '</div>' +
+              '<div class="grid-3">' +
+                '<div class="field"><label>Group Month</label>' +
+                  '<select data-gt-prop="group">' +
+                    groupOptions.map(function (m) { return '<option value="' + m + '" ' + (g.group === m ? 'selected' : '') + '>' + m + '</option>'; }).join('') +
+                  '</select>' +
+                '</div>' +
+                '<div class="field"><label>Duration</label>' +
+                  '<select data-gt-prop="dur">' +
+                    '<option value="12" ' + (g.dur === 12 ? 'selected' : '') + '>12M</option>' +
+                    '<option value="20" ' + (g.dur === 20 ? 'selected' : '') + '>20M</option>' +
+                  '</select>' +
+                '</div>' +
+                '<div class="field"><label>Scheme Value</label>' +
+                  '<select data-gt-prop="schemeVal">' +
+                    validSchemes.map(function (s) { return '<option value="' + s.val + '" ' + (g.schemeVal === s.val ? 'selected' : '') + '>' + s.label + '</option>'; }).join('') +
+                  '</select>' +
+                '</div>' +
+              '</div>' +
+              '<div class="grid-2">' +
+                '<div class="field"><label>Taken Month (M1–M' + g.dur + ')</label>' +
+                  '<input type="number" min="1" max="' + g.dur + '" data-gt-prop="takenMonth" value="' + g.takenMonth + '" />' +
+                '</div>' +
+                '<div class="field"><label>Exact Payout (₹)</label>' +
+                  '<input type="number" min="0" data-gt-prop="payout" value="' + g.payout + '" />' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderLiveBillCard() {
+        const m = getStatementModel();
+        document.getElementById('cardMonthTitle').textContent = m.title;
+
+        const famPill = document.getElementById('cardFamilyPill');
+        if (m.familySummary) {
+          famPill.style.display = 'inline-block';
+          famPill.textContent = m.familySummary;
+        } else {
+          famPill.style.display = 'none';
+        }
+
+        document.getElementById('cardTableBody').innerHTML = m.rows.map(function (r, idx) {
+          return (
+            '<tr>' +
+              '<td>' + (idx + 1) + '</td>' +
+              '<td>' + (r.taken ? '<span class="taken-check">✓</span>' : '') + '</td>' +
+              '<td>' + r.group + (r.showMemberTag ? '<br><span class="member-pill">' + r.member + '</span>' : '') + '</td>' +
+              '<td><span class="scheme-line1">' + fmtSchemeCompact(r.schemeVal) + '</span><span class="scheme-dur-badge">' + r.dur + 'M</span></td>' +
+              '<td>' + r.due + '</td>' +
+              '<td class="amt-right">' + fmtINR(r.amount) + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        document.getElementById('cardChitSubtotal').textContent = 'Total Amount ' + fmtINR(m.chitSubtotal);
+
+        const loanSec = document.getElementById('cardLoanSection');
+        if (m.hasLoanSection) {
+          loanSec.style.display = 'block';
+          document.getElementById('rowLoanAmount').style.display = m.loanAmount > 0 ? 'flex' : 'none';
+          document.getElementById('valLoanAmount').textContent = fmtINR(m.loanAmount);
+
+          document.getElementById('rowLoanInterest').style.display = m.loanInterest > 0 ? 'flex' : 'none';
+          document.getElementById('valLoanInterest').textContent = '+ ' + fmtINR(m.loanInterest);
+
+          document.getElementById('rowPrincipalPaid').style.display = m.principalPaid > 0 ? 'flex' : 'none';
+          document.getElementById('valPrincipalPaid').textContent = '+ ' + fmtINR(m.principalPaid);
+
+          document.getElementById('rowDiscount').style.display = m.discount > 0 ? 'flex' : 'none';
+          document.getElementById('valDiscount').textContent = '- ' + fmtINR(m.discount);
+
+          document.getElementById('valTotalPayable').textContent = fmtINR(m.totalPayable);
+        } else {
+          loanSec.style.display = 'none';
+        }
+
+        const gtSec = document.getElementById('cardGtSection');
+        const subLbl = document.getElementById('cardNetSubLabel');
+        if (m.hasGtSection) {
+          gtSec.style.display = 'block';
+          document.getElementById('gtCountPill').textContent = m.gtList.length + (m.gtList.length > 1 ? ' Chits' : ' Chit');
+          document.getElementById('cardGtList').innerHTML = m.gtList.map(function (g, idx) {
+            const shortCode = g.group.slice(0, 3).toUpperCase() + ' ' + g.group.slice(-4);
+            return (
+              '<div class="gt-item-row">' +
+                '<span>#' + (idx + 1) + ' ' + shortCode + ' • ' + fmtSchemeCompact(g.schemeVal) + ' (' + g.dur + 'M) M' + g.takenMonth + '</span>' +
+                '<strong>' + fmtINR(g.payout) + '</strong>' +
+              '</div>'
+            );
+          }).join('');
+          document.getElementById('valTotalGtPayout').textContent = fmtINR(m.totalGtPayout);
+          document.getElementById('valLessPayable').textContent = '- ' + fmtINR(m.totalPayable);
+
+          subLbl.style.display = 'block';
+          subLbl.textContent = m.netSettlement >= 0
+            ? 'Net Payout to Customer'
+            : 'Balance Due from Customer';
+        } else {
+          gtSec.style.display = 'none';
+          subLbl.style.display = 'none';
+        }
+
+        document.getElementById('cardNetAmount').textContent = fmtINR(Math.abs(m.netSettlement));
+      }
+
+      function renderEverything() {
+        renderTakenToggles();
+        renderGtEditor();
+        renderLiveBillCard();
+      }
+
+      function loadPreset(presetNum) {
+        document.querySelectorAll('.preset-btn').forEach(function (btn) {
+          btn.classList.toggle('active', Number(btn.getAttribute('data-preset')) === presetNum);
+        });
+
+        document.getElementById('selBillMonth').value = 'December';
+        document.getElementById('selBillYear').value = '2026';
+
+        // Reset default taken flags
+        MEMBER_CHITS[0].taken = true;
+        MEMBER_CHITS[1].taken = true;
+        MEMBER_CHITS[2].taken = false;
+        MEMBER_CHITS[3].taken = false;
+        MEMBER_CHITS[4].taken = false;
+
+        if (presetNum === 1) {
+          // Exact Reference Card (₹20,000)
+          document.getElementById('chkAnitha').checked = true;
+          document.getElementById('chkAmma').checked = false;
+          document.getElementById('chkThambi').checked = false;
+          document.getElementById('inpLoanAmount').value = 0;
+          document.getElementById('inpLoanInterest').value = 0;
+          document.getElementById('inpPrincipalPaid').value = 0;
+          document.getElementById('inpDiscount').value = 0;
+          gtSettlementList = [];
+        } else if (presetNum === 2) {
+          // Family + Loan + Principal − Discount
+          document.getElementById('chkAnitha').checked = true;
+          document.getElementById('chkAmma').checked = true;
+          document.getElementById('chkThambi').checked = true;
+          document.getElementById('inpLoanAmount').value = 100000;
+          document.getElementById('inpLoanInterest').value = 1500;
+          document.getElementById('inpPrincipalPaid').value = 5000;
+          document.getElementById('inpDiscount').value = 500;
+          gtSettlementList = [];
+        } else {
+          // Multi-Chit Taken Month (Net Payout ₹94,000)
+          document.getElementById('chkAnitha').checked = true;
+          document.getElementById('chkAmma').checked = false;
+          document.getElementById('chkThambi').checked = false;
+          document.getElementById('inpLoanAmount').value = 100000;
+          document.getElementById('inpLoanInterest').value = 1500;
+          document.getElementById('inpPrincipalPaid').value = 5000;
+          document.getElementById('inpDiscount').value = 500;
+          gtSettlementList = [
+            { group: 'January 2026', dur: 12, schemeVal: 100000, takenMonth: 1, payout: 80000 },
+            { group: 'April 2026',   dur: 12, schemeVal: 50000,  takenMonth: 1, payout: 40000 }
+          ];
+        }
+        renderEverything();
+      }
+
+      // =================================================================
+      // 4. PURE 2X HD CANVAS PNG GENERATOR (760PX WIDE)
+      // =================================================================
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function generate2xPngCanvas() {
+        const m = getStatementModel();
+        const W = 760;
+        const pad = 28;
+        const innerW = W - pad * 2;
+
+        const pillH = m.familySummary ? 124 : 92;
+        const dueHeadH = 60;
+        const thH = 62;
+        const rowH = 92;
+        const subBarH = 58;
+
+        const loanLines = [];
+        if (m.hasLoanSection) {
+          if (m.loanAmount > 0) loanLines.push({ label: 'Loan Amount', val: fmtINR(m.loanAmount), bg: '#FFFFFF', color: '#0F172A' });
+          if (m.loanInterest > 0) loanLines.push({ label: 'Interest', val: '+ ' + fmtINR(m.loanInterest), bg: '#FFFFFF', color: '#0F172A' });
+          if (m.principalPaid > 0) loanLines.push({ label: 'Principal Paid', val: '+ ' + fmtINR(m.principalPaid), bg: '#FFFFFF', color: '#0F172A' });
+          if (m.discount > 0) loanLines.push({ label: 'Discount', val: '- ' + fmtINR(m.discount), bg: '#FFFFFF', color: '#0D5C3E' });
+          loanLines.push({ label: 'Total Payable', val: fmtINR(m.totalPayable), bg: '#FDF3C7', color: '#14218C', bold: true });
+        }
+        const loanSecH = m.hasLoanSection ? (44 + loanLines.length * 50) : 0;
+        const gtSecH = m.hasGtSection ? (48 + m.gtList.length * 46 + 50 + 50) : 0;
+
+        const mainBoxH = dueHeadH + thH + (m.rows.length * rowH) + subBarH + loanSecH + gtSecH;
+        const yellowCardH = m.hasGtSection ? 174 : 152;
+
+        const H = pad + pillH + 22 + mainBoxH + 44 + yellowCardH + pad;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Outer white canvas background
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+
+        let y = pad;
+
+        // Top standalone dark forest green (#0D5C3E) rounded pill banner
+        roundRect(ctx, pad, y, innerW, pillH, 28);
+        ctx.fillStyle = '#0D5C3E';
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 42px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(m.title, W / 2, y + (m.familySummary ? 44 : pillH / 2));
+
+        if (m.familySummary) {
+          ctx.font = '800 20px sans-serif';
+          const fw = Math.min(innerW - 40, ctx.measureText(m.familySummary).width + 44);
+          roundRect(ctx, (W - fw) / 2, y + 74, fw, 34, 17);
+          ctx.fillStyle = 'rgba(255,255,255,0.18)';
+          ctx.fill();
+          ctx.fillStyle = '#FDF3C7';
+          ctx.fillText(m.familySummary, W / 2, y + 91);
+        }
+
+        y += pillH + 22;
+
+        // Main white card container with 3px (6px @2x) #0D5C3E border
+        roundRect(ctx, pad, y, innerW, mainBoxH, 28);
+        ctx.save();
+        ctx.clip();
+
+        let cy = y;
+        ctx.fillStyle = '#0D5C3E';
+        ctx.fillRect(pad, cy, innerW, dueHeadH);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 31px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Due Details', W / 2, cy + dueHeadH / 2);
+        cy += dueHeadH;
+
+        const colW = [innerW * 0.11, innerW * 0.08, innerW * 0.24, innerW * 0.24, innerW * 0.13, innerW * 0.20];
+        const thLabels = [
+          ['Sl.No.'],
+          ['✓'],
+          ['Group', 'Month'],
+          ['Scheme'],
+          ['Month', 'Due'],
+          ['Amount']
+        ];
+
+        ctx.fillStyle = '#FDF8E2';
+        ctx.fillRect(pad, cy, innerW, thH);
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 2.5;
+
+        let cx = pad;
+        thLabels.forEach(function (lines, idx) {
+          ctx.strokeRect(cx, cy, colW[idx], thH);
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '800 20px sans-serif';
+          ctx.textAlign = 'center';
+          if (lines.length === 1) {
+            ctx.fillText(lines[0], cx + colW[idx] / 2, cy + thH / 2);
+          } else {
+            ctx.fillText(lines[0], cx + colW[idx] / 2, cy + 21);
+            ctx.fillText(lines[1], cx + colW[idx] / 2, cy + 43);
+          }
+          cx += colW[idx];
+        });
+        cy += thH;
+
+        m.rows.forEach(function (r, rIdx) {
+          cx = pad;
+          const cells = [
+            String(rIdx + 1),
+            r.taken ? '✓' : '',
+            r.group,
+            fmtSchemeCompact(r.schemeVal),
+            String(r.due),
+            fmtINR(r.amount)
+          ];
+
+          cells.forEach(function (val, cIdx) {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(cx, cy, colW[cIdx], rowH);
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(cx, cy, colW[cIdx], rowH);
+
+            if (cIdx === 1 && r.taken) {
+              ctx.fillStyle = '#1D4ED8';
+              ctx.font = '900 32px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText('✓', cx + colW[cIdx] / 2, cy + rowH / 2);
+            } else if (cIdx === 2 && r.showMemberTag) {
+              ctx.fillStyle = '#0F172A';
+              ctx.font = '700 20px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(val, cx + colW[cIdx] / 2, cy + 31);
+              roundRect(ctx, cx + colW[cIdx] / 2 - 48, cy + 51, 96, 26, 13);
+              ctx.fillStyle = '#ECFDF5';
+              ctx.fill();
+              ctx.fillStyle = '#08422C';
+              ctx.font = '800 16px sans-serif';
+              ctx.fillText(r.member, cx + colW[cIdx] / 2, cy + 64);
+            } else if (cIdx === 3) {
+              ctx.fillStyle = '#0F172A';
+              ctx.font = '800 22px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(val, cx + colW[cIdx] / 2, cy + 31);
+              roundRect(ctx, cx + colW[cIdx] / 2 - 34, cy + 51, 68, 26, 13);
+              ctx.fillStyle = '#EFF6FF';
+              ctx.fill();
+              ctx.fillStyle = '#1E40AF';
+              ctx.font = '800 17px sans-serif';
+              ctx.fillText(r.dur + 'M', cx + colW[cIdx] / 2, cy + 64);
+            } else if (cIdx === 5) {
+              ctx.fillStyle = '#0F172A';
+              ctx.font = '800 22px sans-serif';
+              ctx.textAlign = 'right';
+              ctx.fillText(val, cx + colW[cIdx] - 14, cy + rowH / 2);
+            } else {
+              ctx.fillStyle = '#0F172A';
+              ctx.font = '700 21px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(val, cx + colW[cIdx] / 2, cy + rowH / 2);
+            }
+            cx += colW[cIdx];
+          });
+          cy += rowH;
+        });
+
+        // Cream/gold summary bar (#FDF3C7)
+        ctx.fillStyle = '#FDF3C7';
+        ctx.fillRect(pad, cy, innerW, subBarH);
+        ctx.fillStyle = '#14218C';
+        ctx.font = '900 27px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Total Amount ' + fmtINR(m.chitSubtotal), pad + innerW - 18, cy + subBarH / 2);
+        cy += subBarH;
+
+        // Conditional Loan, Principal & Discount section
+        if (m.hasLoanSection) {
+          ctx.fillStyle = '#0D5C3E';
+          ctx.fillRect(pad, cy, innerW, 4);
+          cy += 4;
+          ctx.fillStyle = '#FDF8E2';
+          ctx.fillRect(pad, cy, innerW, 40);
+          ctx.fillStyle = '#08422C';
+          ctx.font = '800 19px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('LOAN, PRINCIPAL & DISCOUNT', pad + 18, cy + 20);
+          cy += 40;
+
+          loanLines.forEach(function (ln) {
+            ctx.fillStyle = ln.bg;
+            ctx.fillRect(pad, cy, innerW, 50);
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(pad, cy + 50);
+            ctx.lineTo(pad + innerW, cy + 50);
+            ctx.stroke();
+
+            ctx.fillStyle = ln.color;
+            ctx.font = (ln.bold ? '900 ' : '700 ') + '21px sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(ln.label, pad + 18, cy + 25);
+            ctx.textAlign = 'right';
+            ctx.fillText(ln.val, pad + innerW - 18, cy + 25);
+            cy += 50;
+          });
+        }
+
+        // Conditional Chit Taken (Payout) Settlement section
+        if (m.hasGtSection) {
+          ctx.fillStyle = '#0D5C3E';
+          ctx.fillRect(pad, cy, innerW, 48);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 21px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('Chit Taken (Payout) Settlement', pad + 18, cy + 24);
+          ctx.textAlign = 'right';
+          ctx.fillText(m.gtList.length + (m.gtList.length > 1 ? ' Chits' : ' Chit'), pad + innerW - 18, cy + 24);
+          cy += 48;
+
+          m.gtList.forEach(function (g, idx) {
+            const shortCode = g.group.slice(0, 3).toUpperCase() + ' ' + g.group.slice(-4);
+            ctx.fillStyle = '#ECFDF5';
+            ctx.fillRect(pad, cy, innerW, 46);
+            ctx.fillStyle = '#08422C';
+            ctx.font = '700 20px sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('#' + (idx + 1) + ' ' + shortCode + ' • ' + fmtSchemeCompact(g.schemeVal) + ' (' + g.dur + 'M) M' + g.takenMonth, pad + 18, cy + 23);
+            ctx.font = '800 21px sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText(fmtINR(g.payout), pad + innerW - 18, cy + 23);
+            cy += 46;
+          });
+
+          ctx.fillStyle = '#D1FAE5';
+          ctx.fillRect(pad, cy, innerW, 50);
+          ctx.fillStyle = '#08422C';
+          ctx.font = '900 21px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('Total Chit Taken Payout', pad + 18, cy + 25);
+          ctx.textAlign = 'right';
+          ctx.fillText(fmtINR(m.totalGtPayout), pad + innerW - 18, cy + 25);
+          cy += 50;
+
+          ctx.fillStyle = '#FFF1F2';
+          ctx.fillRect(pad, cy, innerW, 50);
+          ctx.fillStyle = '#E11D48';
+          ctx.font = '800 21px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('Less: Total Payable', pad + 18, cy + 25);
+          ctx.textAlign = 'right';
+          ctx.fillText('- ' + fmtINR(m.totalPayable), pad + innerW - 18, cy + 25);
+          cy += 50;
+        }
+
+        ctx.restore();
+
+        // Outer 3px (6px @2x) #0D5C3E border around main box
+        roundRect(ctx, pad, y, innerW, mainBoxH, 28);
+        ctx.strokeStyle = '#0D5C3E';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        // Bottom detached yellow card (#FFE600, 3px #0D5C3E border)
+        y += mainBoxH + 44;
+        roundRect(ctx, pad, y, innerW, yellowCardH, 34);
+        ctx.fillStyle = '#FFE600';
+        ctx.fill();
+        ctx.strokeStyle = '#0D5C3E';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        const badgeW = 340;
+        const badgeH = 54;
+        roundRect(ctx, (W - badgeW) / 2, y - badgeH / 2, badgeW, badgeH, 27);
+        ctx.fillStyle = '#0D5C3E';
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 26px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Net Total Amount', W / 2, y);
+
+        ctx.fillStyle = '#14218C';
+        ctx.font = '900 72px sans-serif';
+        ctx.fillText(fmtINR(Math.abs(m.netSettlement)), W / 2, y + (m.hasGtSection ? 84 : 90));
+
+        if (m.hasGtSection) {
+          ctx.fillStyle = '#08422C';
+          ctx.font = '800 20px sans-serif';
+          const statusStr = m.netSettlement >= 0 ? 'Net Payout to Customer' : 'Balance Due from Customer';
+          ctx.fillText(statusStr, W / 2, y + 138);
+        }
+
+        return canvas;
+      }
+
+      function openPngModal(showFallbackNotice) {
+        const canvas = generate2xPngCanvas();
+        document.getElementById('pngPreviewImg').src = canvas.toDataURL('image/png');
+        const noticeEl = document.getElementById('modalNotice');
+        if (showFallbackNotice) {
+          noticeEl.style.display = 'block';
+          noticeEl.textContent = 'Direct WhatsApp file share works automatically on mobile/Vercel. In this desktop preview sandbox, long-press or download the 2x HD PNG below!';
+        } else {
+          noticeEl.style.display = 'none';
+        }
+        document.getElementById('pngModal').classList.add('open');
+      }
+
+      function downloadPng() {
+        const canvas = generate2xPngCanvas();
+        const link = document.createElement('a');
+        link.href = canvas.toDataURL('image/png');
+        link.download = 'PMS-Ledger-WhatsApp-Bill.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Downloaded PMS-Ledger-WhatsApp-Bill.png');
+      }
+
+      function shareImageToWhatsApp() {
+        const canvas = generate2xPngCanvas();
+        canvas.toBlob(function (blob) {
+          if (!blob) {
+            openPngModal(true);
+            return;
+          }
+          const pngFile = new File([blob], 'PMS-Ledger-WhatsApp-Bill.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [pngFile] }) && navigator.share) {
+            navigator.share({ files: [pngFile] }).catch(function () {
+              openPngModal(true);
+            });
+          } else {
+            openPngModal(true);
+          }
+        }, 'image/png');
+      }
+
+      // =================================================================
+      // CENTRALIZED CSP-SAFE EVENT DELEGATION (ZERO INLINE HANDLERS)
+      // =================================================================
+      document.addEventListener('click', function (e) {
+        const presetBtn = e.target.closest('.preset-btn');
+        if (presetBtn) {
+          loadPreset(Number(presetBtn.getAttribute('data-preset')));
+          return;
+        }
+
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) {
+          document.getElementById(closeBtn.getAttribute('data-close-modal')).classList.remove('open');
+          return;
+        }
+
+        if (e.target.classList.contains('modal-backdrop')) {
+          e.target.classList.remove('open');
+          return;
+        }
+
+        const removeGtBtn = e.target.closest('[data-remove-gt]');
+        if (removeGtBtn) {
+          const idx = Number(removeGtBtn.getAttribute('data-remove-gt'));
+          gtSettlementList.splice(idx, 1);
+          renderEverything();
+          return;
+        }
+
+        if (e.target.id === 'btnAddGt') {
+          gtSettlementList.push({
+            group: 'January 2026',
+            dur: 12,
+            schemeVal: 50000,
+            takenMonth: 12,
+            payout: getAutoPayout(12, 50000, 12)
+          });
+          renderEverything();
+          showToast('Added Chit Taken row');
+          return;
+        }
+
+        if (e.target.id === 'btnShareWaImage') {
+          shareImageToWhatsApp();
+          return;
+        }
+
+        if (e.target.id === 'btnPreviewPng') {
+          openPngModal(false);
+          return;
+        }
+
+        if (e.target.id === 'btnDownloadPng' || e.target.id === 'btnModalDownload') {
+          downloadPng();
+          return;
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        if (e.target.id === 'selBillMonth' || e.target.id === 'selBillYear') {
+          renderLiveBillCard();
+          return;
+        }
+
+        if (['chkAnitha', 'chkAmma', 'chkThambi'].indexOf(e.target.id) !== -1) {
+          renderEverything();
+          return;
+        }
+
+        const takenId = e.target.getAttribute('data-toggle-taken');
+        if (takenId) {
+          const found = MEMBER_CHITS.find(function (c) { return c.id === takenId; });
+          if (found) found.taken = e.target.checked;
+          renderLiveBillCard();
+          return;
+        }
+
+        const gtBox = e.target.closest('[data-gt-index]');
+        if (gtBox) {
+          const idx = Number(gtBox.getAttribute('data-gt-index'));
+          const prop = e.target.getAttribute('data-gt-prop');
+          const item = gtSettlementList[idx];
+          if (!item) return;
+
+          if (prop === 'group') {
+            item.group = e.target.value;
+          } else if (prop === 'dur') {
+            item.dur = Number(e.target.value);
+            if (item.dur === 20 && item.schemeVal < 100000) item.schemeVal = 100000;
+            if (item.takenMonth > item.dur) item.takenMonth = item.dur;
+            item.payout = getAutoPayout(item.dur, item.schemeVal, item.takenMonth);
+          } else if (prop === 'schemeVal') {
+            item.schemeVal = Number(e.target.value);
+            item.payout = getAutoPayout(item.dur, item.schemeVal, item.takenMonth);
+          }
+          renderEverything();
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        if (['inpLoanAmount', 'inpLoanInterest', 'inpPrincipalPaid', 'inpDiscount'].indexOf(e.target.id) !== -1) {
+          renderLiveBillCard();
+          return;
+        }
+
+        const gtBox = e.target.closest('[data-gt-index]');
+        if (gtBox) {
+          const idx = Number(gtBox.getAttribute('data-gt-index'));
+          const prop = e.target.getAttribute('data-gt-prop');
+          const item = gtSettlementList[idx];
+          if (!item) return;
+
+          if (prop === 'takenMonth') {
+            const mNum = Math.max(1, Math.min(item.dur, Number(e.target.value) || 1));
+            item.takenMonth = mNum;
+            item.payout = getAutoPayout(item.dur, item.schemeVal, mNum);
+            renderEverything();
+          } else if (prop === 'payout') {
+            item.payout = Math.max(0, Number(e.target.value) || 0);
+            renderLiveBillCard();
+          }
+        }
+      });
+
+      // Initialize with Preset 1 (Reference Card ₹20,000)
+      loadPreset(1);
+    })();
+  </script>
+</body>
+</html>
+```
