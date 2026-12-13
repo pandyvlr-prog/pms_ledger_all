@@ -1,0 +1,93 @@
+name: Live Auto-Update Deploy (GitHub Pages)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-live-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare PMS Ledger Live Web Bundle
+        run: |
+          mkdir -p _site
+          cp public/assets/aistudio/index_aae0703e.html _site/index.html
+          touch _site/.nojekyll
+
+          BUILD_ID="${GITHUB_SHA::7}-$(date -u +%Y%m%d%H%M%S)"
+          VER=$(grep -oE 'versionName\s*=\s*"[^"]+"' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
+          if [ -z "$VER" ]; then VER="1.1"; fi
+
+          cat > _site/version.json <<EOF
+          {"version":"${VER}","buildId":"${BUILD_ID}"}
+          EOF
+
+          cat > _site/sw.js <<'SWEOF'
+          const CACHE_NAME = 'pms-ledger-live-v1';
+          const APP_SHELL = ['./', './index.html'];
+
+          self.addEventListener('install', (event) => {
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => {})
+            );
+            self.skipWaiting();
+          });
+
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(
+              caches.keys().then((keys) =>
+                Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+              ).then(() => self.clients.claim())
+            );
+          });
+
+          self.addEventListener('fetch', (event) => {
+            const req = event.request;
+            if (req.method !== 'GET') return;
+            const url = new URL(req.url);
+            if (url.origin !== self.location.origin) return;
+            if (url.pathname.endsWith('/version.json')) return;
+
+            event.respondWith(
+              fetch(req, { cache: 'no-store' })
+                .then((res) => {
+                  if (res && res.ok) {
+                    const copy = res.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+                  }
+                  return res;
+                })
+                .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+            );
+          });
+          SWEOF
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

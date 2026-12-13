@@ -5036,13 +5036,21 @@
 
         <!-- SUB-PANEL 5: APP UPDATES -->
         <div id="setPanelUpdates" class="settings-sub-panel">
+          <div class="notif-settings-card" style="background:linear-gradient(135deg,#ECFDF5 0%,#FFFDF8 100%);border-color:#A7F3D0;">
+            <div class="notif-settings-head" style="justify-content:space-between;">
+              <span class="notif-settings-title" style="color:#065F46;">⚡ Live Auto-Update</span>
+              <span id="liveModeBadge" style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#D1FAE5;color:#047857;">Checking...</span>
+            </div>
+            <div id="liveModeDesc" style="font-size:11.5px;color:var(--slate-600);line-height:1.45;">
+              Updates automatically on every launch whenever you push changes to GitHub — no APK reinstall needed, and works offline too!
+            </div>
+            <button class="btn-sm btn-primary" type="button" id="refreshLiveBtn" style="height:38px;width:100%;" onclick="refreshLiveAutoUpdate()">🔄 Check &amp; Apply Live Update Now</button>
+          </div>
+
           <div class="notif-settings-card">
             <div class="notif-settings-head" style="justify-content:space-between;">
-              <span class="notif-settings-title">🚀 GitHub Releases Auto-Update</span>
-              <span id="appVerBadge" style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#DBEAFE;color:#1D4ED8;">v1.0</span>
-            </div>
-            <div style="font-size:11.5px;color:var(--slate-600);line-height:1.45;">
-              Connected GitHub repository. Whenever you publish a new Release APK here, all phones get an automatic update popup.
+              <span class="notif-settings-title">🚀 App Version &amp; GitHub Repo</span>
+              <span id="appVerBadge" style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#DBEAFE;color:#1D4ED8;">v1.2</span>
             </div>
             <div style="display:flex;gap:6px;">
               <input id="setUpdateRepo" type="text" autocomplete="off" spellcheck="false" placeholder="pandyvlr-prog/pms_ledger_all" style="flex:1;height:38px;padding:0 10px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;font-size:12.5px;font-weight:700;color:var(--slate-900);min-width:0;" />
@@ -5050,7 +5058,7 @@
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
               <span id="updateStatusText" style="font-size:11.5px;color:var(--slate-600);font-weight:700;flex:1;min-width:0;">Connected to pandyvlr-prog/pms_ledger_all</span>
-              <button class="btn-sm btn-emerald" type="button" id="checkUpdateBtn" style="height:34px;padding:0 14px;white-space:nowrap;" onclick="checkAppUpdate({ silent: false })">Check Now</button>
+              <button class="btn-sm btn-emerald" type="button" id="checkUpdateBtn" style="height:34px;padding:0 14px;white-space:nowrap;" onclick="checkAppUpdate({ silent: false })">Check APK</button>
             </div>
           </div>
         </div>
@@ -11481,7 +11489,7 @@
     const UPDATE_REPO_LS_KEY = 'pms_update_repo_v1';
     const UPDATE_DISMISSED_LS_KEY = 'pms_update_dismissed_tag_v1';
     const DEFAULT_UPDATE_REPO = 'pandyvlr-prog/pms_ledger_all';
-    const FALLBACK_APP_VERSION = '1.1';
+    const FALLBACK_APP_VERSION = '1.2';
     let _pendingAppUpdate = null;
     const _appUpdatePendingResolvers = {};
     let _appUpdateReqSeq = 0;
@@ -11708,6 +11716,29 @@
       closeModal('appUpdateModal');
     }
 
+    function isLiveAutoUpdateActive() {
+      try {
+        return typeof location !== 'undefined' && location.protocol === 'https:' && location.hostname.endsWith('github.io');
+      } catch (e) { return false; }
+    }
+
+    function refreshLiveAutoUpdate() {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        showToast('Offline — connect internet to fetch latest update');
+        return;
+      }
+      showToast('Refreshing latest live update...');
+      if (window.AndroidBridge && typeof window.AndroidBridge.reloadLiveApp === 'function') {
+        window.AndroidBridge.reloadLiveApp();
+        return;
+      }
+      if ('caches' in window) {
+        caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).finally(() => location.reload());
+      } else {
+        location.reload();
+      }
+    }
+
     function refreshSettingsMenuSummaries() {
       const notifEn = !state.settings || state.settings.mobileNotificationsEnabled !== false;
       const notifAlways = !state.settings || state.settings.alwaysShowNotifications !== false;
@@ -11729,13 +11760,20 @@
           ? (giftManagerConnected ? 'Connected • Cloud Sync Ready' : 'Sync Key saved')
           : 'Offline mode (No Sync Key)';
       }
+      const liveOn = isLiveAutoUpdateActive();
+      const liveBadge = document.getElementById('liveModeBadge');
+      if (liveBadge) {
+        liveBadge.textContent = liveOn ? '⚡ Live Active' : '📦 Offline Mode';
+        liveBadge.style.background = liveOn ? '#D1FAE5' : '#FEF3C7';
+        liveBadge.style.color = liveOn ? '#047857' : '#B45309';
+      }
       const subUpd = document.getElementById('setMenuSubUpdates');
       if (subUpd) {
         const ver = getInstalledAppVersion();
         const verTag = ver.startsWith('v') ? ver : `v${ver}`;
-        subUpd.textContent = _pendingAppUpdate
-          ? `${verTag} → ${_pendingAppUpdate.tag} Update Ready!`
-          : `${verTag} • ${getUpdateRepoSlug()}`;
+        subUpd.textContent = liveOn
+          ? `⚡ Live Auto-Update Active • ${verTag}`
+          : `${verTag} • Tap to check live update`;
       }
     }
 
@@ -11766,6 +11804,7 @@
       if (titleEl) titleEl.textContent = panels[sec].title;
       const target = document.getElementById(panels[sec].id);
       if (target) target.classList.add('active');
+      refreshSettingsMenuSummaries();
     }
 
     function openModal(id) {
@@ -11800,7 +11839,12 @@
     renderAll();
     renderConnectionPills();
     checkGiftManagerConnection({ silent: true });
-    setTimeout(() => checkAppUpdate({ silent: true }), 2500);
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && location.protocol === 'https:') {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    if (!isLiveAutoUpdateActive()) {
+      setTimeout(() => checkAppUpdate({ silent: true }), 2500);
+    }
     window.addEventListener('online', () => checkGiftManagerConnection({ silent: true }));
     window.addEventListener('offline', () => {
       giftManagerConnected = false;

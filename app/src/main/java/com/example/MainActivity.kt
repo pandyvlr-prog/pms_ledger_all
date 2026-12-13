@@ -21,7 +21,9 @@ import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -68,6 +70,8 @@ class MainActivity : ComponentActivity() {
   private var pendingSaveData: PendingFileSave? = null
   private var pendingOpenReminders: Boolean = false
   private var pageLoadedOnce: Boolean = false
+  private var triedCacheFallback: Boolean = false
+  private var fellBackToLocalAsset: Boolean = false
 
   private data class PendingFileSave(
     val fileName: String,
@@ -293,7 +297,7 @@ class MainActivity : ComponentActivity() {
         ): Boolean {
           val uri = request?.url ?: return false
           val url = uri.toString()
-          if (url.startsWith(ASSET_BASE_PREFIX)) {
+          if (url.startsWith(ASSET_BASE_PREFIX) || url.startsWith(LIVE_WEB_BASE_PREFIX)) {
             return false
           }
           val scheme = uri.scheme?.lowercase().orEmpty()
@@ -306,9 +310,49 @@ class MainActivity : ComponentActivity() {
           return true
         }
 
+        override fun onReceivedError(
+          view: WebView?,
+          request: WebResourceRequest?,
+          error: WebResourceError?
+        ) {
+          super.onReceivedError(view, request, error)
+          if (request?.isForMainFrame != true) return
+          val failedUrl = request.url?.toString().orEmpty()
+          if (failedUrl.startsWith(LIVE_WEB_BASE_PREFIX)) {
+            if (!triedCacheFallback) {
+              triedCacheFallback = true
+              view?.settings?.cacheMode = WebSettings.LOAD_CACHE_ELSE_NETWORK
+              view?.loadUrl(LIVE_WEB_URL)
+            } else if (!fellBackToLocalAsset) {
+              fellBackToLocalAsset = true
+              view?.settings?.cacheMode = WebSettings.LOAD_DEFAULT
+              view?.loadUrl(INDEX_ASSET_URL)
+            }
+          }
+        }
+
+        override fun onReceivedHttpError(
+          view: WebView?,
+          request: WebResourceRequest?,
+          errorResponse: WebResourceResponse?
+        ) {
+          super.onReceivedHttpError(view, request, errorResponse)
+          if (request?.isForMainFrame != true) return
+          val failedUrl = request.url?.toString().orEmpty()
+          val statusCode = errorResponse?.statusCode ?: 0
+          if (failedUrl.startsWith(LIVE_WEB_BASE_PREFIX) && statusCode >= 400 && !fellBackToLocalAsset) {
+            fellBackToLocalAsset = true
+            view?.settings?.cacheMode = WebSettings.LOAD_DEFAULT
+            view?.loadUrl(INDEX_ASSET_URL)
+          }
+        }
+
         override fun onPageFinished(view: WebView?, url: String?) {
           super.onPageFinished(view, url)
           pageLoadedOnce = true
+          if (url?.startsWith(LIVE_WEB_BASE_PREFIX) == true) {
+            view?.settings?.cacheMode = WebSettings.LOAD_DEFAULT
+          }
           view?.evaluateJavascript(NATIVE_BRIDGE_SHIM_JS, null)
           flushPendingNativeReminderActions()
           notifyWebNotificationStatus(ReminderNotificationManager.hasNotificationPermission(applicationContext))
@@ -360,7 +404,7 @@ class MainActivity : ComponentActivity() {
       }
 
       webViewRef = this
-      post { loadUrl(INDEX_ASSET_URL) }
+      post { loadUrl(LIVE_WEB_URL) }
     }
   }
 
@@ -500,6 +544,17 @@ class MainActivity : ComponentActivity() {
         put("versionCode", BuildConfig.VERSION_CODE)
         put("packageName", packageName)
       }.toString()
+    }
+
+    @JavascriptInterface
+    fun reloadLiveApp() {
+      runOnUiThread {
+        val webView = webViewRef ?: return@runOnUiThread
+        triedCacheFallback = false
+        fellBackToLocalAsset = false
+        webView.settings.cacheMode = WebSettings.LOAD_NO_CACHE
+        webView.loadUrl(LIVE_WEB_URL)
+      }
     }
 
     @JavascriptInterface
@@ -758,6 +813,8 @@ class MainActivity : ComponentActivity() {
   companion object {
     private const val ASSET_BASE_PREFIX = "file:///android_asset/"
     private const val INDEX_ASSET_URL = "file:///android_asset/index_aae0703e.html"
+    private const val LIVE_WEB_BASE_PREFIX = "https://pandyvlr-prog.github.io/pms_ledger_all"
+    private const val LIVE_WEB_URL = "https://pandyvlr-prog.github.io/pms_ledger_all/"
     private const val LEDGER_SYNC_ENDPOINT = "https://pms-gift-manager.vercel.app/api/ledger-sync"
     private val GITHUB_REPO_REGEX = Regex("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
     private val ALLOWED_EXTERNAL_SCHEMES = setOf("https", "http", "tel", "mailto", "whatsapp")
