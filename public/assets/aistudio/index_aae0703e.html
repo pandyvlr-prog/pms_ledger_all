@@ -10550,7 +10550,11 @@
     }
 
     function buildPrincipalReturnTableHtml(principal, returns, delFnName, entityId, isMyLoan = false, loanDate = '') {
-      const sorted = [...(returns || [])].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+      const sorted = [...(returns || [])].sort((a, b) => {
+        const da = String(a.sortDate || a.date || '');
+        const db = String(b.sortDate || b.date || '');
+        return da.localeCompare(db);
+      });
       let runningBal = Number(principal) || 0;
       const openingRow = `
         <tr class="opening-loan-row">
@@ -10564,15 +10568,20 @@
         const amt = Number(r.amount) || 0;
         runningBal = Math.max(0, runningBal - amt);
         const modeTxt = r.mode || (isMyLoan ? 'GPay' : 'Cash');
-        const timingTxt = r.interestTiming === 'next_month' ? 'Next Mo' : 'This Mo';
+        const subTxt = r.sourceLabel
+          ? `${modeTxt} · ${r.sourceLabel}`
+          : `${modeTxt} · ${r.interestTiming === 'next_month' ? 'Next Mo' : 'This Mo'}`;
+        const delClick = r.isMonthlyPrincipal
+          ? `clearLoanMonthlyPrincipal('${entityId}', '${r.ym}')`
+          : `${delFnName}('${entityId}', '${r.id}')`;
         return `
           <tr>
             <td style="text-align:center;">${idx + 1}</td>
             <td>${esc(fmtDateDMY(r.date))}</td>
-            <td style="text-align:right;color:#059669;font-weight:900;">${fmtINR(amt)}<div style="font-size:9.5px;color:var(--slate-500);font-weight:700;">${esc(modeTxt)} · ${timingTxt}</div></td>
+            <td style="text-align:right;color:#059669;font-weight:900;">${fmtINR(amt)}<div style="font-size:9.5px;color:var(--slate-500);font-weight:700;">${esc(subTxt)}</div></td>
             <td style="text-align:right;font-weight:900;">${fmtINR(runningBal)}</td>
             <td style="text-align:center;width:30px;">
-              <button type="button" class="tbl-del-x" title="Delete entry" onclick="${delFnName}('${entityId}', '${r.id}')">×</button>
+              <button type="button" class="tbl-del-x" title="Delete entry" onclick="${delClick}">×</button>
             </td>
           </tr>`;
       }).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--slate-500);font-weight:600;padding:10px;">No partial principal ${isMyLoan ? 'repayments' : 'returns'} recorded yet</td></tr>`;
@@ -10595,6 +10604,45 @@
             </table>
           </div>
         </div>`;
+    }
+
+    function getCombinedLoanPrincipalReturns(loan) {
+      const list = (loan.returns || []).map(r => ({
+        ...r,
+        sortDate: toISODateSafe(r.date, String(r.date || '').slice(0, 7) || ymKey())
+      }));
+      const prefix = loan.id + '_';
+      Object.entries(state.loanPayments || {}).forEach(([k, v]) => {
+        if (!k.startsWith(prefix) || !v || !v.paid) return;
+        const pAmt = Number(v.principal) || 0;
+        if (pAmt <= 0) return;
+        const ym = k.slice(prefix.length);
+        const typeLbl = loan.type === 'fixed_emi' ? 'EMI Prin' : 'Flex Pay';
+        list.push({
+          id: 'mp_' + ym,
+          ym,
+          isMonthlyPrincipal: true,
+          date: v.date || (ym + '-01'),
+          sortDate: toISODateSafe(v.date, ym),
+          amount: pAmt,
+          mode: v.mode || 'GPay',
+          sourceLabel: `${typeLbl} • ${fmtYmLabel(ym)}`
+        });
+      });
+      return list;
+    }
+
+    function clearLoanMonthlyPrincipal(loanId, ym) {
+      const k = `${loanId}_${ym}`;
+      const p = state.loanPayments && state.loanPayments[k];
+      if (!p) return;
+      if (!confirm(`Remove the ${fmtINR(p.principal)} principal portion from ${fmtYmLabel(ym)} payment? Loan balance will be recalculated.`)) return;
+      p.principal = 0;
+      p.total = Number(p.interest) || 0;
+      saveState();
+      renderAll();
+      openLoanDetailModal(loanId);
+      showToast('Monthly principal entry removed');
     }
 
     function buildMonthlyInterestTableHtml(paymentsMap, entityId, isMyLoan = false) {
@@ -10687,7 +10735,7 @@
             <button type="button" class="btn-sm btn-amber-solid" style="height:36px;padding:0 18px;" onclick="recordLoanReturn('${l.id}')">Record Return</button>
           </div>
         </div>
-        ${buildPrincipalReturnTableHtml(l.principal, l.returns, 'deleteLoanReturn', l.id, false, l.loanDate)}
+        ${buildPrincipalReturnTableHtml(l.principal, getCombinedLoanPrincipalReturns(l), 'deleteLoanReturn', l.id, false, l.loanDate)}
         ${buildMonthlyInterestTableHtml(state.loanPayments, l.id, false)}
       `;
       openModal('loanDetailModal');
