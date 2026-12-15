@@ -33,6 +33,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -81,6 +82,13 @@ class MainActivity : ComponentActivity() {
 
   private val openFileLauncher =
     registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+      val callback = filePathCallback
+      filePathCallback = null
+      callback?.onReceiveValue(if (uri != null) arrayOf(uri) else null)
+    }
+
+  private val pickImageLauncher =
+    registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
       val callback = filePathCallback
       filePathCallback = null
       callback?.onReceiveValue(if (uri != null) arrayOf(uri) else null)
@@ -382,8 +390,17 @@ class MainActivity : ComponentActivity() {
         ): Boolean {
           filePathCallback?.onReceiveValue(null)
           filePathCallback = callback
+          val acceptsImage = fileChooserParams?.acceptTypes?.any {
+            it.contains("image", ignoreCase = true)
+          } == true
           return runCatching {
-            openFileLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+            if (acceptsImage) {
+              pickImageLauncher.launch(
+                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+              )
+            } else {
+              openFileLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+            }
             true
           }.getOrElse {
             filePathCallback = null
@@ -432,6 +449,23 @@ class MainActivity : ComponentActivity() {
       runOnUiThread {
         shareDataUrlImage(fileName, dataUrl)
       }
+    }
+
+    @JavascriptInterface
+    fun shareMultipleImages(itemsJson: String) {
+      runOnUiThread {
+        shareMultipleDataUrlImages(itemsJson)
+      }
+    }
+
+    @JavascriptInterface
+    fun readBundledAssetDataUrl(fileName: String): String {
+      if (fileName !in ALLOWED_STARTER_ASSETS) return ""
+      return runCatching {
+        val bytes = assets.open(fileName).use { it.readBytes() }
+        val mime = if (fileName.endsWith(".png", ignoreCase = true)) "image/png" else "image/jpeg"
+        "data:$mime;base64,${Base64.encodeToString(bytes, Base64.NO_WRAP)}"
+      }.getOrDefault("")
     }
 
     @JavascriptInterface
@@ -700,6 +734,8 @@ class MainActivity : ComponentActivity() {
       Toast.makeText(this, getString(R.string.save_failed), Toast.LENGTH_SHORT).show()
       return
     }
+    val header = dataUrl.substring(0, commaIndex)
+    val mimeType = header.removePrefix("data:").substringBefore(';').ifBlank { "image/png" }
     val payload = dataUrl.substring(commaIndex + 1)
     val bytes = runCatching { Base64.decode(payload, Base64.DEFAULT) }.getOrNull()
     if (bytes == null) {
@@ -709,7 +745,7 @@ class MainActivity : ComponentActivity() {
     val safeName = rawFileName
       .replace(Regex("[\\\\/:*?\"<>|]"), "_")
       .trim()
-      .ifBlank { "PMS-Ledger-WhatsApp-Bill.png" }
+      .ifBlank { "PMS-Ledger-Image.png" }
 
     runCatching {
       val dir = File(cacheDir, "shared_bills").apply { mkdirs() }
@@ -717,11 +753,62 @@ class MainActivity : ComponentActivity() {
       outFile.writeBytes(bytes)
       val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", outFile)
       val shareIntent = Intent(Intent.ACTION_SEND).apply {
-        type = "image/png"
+        type = mimeType
         putExtra(Intent.EXTRA_STREAM, uri)
+        clipData = ClipData.newUri(contentResolver, safeName, uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
       }
-      startActivity(Intent.createChooser(shareIntent, getString(R.string.share_bill_title)))
+      startActivity(Intent.createChooser(shareIntent, getString(R.string.share_images_title)))
+    }.onFailure {
+      Toast.makeText(this, getString(R.string.save_failed), Toast.LENGTH_SHORT).show()
+    }
+  }
+
+  private fun shareMultipleDataUrlImages(itemsJson: String) {
+    val items = runCatching { org.json.JSONArray(itemsJson) }.getOrNull()
+    if (items == null || items.length() == 0) {
+      Toast.makeText(this, getString(R.string.save_failed), Toast.LENGTH_SHORT).show()
+      return
+    }
+    if (items.length() == 1) {
+      val first = items.optJSONObject(0)
+      if (first != null) {
+        shareDataUrlImage(first.optString("fileName", "PMS-Ledger-Image.jpg"), first.optString("dataUrl", ""))
+      }
+      return
+    }
+
+    runCatching {
+      val dir = File(cacheDir, "shared_bills").apply { mkdirs() }
+      val uris = ArrayList<Uri>()
+      for (i in 0 until items.length()) {
+        val obj = items.optJSONObject(i) ?: continue
+        val dataUrl = obj.optString("dataUrl", "")
+        val commaIndex = dataUrl.indexOf(',')
+        if (commaIndex <= 0) continue
+        val payload = dataUrl.substring(commaIndex + 1)
+        val bytes = runCatching { Base64.decode(payload, Base64.DEFAULT) }.getOrNull() ?: continue
+        val rawName = obj.optString("fileName", "PMS-Scheme-${i + 1}.jpg")
+        val safeName = rawName.replace(Regex("[\\\\/:*?\"<>|]"), "_").trim().ifBlank { "PMS-Scheme-${i + 1}.jpg" }
+        val outFile = File(dir, "${System.currentTimeMillis()}_${i}_$safeName")
+        outFile.writeBytes(bytes)
+        uris.add(FileProvider.getUriForFile(this, "$packageName.fileprovider", outFile))
+      }
+      if (uris.isEmpty()) {
+        Toast.makeText(this, getString(R.string.save_failed), Toast.LENGTH_SHORT).show()
+        return
+      }
+      val clip = ClipData.newUri(contentResolver, "PMS Ledger Photos", uris[0])
+      for (i in 1 until uris.size) {
+        clip.addItem(ClipData.Item(uris[i]))
+      }
+      val shareIntent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+        type = "image/*"
+        putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
+        clipData = clip
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+      }
+      startActivity(Intent.createChooser(shareIntent, getString(R.string.share_images_title)))
     }.onFailure {
       Toast.makeText(this, getString(R.string.save_failed), Toast.LENGTH_SHORT).show()
     }
@@ -818,6 +905,13 @@ class MainActivity : ComponentActivity() {
     private const val LEDGER_SYNC_ENDPOINT = "https://pms-gift-manager.vercel.app/api/ledger-sync"
     private val GITHUB_REPO_REGEX = Regex("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
     private val ALLOWED_EXTERNAL_SCHEMES = setOf("https", "http", "tel", "mailto", "whatsapp")
+    private val ALLOWED_STARTER_ASSETS = setOf(
+      "image_8373da24.png",
+      "WhatsApp_Image_2026-12-15_at_11.53.07_AM_ddb3bac2.jpeg",
+      "image_37e859a3.png",
+      "WhatsApp_Image_2026-12-15_at_5.13.30_PM_63710457.jpeg",
+      "WhatsApp_Image_2026-12-15_at_5.13.29_PM_7cb95035.jpeg"
+    )
 
     private const val BACK_NAV_JS = """
       (function() {

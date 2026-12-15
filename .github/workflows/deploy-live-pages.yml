@@ -33,6 +33,16 @@ jobs:
         run: |
           mkdir -p _site
           cp public/assets/aistudio/index_aae0703e.html _site/index.html
+          for f in \
+            image_8373da24.png \
+            WhatsApp_Image_2026-12-15_at_11.53.07_AM_ddb3bac2.jpeg \
+            image_37e859a3.png \
+            WhatsApp_Image_2026-12-15_at_5.13.30_PM_63710457.jpeg \
+            WhatsApp_Image_2026-12-15_at_5.13.29_PM_7cb95035.jpeg; do
+            if [ -f "public/assets/aistudio/$f" ]; then
+              cp "public/assets/aistudio/$f" "_site/$f"
+            fi
+          done
           touch _site/.nojekyll
 
           BUILD_ID="${GITHUB_SHA::7}-$(date -u +%Y%m%d%H%M%S)"

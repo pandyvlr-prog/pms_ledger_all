@@ -5,6 +5,7 @@
     <string name="save_failed">Could not save file</string>
     <string name="print_job_name">PMS Ledger Document</string>
     <string name="share_bill_title">Share WhatsApp Bill Card</string>
+    <string name="share_images_title">Share via WhatsApp</string>
     <string name="notif_channel_reminders_name">Smart Reminders</string>
     <string name="notif_channel_reminders_desc">Chit Needed alerts and Payment Promise reminders from PMS Ledger</string>
     <string name="notif_action_done">Done</string>
