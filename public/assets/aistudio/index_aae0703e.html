@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>PMS Ledger — Warm Cream Master v1</title>
-  <meta name="theme-color" content="#FBF6E2" />
+  <meta name="theme-color" content="#F5C23B" />
   <style>
     :root {
       --bg-cream: #FBF8EE;
@@ -67,12 +67,13 @@
       box-shadow: 0 0 36px rgba(15, 23, 42, 0.14);
     }
 
-    /* TOP HEADER: GPAY PASTEL CREAM & MINT */
+    /* TOP HEADER: HERO RICH GOLD */
     .pastel-header {
       position: relative;
       flex-shrink: 0;
-      background: linear-gradient(135deg, #FBF6E2 0%, #EEF7EC 100%);
-      border-bottom: 1px solid var(--border-warm);
+      background: linear-gradient(135deg, #FAD654 0%, #F5C23B 60%, #ECB624 100%);
+      border-bottom: 1px solid #D9A11B;
+      box-shadow: 0 2px 10px rgba(180, 128, 12, 0.16);
       padding: 10px 12px;
       z-index: 30;
       overflow: hidden;
@@ -86,7 +87,7 @@
       width: 82px;
       height: 82px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(253, 230, 138, 0.45) 0%, rgba(253, 230, 138, 0) 70%);
+      background: radial-gradient(circle, rgba(255, 253, 240, 0.42) 0%, rgba(255, 253, 240, 0) 70%);
       pointer-events: none;
     }
 
@@ -111,13 +112,13 @@
       height: 38px;
       border-radius: 10px;
       flex-shrink: 0;
-      box-shadow: 0 3px 9px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 3px 10px rgba(43, 25, 14, 0.28);
     }
 
     .brand-title {
       font-size: 16px;
       font-weight: 800;
-      color: var(--slate-900);
+      color: #2B190E;
       line-height: 1.15;
       white-space: nowrap;
     }
@@ -125,7 +126,7 @@
     .brand-sub {
       font-size: 11px;
       font-weight: 600;
-      color: var(--slate-600);
+      color: #5A381E;
       line-height: 1.2;
       white-space: nowrap;
     }
@@ -141,13 +142,14 @@
       height: 32px;
       padding: 0 11px;
       border-radius: 999px;
-      border: 1px solid #D9D3BE;
-      background: rgba(255, 253, 248, 0.92);
-      color: var(--slate-900);
+      border: 1px solid rgba(120, 74, 15, 0.24);
+      background: rgba(255, 253, 245, 0.94);
+      color: #2B190E;
       font-family: inherit;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 1px 4px rgba(43, 25, 14, 0.08);
     }
 
     .hdr-icon-btn {
@@ -155,13 +157,14 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      border: 1px solid #D9D3BE;
-      background: rgba(255, 253, 248, 0.92);
-      color: var(--slate-700);
+      border: 1px solid rgba(120, 74, 15, 0.24);
+      background: rgba(255, 253, 245, 0.94);
+      color: #2B190E;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      box-shadow: 0 1px 4px rgba(43, 25, 14, 0.08);
     }
 
     .bell-badge {
@@ -179,7 +182,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid #EEF7EC;
+      border: 2px solid #F5C23B;
     }
 
     /* VIEW PANELS */
@@ -1169,12 +1172,13 @@
       text-decoration: none;
     }
 
-    /* BOTTOM NAVIGATION BAR: SOFT GREY */
+    /* BOTTOM NAVIGATION BAR: HERO RICH GOLD */
     .bottom-nav {
       height: 64px;
       flex-shrink: 0;
-      background: var(--nav-grey);
-      border-top: 1px solid var(--nav-border);
+      background: linear-gradient(180deg, #FAD654 0%, #F5C23B 100%);
+      border-top: 1px solid #D9A11B;
+      box-shadow: 0 -2px 12px rgba(180, 128, 12, 0.16);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       align-items: center;
@@ -1191,7 +1195,7 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      color: var(--slate-600);
+      color: #5A381E;
       font-family: inherit;
       font-size: 10.5px;
       font-weight: 700;
@@ -1208,8 +1212,12 @@
       justify-content: center;
     }
 
-    .nav-btn.active { color: var(--primary); font-weight: 800; }
-    .nav-btn.active .nav-icon-pill { background: #DBEAFE; color: var(--primary); }
+    .nav-btn.active { color: #2B190E; font-weight: 800; }
+    .nav-btn.active .nav-icon-pill {
+      background: rgba(255, 253, 245, 0.78);
+      color: #2B190E;
+      box-shadow: 0 1px 4px rgba(43, 25, 14, 0.12);
+    }
 
     .fab-slot { display: flex; justify-content: center; align-items: center; }
 
@@ -1217,15 +1225,15 @@
       width: 52px;
       height: 52px;
       border-radius: 50%;
-      border: 4px solid var(--nav-grey);
-      background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 100%);
-      color: var(--white);
+      border: 4px solid #FFFDF5;
+      background: linear-gradient(135deg, #2B190E 0%, #4A2B16 100%);
+      color: #FDE047;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transform: translateY(-15px);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.28);
+      box-shadow: 0 8px 20px rgba(43, 25, 14, 0.34);
     }
 
     /* MODALS & SHEETS */

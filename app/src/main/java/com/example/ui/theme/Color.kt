@@ -2,8 +2,8 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val WarmCreamHeader = Color(0xFFFBF6E2)
-val SoftNavGrey = Color(0xFFE6EBF2)
+val WarmCreamHeader = Color(0xFFFAD654)
+val SoftNavGrey = Color(0xFFF5C23B)
 val WarmCreamBg = Color(0xFFFBF8EE)
 val LedgerPrimary = Color(0xFF1D4ED8)
 val LedgerObsidian = Color(0xFF0F172A)
