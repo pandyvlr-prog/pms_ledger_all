@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: pages-live-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -47,14 +47,14 @@ jobs:
 
           BUILD_ID="${GITHUB_SHA::7}-$(date -u +%Y%m%d%H%M%S)"
           VER=$(grep -oE 'versionName\s*=\s*"[^"]+"' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
-          if [ -z "$VER" ]; then VER="1.1"; fi
+          if [ -z "$VER" ]; then VER="1.3"; fi
 
           cat > _site/version.json <<EOF
           {"version":"${VER}","buildId":"${BUILD_ID}"}
           EOF
 
-          cat > _site/sw.js <<'SWEOF'
-          const CACHE_NAME = 'pms-ledger-live-v1';
+          cat > _site/sw.js <<SWEOF
+          const CACHE_NAME = 'pms-ledger-live-${BUILD_ID}';
           const APP_SHELL = ['./', './index.html'];
 
           self.addEventListener('install', (event) => {

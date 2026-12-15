@@ -293,7 +293,7 @@ class MainActivity : ComponentActivity() {
         displayZoomControls = false
         javaScriptCanOpenWindowsAutomatically = true
         setSupportMultipleWindows(false)
-        cacheMode = WebSettings.LOAD_DEFAULT
+        cacheMode = WebSettings.LOAD_NO_CACHE
       }
 
       addJavascriptInterface(AndroidWebBridge(), "AndroidBridge")
