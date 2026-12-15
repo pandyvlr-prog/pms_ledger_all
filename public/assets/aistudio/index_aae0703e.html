@@ -4116,41 +4116,104 @@
       background: rgba(43, 25, 14, 0.12);
       color: #2B190E;
     }
-    .scheme-swipe-hint {
-      text-align: center;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--slate-500);
-      margin: -4px 0 8px;
-    }
     .scheme-pager {
-      display: flex;
+      display: block;
       width: 100%;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
     }
-    .scheme-pager::-webkit-scrollbar { display: none; }
     .scheme-slide {
-      flex: 0 0 100%;
+      display: none;
       width: 100%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
       padding: 2px 1px 6px;
+    }
+    .scheme-slide.active {
+      display: block;
+      animation: schemeFadeIn 0.16s ease-out;
+    }
+    @keyframes schemeFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .scheme-slide-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
       background: #FFFBEB;
       border: 1px solid #FDE68A;
-      border-radius: 12px;
-      padding: 7px 9px;
+      border-radius: 13px;
+      padding: 8px 10px;
       margin-bottom: 10px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .scheme-slide-bar.selecting {
+      flex-direction: column;
+      align-items: stretch;
+      background: linear-gradient(135deg, #FEF9E3 0%, #FDF2C5 100%);
+      border-color: #E5B82E;
+      box-shadow: 0 3px 10px rgba(180, 128, 12, 0.14);
+    }
+    .scheme-sel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+    }
+    .scheme-sel-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .scheme-sel-count {
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #2B190E;
+      color: #FDE047;
+    }
+    .scheme-sel-count.has-sel {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+    .scheme-sel-mini-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #D9C38A;
+      background: #FFFFFF;
+      color: #2B190E;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .scheme-sel-mini-btn:active { transform: scale(0.96); }
+    .scheme-sel-share-btn {
+      width: 100%;
+      height: 38px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.28);
+      transition: opacity 0.16s ease, transform 0.12s ease;
+    }
+    .scheme-sel-share-btn:active { transform: scale(0.98); }
+    .scheme-sel-share-btn.disabled {
+      background: #E7DEC8;
+      color: #78664E;
+      box-shadow: none;
     }
     .scheme-slide-bar-left {
       display: flex;
@@ -4159,17 +4222,21 @@
       flex-wrap: wrap;
     }
     .scheme-select-btn {
-      height: 32px;
-      padding: 0 11px;
-      border-radius: 9px;
-      border: 1px solid #D9C9A3;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid #D9C38A;
       background: #FFFFFF;
       color: #2B190E;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       cursor: pointer;
     }
+    .scheme-select-btn:active { transform: scale(0.96); }
     .scheme-select-btn.active {
       background: #2B190E;
       color: #FDE047;
@@ -4189,34 +4256,66 @@
       display: flex;
       flex-direction: column;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease, background 0.18s ease;
+    }
+    .scheme-card.select-mode {
+      border-color: #D9B44A;
+      cursor: pointer;
+    }
+    .scheme-card.select-mode:active {
+      transform: scale(0.98);
     }
     .scheme-card.selected {
       border-color: #16A34A;
-      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22);
+      border-width: 2px;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+      background: #F0FDF4;
     }
     .scheme-check-btn {
       position: absolute;
-      top: 7px;
-      left: 7px;
-      z-index: 4;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 2px solid #FFFFFF;
-      background: rgba(15, 23, 42, 0.52);
+      top: 8px;
+      left: 8px;
+      z-index: 5;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 2.5px solid #FFFFFF;
+      background: rgba(43, 25, 14, 0.62);
       color: #FFFFFF;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 900;
-      display: inline-flex;
+      display: none;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
+    }
+    .scheme-card.select-mode .scheme-check-btn {
+      display: inline-flex;
     }
     .scheme-card.selected .scheme-check-btn {
       background: #16A34A;
       border-color: #FFFFFF;
+    }
+    .scheme-sel-pill {
+      height: 32px;
+      border-radius: 9px;
+      border: 1.5px dashed #D9B44A;
+      background: #FFFBEB;
+      color: #5A381E;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+    }
+    .scheme-card.selected .scheme-sel-pill {
+      border-style: solid;
+      border-color: #16A34A;
+      background: #16A34A;
+      color: #FFFFFF;
     }
     .scheme-dur-tag {
       position: absolute;
@@ -4370,6 +4469,147 @@
       gap: 8px;
       background: #262220;
     }
+
+    /* CUSTOM IN-APP CONFIRM / RENAME DIALOGS (PMS LEDGER THEME) */
+    .pms-dialog-backdrop {
+      z-index: 285;
+      background: rgba(28, 19, 12, 0.58);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .pms-dialog-card {
+      width: 100%;
+      max-width: 340px;
+      background: #FFFDF7;
+      border: 1.5px solid #EAD8B1;
+      border-radius: 22px;
+      padding: 20px 18px 16px;
+      box-shadow: 0 20px 44px rgba(43, 25, 14, 0.28);
+      text-align: center;
+      transform: translate3d(0, 14px, 0) scale(0.94);
+      opacity: 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+    .pms-dialog-backdrop.open .pms-dialog-card {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+    .pms-dialog-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pms-dialog-icon-danger {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%);
+      border: 1.5px solid #FECDD3;
+      color: #E11D48;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.12);
+    }
+    .pms-dialog-icon-gold {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FAD654 0%, #F5C23B 100%);
+      border: 1.5px solid #E5B82E;
+      color: #2B190E;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(180, 128, 12, 0.2);
+    }
+    .pms-dialog-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1.5px solid #EAD8B1;
+      background: #FFFBEB;
+      box-shadow: 0 3px 10px rgba(43, 25, 14, 0.12);
+    }
+    .pms-dialog-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: #78350F;
+      background: #FEF3C7;
+      border: 1px solid #FDE68A;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .pms-dialog-title {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: #2B190E;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .pms-dialog-sub {
+      margin: 0 0 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #6B5B4A;
+      line-height: 1.4;
+    }
+    .pms-dialog-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .pms-dialog-cancel {
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid #E2D5B8;
+      background: #FAF5EA;
+      color: #2B190E;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pms-dialog-cancel:active { transform: scale(0.97); }
+    .pms-dialog-danger-btn {
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28);
+    }
+    .pms-dialog-danger-btn:active { transform: scale(0.97); }
+    .pms-dialog-save-btn {
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #2B190E 0%, #4A2B16 100%);
+      color: #FDE047;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(43, 25, 14, 0.26);
+    }
+    .pms-dialog-save-btn:active { transform: scale(0.97); }
   </style>
 </head>
 <body>
@@ -5836,9 +6076,8 @@
             <span class="scheme-seg-cnt" id="schemeCnt20M">0</span>
           </button>
         </div>
-        <div class="scheme-swipe-hint">← Swipe smoothly left or right to switch 12M &amp; 20M →</div>
-        <div class="scheme-pager" id="schemePager" onscroll="onSchemePagerScroll()">
-          <div class="scheme-slide" id="schemeSlide12M">
+        <div class="scheme-pager" id="schemePager">
+          <div class="scheme-slide active" id="schemeSlide12M">
             <div class="scheme-slide-bar" id="schemeBar12M"></div>
             <div class="scheme-grid" id="schemeGrid12M"></div>
           </div>
@@ -5909,6 +6148,48 @@
           <button type="button" class="btn-sm btn-outline" id="mediaLightboxRenameBtn" style="height:36px;background:#3F3A36;color:#FFFDF7;border-color:#57534E;" onclick="renameCurrentLightboxItem()">Rename</button>
           <button type="button" class="wa-share-chip" onclick="shareCurrentLightboxItem()">Share WhatsApp</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOM APP-THEMED MEDIA DELETE CONFIRMATION -->
+  <div class="modal-backdrop pms-dialog-backdrop" id="mediaDeleteModal" onclick="if(event.target===this)closeMediaDeleteModal()">
+    <div class="pms-dialog-card" role="dialog" aria-modal="true" aria-labelledby="mediaDeleteTitle">
+      <div class="pms-dialog-visual">
+        <div class="pms-dialog-icon-danger" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </div>
+        <img id="mediaDeleteThumb" class="pms-dialog-thumb" alt="Photo preview" />
+      </div>
+      <div class="pms-dialog-badge" id="mediaDeleteBadge">Photo</div>
+      <h3 class="pms-dialog-title" id="mediaDeleteTitle">Delete Photo?</h3>
+      <p class="pms-dialog-sub" id="mediaDeleteSub">This photo will be removed from PMS Ledger.</p>
+      <div class="pms-dialog-actions">
+        <button type="button" class="pms-dialog-cancel" onclick="closeMediaDeleteModal()">Cancel</button>
+        <button type="button" class="pms-dialog-danger-btn" onclick="confirmMediaDelete()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOM APP-THEMED MEDIA RENAME -->
+  <div class="modal-backdrop pms-dialog-backdrop" id="mediaRenameModal" onclick="if(event.target===this)closeMediaRenameModal()">
+    <div class="pms-dialog-card" role="dialog" aria-modal="true" aria-labelledby="mediaRenameHeading">
+      <div class="pms-dialog-visual">
+        <div class="pms-dialog-icon-gold" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+      </div>
+      <h3 class="pms-dialog-title" id="mediaRenameHeading">Rename Photo</h3>
+      <p class="pms-dialog-sub" style="margin-bottom:12px;">Enter a new display name below.</p>
+      <div class="field" style="text-align:left;margin-bottom:14px;">
+        <input id="mediaRenameInput" placeholder="Enter name" style="text-align:left;font-weight:700;" onkeydown="if(event.key==='Enter')saveMediaRename()" />
+      </div>
+      <div class="pms-dialog-actions">
+        <button type="button" class="pms-dialog-cancel" onclick="closeMediaRenameModal()">Cancel</button>
+        <button type="button" class="pms-dialog-save-btn" onclick="saveMediaRename()">Save Name</button>
       </div>
     </div>
   </div>
@@ -12692,6 +12973,8 @@
     let schemeSelectMode = { '12M': false, '20M': false };
     let schemeSelectedIds = { '12M': new Set(), '20M': new Set() };
     let activeLightboxItemId = '';
+    let pendingDeleteMediaId = '';
+    let pendingRenameMediaId = '';
 
     function openMediaDb() {
       if (mediaDbPromise) return mediaDbPromise;
@@ -13143,42 +13426,25 @@
       showToast('Gallery photo saved');
     }
 
-    // ---- SCHEME CARD (SMOOTH 2-SLIDE 12M / 20M PAGER) ----
+    // ---- SCHEME CARD (CLICK-ONLY 12M / 20M TABS) ----
     async function openSchemeModal() {
+      schemeActiveSlide = '12M';
       openModal('schemeModal');
       await mediaVaultEnsureReady();
       renderSchemeSlides();
-      setTimeout(() => switchSchemeSlide(schemeActiveSlide, false), 40);
+      switchSchemeSlide('12M');
     }
 
-    function switchSchemeSlide(dur, smooth = true) {
+    function switchSchemeSlide(dur) {
       schemeActiveSlide = dur === '20M' ? '20M' : '12M';
       const tab12 = document.getElementById('schemeTab12M');
       const tab20 = document.getElementById('schemeTab20M');
+      const slide12 = document.getElementById('schemeSlide12M');
+      const slide20 = document.getElementById('schemeSlide20M');
       if (tab12) tab12.classList.toggle('active', schemeActiveSlide === '12M');
       if (tab20) tab20.classList.toggle('active', schemeActiveSlide === '20M');
-      const pager = document.getElementById('schemePager');
-      if (pager) {
-        const targetLeft = schemeActiveSlide === '20M' ? pager.clientWidth : 0;
-        if (typeof pager.scrollTo === 'function') {
-          pager.scrollTo({ left: targetLeft, behavior: smooth ? 'smooth' : 'auto' });
-        } else {
-          pager.scrollLeft = targetLeft;
-        }
-      }
-    }
-
-    function onSchemePagerScroll() {
-      const pager = document.getElementById('schemePager');
-      if (!pager || !pager.clientWidth) return;
-      const next = pager.scrollLeft >= pager.clientWidth * 0.45 ? '20M' : '12M';
-      if (next !== schemeActiveSlide) {
-        schemeActiveSlide = next;
-        const tab12 = document.getElementById('schemeTab12M');
-        const tab20 = document.getElementById('schemeTab20M');
-        if (tab12) tab12.classList.toggle('active', schemeActiveSlide === '12M');
-        if (tab20) tab20.classList.toggle('active', schemeActiveSlide === '20M');
-      }
+      if (slide12) slide12.classList.toggle('active', schemeActiveSlide === '12M');
+      if (slide20) slide20.classList.toggle('active', schemeActiveSlide === '20M');
     }
 
     function getSchemesByDuration(dur) {
@@ -13209,25 +13475,37 @@
       const validIds = new Set(items.map(i => i.id));
       Array.from(selSet).forEach(id => { if (!validIds.has(id)) selSet.delete(id); });
       const selCount = selSet.size;
-      const isSelecting = schemeSelectMode[dur] || selCount > 0;
+      const isSelecting = schemeSelectMode[dur] && items.length > 0;
+      const allSelected = items.length > 0 && selCount === items.length;
 
       if (bar) {
+        bar.classList.toggle('selecting', isSelecting);
         if (items.length === 0) {
           bar.innerHTML = `<span style="font-size:11.5px;font-weight:700;color:#5A381E;">No ${dur} scheme charts added yet</span>`;
+        } else if (isSelecting) {
+          bar.innerHTML = `
+            <div class="scheme-sel-top">
+              <div class="scheme-sel-left">
+                <span class="scheme-sel-count ${selCount > 0 ? 'has-sel' : ''}">${selCount} Selected</span>
+                <button type="button" class="scheme-sel-mini-btn" onclick="selectAllSchemesInSlide('${dur}')">
+                  ${allSelected ? 'Clear' : 'Select All'}
+                </button>
+              </div>
+              <button type="button" class="scheme-sel-mini-btn" onclick="cancelSchemeSelectMode('${dur}')">Cancel</button>
+            </div>
+            <button type="button" class="scheme-sel-share-btn ${selCount === 0 ? 'disabled' : ''}" onclick="shareSelectedSchemes('${dur}')">
+              ${selCount > 0 ? `Share Selected (${selCount}) to WhatsApp` : 'Tap scheme cards below to select'}
+            </button>
+          `;
         } else {
           bar.innerHTML = `
-            <div class="scheme-slide-bar-left">
-              <button type="button" class="wa-share-chip" style="height:32px;font-size:11.5px;padding:0 11px;" onclick="shareAllSchemes('${dur}')">
-                Share All ${dur} (${items.length})
-              </button>
-              <button type="button" class="scheme-select-btn ${isSelecting ? 'active' : ''}" onclick="toggleSchemeSelectMode('${dur}')">
-                ${isSelecting ? 'Done' : 'Select'}
-              </button>
-            </div>
-            ${selCount > 0 ? `
-              <button type="button" class="wa-share-chip" style="height:32px;font-size:11.5px;padding:0 11px;background:linear-gradient(135deg,#1D4ED8,#1E40AF);" onclick="shareSelectedSchemes('${dur}')">
-                Share Selected (${selCount})
-              </button>` : ''}
+            <button type="button" class="wa-share-chip" style="height:34px;font-size:12px;padding:0 12px;" onclick="shareAllSchemes('${dur}')">
+              Share All ${dur} (${items.length})
+            </button>
+            <button type="button" class="scheme-select-btn" onclick="toggleSchemeSelectMode('${dur}')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+              <span>Select</span>
+            </button>
           `;
         }
       }
@@ -13239,13 +13517,27 @@
       }
 
       grid.innerHTML = items.map(item => {
-        const checked = selSet.has(item.id);
+        const checked = isSelecting && selSet.has(item.id);
         const label = item.amount > 0 ? fmtINR(item.amount) : esc(item.title);
+        if (isSelecting) {
+          return `
+            <div class="scheme-card select-mode ${checked ? 'selected' : ''}" onclick="toggleSchemeCardSelection('${dur}','${item.id}')">
+              <span class="scheme-check-btn" aria-hidden="true">${checked ? '✓' : ''}</span>
+              <span class="scheme-dur-tag">${dur}</span>
+              <div class="scheme-img-btn">
+                <img src="${item.dataUrl}" alt="${dur} ${esc(label)}" />
+              </div>
+              <div class="scheme-foot">
+                <div class="scheme-val-title">${label}</div>
+                <div class="scheme-sel-pill">${checked ? '✓ Selected' : 'Tap to select'}</div>
+              </div>
+            </div>
+          `;
+        }
         return `
-          <div class="scheme-card ${checked ? 'selected' : ''}">
-            <button type="button" class="scheme-check-btn" aria-label="Select scheme" onclick="toggleSchemeCardSelection('${dur}','${item.id}')">${checked ? '✓' : ''}</button>
+          <div class="scheme-card">
             <span class="scheme-dur-tag">${dur}</span>
-            <button type="button" class="scheme-img-btn" onclick="${isSelecting ? `toggleSchemeCardSelection('${dur}','${item.id}')` : `openMediaLightbox('${item.id}')`}">
+            <button type="button" class="scheme-img-btn" onclick="openMediaLightbox('${item.id}')">
               <img src="${item.dataUrl}" alt="${dur} ${esc(label)}" />
             </button>
             <div class="scheme-foot">
@@ -13261,16 +13553,34 @@
     }
 
     function toggleSchemeSelectMode(dur) {
-      if (schemeSelectMode[dur] || schemeSelectedIds[dur].size > 0) {
-        schemeSelectMode[dur] = false;
-        schemeSelectedIds[dur].clear();
+      if (schemeSelectMode[dur]) {
+        cancelSchemeSelectMode(dur);
       } else {
         schemeSelectMode[dur] = true;
+        schemeSelectedIds[dur].clear();
+        renderSchemeSlides();
+      }
+    }
+
+    function cancelSchemeSelectMode(dur) {
+      schemeSelectMode[dur] = false;
+      schemeSelectedIds[dur].clear();
+      renderSchemeSlides();
+    }
+
+    function selectAllSchemesInSlide(dur) {
+      const items = getSchemesByDuration(dur);
+      const selSet = schemeSelectedIds[dur];
+      if (items.length > 0 && selSet.size === items.length) {
+        selSet.clear();
+      } else {
+        items.forEach(item => selSet.add(item.id));
       }
       renderSchemeSlides();
     }
 
     function toggleSchemeCardSelection(dur, id) {
+      schemeSelectMode[dur] = true;
       const selSet = schemeSelectedIds[dur];
       if (selSet.has(id)) selSet.delete(id);
       else selSet.add(id);
@@ -13286,7 +13596,7 @@
     function shareSelectedSchemes(dur) {
       const selSet = schemeSelectedIds[dur];
       const items = getSchemesByDuration(dur).filter(x => selSet.has(x.id));
-      if (items.length === 0) return showToast('Select at least one scheme');
+      if (items.length === 0) return showToast('Tap one or more scheme cards first');
       shareMediaItems(items);
     }
 
@@ -13369,37 +13679,88 @@
       if (activeLightboxItemId) shareMediaById(activeLightboxItemId);
     }
 
-    async function renameCurrentLightboxItem() {
+    function renameCurrentLightboxItem() {
       const item = mediaVaultCache.find(x => x.id === activeLightboxItemId);
       if (!item) return;
-      const next = prompt('Enter new name:', item.title || '');
-      if (next === null) return;
-      const clean = next.trim();
+      pendingRenameMediaId = item.id;
+      const inputEl = document.getElementById('mediaRenameInput');
+      if (inputEl) {
+        inputEl.value = item.title || '';
+        setTimeout(() => { inputEl.focus(); inputEl.select(); }, 60);
+      }
+      openModal('mediaRenameModal');
+    }
+
+    function closeMediaRenameModal() {
+      pendingRenameMediaId = '';
+      closeModal('mediaRenameModal');
+    }
+
+    async function saveMediaRename() {
+      const item = mediaVaultCache.find(x => x.id === pendingRenameMediaId);
+      if (!item) { closeMediaRenameModal(); return; }
+      const inputEl = document.getElementById('mediaRenameInput');
+      const clean = (inputEl ? inputEl.value : '').trim();
       if (!clean) return showToast('Name cannot be empty');
       const updated = { ...item, title: clean };
       await mediaDbPut(updated);
-      const titleEl = document.getElementById('mediaLightboxTitle');
-      if (titleEl) titleEl.textContent = clean;
+      if (activeLightboxItemId === item.id) {
+        const titleEl = document.getElementById('mediaLightboxTitle');
+        if (titleEl) titleEl.textContent = clean;
+      }
       if (item.category === 'upi') renderUpiList();
       if (item.category === 'gallery') renderGalleryGrid();
+      closeMediaRenameModal();
       showToast('Name updated');
     }
 
-    async function deleteCurrentLightboxItem() {
+    function deleteCurrentLightboxItem() {
       if (!activeLightboxItemId) return;
-      const ok = await deleteMediaItem(activeLightboxItemId);
-      if (ok) {
+      deleteMediaItem(activeLightboxItemId);
+    }
+
+    function deleteMediaItem(id) {
+      const item = mediaVaultCache.find(x => x.id === id);
+      if (!item) return;
+      pendingDeleteMediaId = id;
+      const badgeEl = document.getElementById('mediaDeleteBadge');
+      const titleEl = document.getElementById('mediaDeleteTitle');
+      const subEl = document.getElementById('mediaDeleteSub');
+      const thumbEl = document.getElementById('mediaDeleteThumb');
+      const badgeText = item.category === 'upi'
+        ? 'UPI Payment Card'
+        : item.category === 'gallery'
+          ? 'Gallery Photo'
+          : `${item.duration || ''} Scheme Card`;
+      const displayLabel = item.category === 'scheme'
+        ? `${item.duration} • ${item.amount > 0 ? fmtINR(item.amount) : item.title}`
+        : (item.title || 'Photo');
+      if (badgeEl) badgeEl.textContent = badgeText;
+      if (titleEl) titleEl.textContent = `Delete "${displayLabel}"?`;
+      if (subEl) subEl.textContent = `This ${badgeText.toLowerCase()} will be permanently removed from PMS Ledger.`;
+      if (thumbEl) {
+        thumbEl.src = item.dataUrl || '';
+        thumbEl.style.display = item.dataUrl ? 'block' : 'none';
+      }
+      openModal('mediaDeleteModal');
+    }
+
+    function closeMediaDeleteModal() {
+      pendingDeleteMediaId = '';
+      closeModal('mediaDeleteModal');
+    }
+
+    async function confirmMediaDelete() {
+      const id = pendingDeleteMediaId;
+      if (!id) { closeMediaDeleteModal(); return; }
+      const item = mediaVaultCache.find(x => x.id === id);
+      closeMediaDeleteModal();
+      if (!item) return;
+      await mediaDbDelete(id);
+      if (activeLightboxItemId === id) {
         activeLightboxItemId = '';
         closeModal('mediaLightboxModal');
       }
-    }
-
-    async function deleteMediaItem(id) {
-      const item = mediaVaultCache.find(x => x.id === id);
-      if (!item) return false;
-      const label = item.category === 'scheme' ? `${item.duration} ${item.title}` : item.title;
-      if (!confirm(`Delete "${label}"?`)) return false;
-      await mediaDbDelete(id);
       if (item.category === 'upi') renderUpiList();
       else if (item.category === 'gallery') renderGalleryGrid();
       else if (item.category === 'scheme') {
@@ -13407,8 +13768,10 @@
         schemeSelectedIds['20M'].delete(id);
         renderSchemeSlides();
       }
-      showToast('Deleted');
-      return true;
+      const deletedLabel = item.category === 'scheme'
+        ? `${item.duration} ${item.amount > 0 ? fmtINR(item.amount) : item.title}`
+        : (item.title || 'Photo');
+      showToast(`"${deletedLabel}" deleted`);
     }
 
     // INIT
