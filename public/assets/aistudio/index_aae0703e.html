@@ -219,32 +219,32 @@
     .home-scroll > * { margin-bottom: 12px; }
     .home-scroll > *:last-child { margin-bottom: 0; }
 
-    /* MONTH BAR — BOLD ESPRESSO BROWN & RICH GOLD */
+    /* MONTH BAR — DISTINCT ROYAL NAVY BLUE & CRISP WHITE */
     .month-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: linear-gradient(135deg, #3D2516 0%, #2B190E 65%, #4A2E1A 100%);
-      border: 1.5px solid #F5C23B;
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #1D4ED8 100%);
+      border: 1.5px solid #60A5FA;
       border-radius: 14px;
       padding: 7px 10px;
-      box-shadow: 0 5px 14px rgba(43, 25, 14, 0.22);
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.22);
     }
 
     .month-nav-btn {
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      border: 1px solid #FDE047;
-      background: linear-gradient(135deg, #FAD654 0%, #F5C23B 100%);
-      color: #2B190E;
+      border: 1px solid #BFDBFE;
+      background: #FFFFFF;
+      color: #1E3A8A;
       font-size: 18px;
       font-weight: 900;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
       transition: transform 0.12s ease;
     }
     .month-nav-btn:active { transform: scale(0.94); }
@@ -259,9 +259,9 @@
       height: 34px;
       padding: 0 12px;
       border-radius: 10px;
-      border: 1.5px solid rgba(250, 214, 84, 0.65);
-      background: rgba(255, 253, 247, 0.14);
-      color: #FFFDF7;
+      border: 1.5px solid rgba(191, 219, 254, 0.72);
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 900;
@@ -270,8 +270,8 @@
       color-scheme: dark;
     }
     .month-selects select option {
-      background: #2B190E;
-      color: #FFFDF7;
+      background: #0F172A;
+      color: #FFFFFF;
       font-weight: 800;
     }
 
@@ -442,6 +442,33 @@
     .stat-label { font-size: 11px; font-weight: 700; color: var(--slate-500); }
     .stat-val { font-size: 18px; font-weight: 800; color: var(--slate-900); line-height: 1.15; }
     .stat-sub { font-size: 10.5px; font-weight: 700; color: var(--primary); margin-top: 1px; }
+
+    .stat-card.stat-rose {
+      background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
+      border-color: #9F1239;
+      box-shadow: 0 5px 14px rgba(225, 29, 72, 0.24);
+    }
+    .stat-card.stat-rose .stat-icon {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .stat-card.stat-rose .stat-label { color: rgba(255, 255, 255, 0.92); }
+    .stat-card.stat-rose .stat-val { color: #FFFFFF; }
+
+    .stat-card.stat-amber {
+      background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+      border-color: #92400E;
+      box-shadow: 0 5px 14px rgba(217, 119, 6, 0.24);
+    }
+    .stat-card.stat-amber .stat-icon {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .stat-card.stat-amber .stat-label { color: rgba(255, 255, 255, 0.92); }
+    .stat-card.stat-amber .stat-val { color: #FFFFFF; }
+    .stat-card.stat-amber .stat-sub { color: #FEF3C7; font-weight: 800; }
 
     /* SECTION HEADERS */
     .sec-head {
@@ -1320,15 +1347,21 @@
     }
 
     .modal-body {
-      padding: 14px 16px 20px;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 14px 16px calc(28px + env(safe-area-inset-bottom, 0px));
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       scroll-behavior: smooth;
       overscroll-behavior-y: contain;
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+    .modal-body > * {
+      flex-shrink: 0;
     }
 
     .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -2776,6 +2809,7 @@
 
     /* Royal-Blue Ruled Table (Loans History, Reports Matrix, GT Picker, Customer Detail) */
     .blue-ruled-wrap {
+      flex-shrink: 0;
       border: 1px solid #CBD5E1;
       border-radius: 11px;
       overflow: hidden;
@@ -2785,6 +2819,7 @@
     .blue-ruled-scroll {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
     }
     table.blue-ruled-table {
       width: 100%;
@@ -5036,8 +5071,8 @@
         </section>
 
         <section class="stat-strip">
-          <button class="stat-card" onclick="switchView('collection', 'all')">
-            <div class="stat-icon" style="background:#EFF6FF;color:#1D4ED8;">
+          <button class="stat-card stat-rose" onclick="switchView('collection', 'all')">
+            <div class="stat-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
             <div>
@@ -5045,8 +5080,8 @@
               <div class="stat-val" id="statChitsCnt">0</div>
             </div>
           </button>
-          <button class="stat-card" onclick="switchView('loans', 'all')">
-            <div class="stat-icon" style="background:#E8F5E9;color:#059669;">
+          <button class="stat-card stat-amber" onclick="switchView('loans', 'all')">
+            <div class="stat-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
             </div>
             <div>
