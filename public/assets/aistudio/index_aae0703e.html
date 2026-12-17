@@ -219,50 +219,60 @@
     .home-scroll > * { margin-bottom: 12px; }
     .home-scroll > *:last-child { margin-bottom: 0; }
 
-    /* MONTH BAR */
+    /* MONTH BAR — BOLD ESPRESSO BROWN & RICH GOLD */
     .month-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--surface-ivory);
-      border: 1px solid var(--border-warm);
-      border-radius: 12px;
-      padding: 5px 8px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      background: linear-gradient(135deg, #3D2516 0%, #2B190E 65%, #4A2E1A 100%);
+      border: 1.5px solid #F5C23B;
+      border-radius: 14px;
+      padding: 7px 10px;
+      box-shadow: 0 5px 14px rgba(43, 25, 14, 0.22);
     }
 
     .month-nav-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border-warm);
-      background: var(--bg-cream);
-      color: var(--slate-700);
-      font-size: 16px;
-      font-weight: 800;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #FDE047;
+      background: linear-gradient(135deg, #FAD654 0%, #F5C23B 100%);
+      color: #2B190E;
+      font-size: 18px;
+      font-weight: 900;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.12s ease;
     }
+    .month-nav-btn:active { transform: scale(0.94); }
 
     .month-selects {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .month-selects select {
-      height: 30px;
-      padding: 0 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border-warm);
-      background: var(--surface-ivory);
-      color: var(--slate-900);
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(250, 214, 84, 0.65);
+      background: rgba(255, 253, 247, 0.14);
+      color: #FFFDF7;
       font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 800;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
       cursor: pointer;
+      color-scheme: dark;
+    }
+    .month-selects select option {
+      background: #2B190E;
+      color: #FFFDF7;
+      font-weight: 800;
     }
 
     /* BROWN & GOLDEN YELLOW HERO CARD */
@@ -395,8 +405,8 @@
       min-width: 0;
     }
     .hero-sub-badge span { color: #EAD7B0; white-space: nowrap; }
-    .hero-sub-badge strong { color: #F5C23B; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .hero-sub-badge.gt-badge strong { color: #FDE68A; }
+    .hero-sub-badge strong { color: #FFFFFF; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hero-sub-badge.gt-badge strong { color: #FFFFFF; }
 
     /* STAT STRIP */
     .stat-strip {
@@ -4610,6 +4620,331 @@
       box-shadow: 0 4px 12px rgba(43, 25, 14, 0.26);
     }
     .pms-dialog-save-btn:active { transform: scale(0.97); }
+
+    /* UPI SEARCH INPUT + INLINE CLEAR X */
+    .upi-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .upi-search-ico {
+      position: absolute;
+      left: 11px;
+      color: #78664E;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .upi-search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 38px 0 34px;
+      border-radius: 12px;
+      border: 1.5px solid #E5D7B5;
+      background: #FFFDF8;
+      color: #2B190E;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .upi-search-input:focus {
+      border-color: #D9A11B;
+      box-shadow: 0 0 0 3px rgba(250, 214, 84, 0.25);
+    }
+    .upi-search-clear {
+      position: absolute;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: #EFE7D4;
+      color: #2B190E;
+      font-size: 14px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .upi-search-clear.show { display: inline-flex; }
+    .upi-search-clear:active { transform: scale(0.9); }
+
+    /* UNIFIED LOAN LEDGER PILLS */
+    .ledger-type-pill {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .ledger-type-pill.prin {
+      background: #DCFCE7;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+    }
+    .ledger-type-pill.intr {
+      background: #DBEAFE;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+    .ledger-type-pill.open {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    /* CASH DENOMINATION CALCULATOR (MORE MENU) */
+    .denom-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 100%);
+      border-bottom: 2.5px solid #FACC15;
+      padding: 9px 12px;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .denom-hdr-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .denom-back-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FEF08A;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .denom-back-btn:active { transform: scale(0.95); }
+    .denom-hdr-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .denom-hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .denom-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .denom-icon-btn:active { transform: scale(0.94); }
+    .denom-summary-card {
+      background: var(--surface-ivory);
+      border: 1.5px solid #EAD8B1;
+      border-radius: 16px;
+      padding: 13px 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .denom-sum-kicker {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      margin-bottom: 8px;
+    }
+    .denom-sum-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.75fr 1.1fr;
+      gap: 8px;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #E2D5B8;
+    }
+    .denom-sum-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--slate-500);
+      margin-bottom: 2px;
+    }
+    .denom-sum-val {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.25;
+    }
+    .denom-sum-amt {
+      font-size: 19px;
+      font-weight: 900;
+      color: #16A34A;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .denom-words-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .denom-words-pill {
+      display: inline-block;
+      background: #FEF9E7;
+      border: 1.2px solid #F5C23B;
+      color: #2B190E;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-align: center;
+      line-height: 1.35;
+    }
+    table.denom-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      background: #FFFDF8;
+    }
+    table.denom-table thead th {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 9px 11px;
+      border-bottom: 2px solid #FACC15;
+    }
+    table.denom-table tbody td {
+      padding: 7px 11px;
+      border-bottom: 1px solid #E2E8F0;
+      color: #0F172A;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+    table.denom-table tbody tr:nth-child(even) td {
+      background: #FBF8EE;
+    }
+    table.denom-table tbody tr.denom-row-active td {
+      background: #F0FDF4;
+    }
+    table.denom-table tbody tr.denom-total-row td {
+      background: #EFF6FF;
+      border-top: 2px solid #1D4ED8;
+      border-bottom: none;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 10px 11px;
+    }
+    .denom-count-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .denom-times {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-500);
+    }
+    .denom-input {
+      width: 82px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 900;
+      text-align: center;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .denom-input:focus {
+      border-color: #1D4ED8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+    }
+    .denom-action-row {
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 9px;
+    }
+    .denom-save-btn {
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid #1D4ED8;
+      background: #FFFDF8;
+      color: #1D4ED8;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .denom-save-btn:active { transform: scale(0.97); }
+    .denom-share-btn {
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    }
+    .denom-share-btn:active { transform: scale(0.97); }
+    .denom-saved-card {
+      background: var(--surface-ivory);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .denom-saved-item {
+      border: 1px solid #E2D5B8;
+      background: #FFFFFF;
+      border-radius: 11px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -5171,6 +5506,75 @@
       </div>
     </section>
 
+    <!-- VIEW 9: CASH DENOMINATION CALCULATOR (FROM MORE MENU ONLY) -->
+    <section id="view-denomination" class="view-panel flex-view">
+      <div class="denom-hdr">
+        <div class="denom-hdr-left">
+          <button type="button" class="denom-back-btn" onclick="openMoreFromDenom()" data-i18n="denomBack">&lt; More</button>
+          <div class="denom-hdr-title" data-i18n="denomTitle">Cash Denomination Calculator</div>
+        </div>
+        <div class="denom-hdr-actions">
+          <button type="button" class="denom-icon-btn" title="Save Tally" aria-label="Save Tally" onclick="openDenomSaveModal()">💾</button>
+          <button type="button" class="denom-icon-btn" title="Share Slip" aria-label="Share Slip" onclick="shareCurrentDenomSlip()">🔗</button>
+          <button type="button" class="denom-icon-btn" title="Clear / Reset" aria-label="Clear / Reset" onclick="confirmResetDenom()">🗑️</button>
+        </div>
+      </div>
+      <div class="home-scroll">
+        <div class="denom-summary-card">
+          <div class="denom-sum-kicker" data-i18n="denomSummaryTitle">CASH SUMMARY • TALLY REPORT</div>
+          <div class="denom-sum-grid">
+            <div>
+              <div class="denom-sum-lbl" data-i18n="denomDateLbl">Date:</div>
+              <div class="denom-sum-val" id="denomLiveDate">—</div>
+            </div>
+            <div style="text-align:center;">
+              <div class="denom-sum-lbl" data-i18n="denomNotesLbl">Total Notes / Coins:</div>
+              <div class="denom-sum-val" id="denomTotalNotes" style="font-size:15px;font-weight:900;">0</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="denom-sum-lbl" data-i18n="denomTotalLbl">Total Amount:</div>
+              <div class="denom-sum-amt" id="denomTotalAmt">₹ 0 /-</div>
+            </div>
+          </div>
+          <div class="denom-words-wrap">
+            <span class="denom-words-pill" id="denomWordsPill">Zero Rupees Only</span>
+          </div>
+        </div>
+
+        <div class="blue-ruled-wrap" style="border-color:#CBD5E1;">
+          <table class="denom-table">
+            <thead>
+              <tr>
+                <th style="text-align:left;" data-i18n="denomColCurrency">CURRENCY</th>
+                <th style="text-align:center;" data-i18n="denomColCount">COUNT</th>
+                <th style="text-align:right;" data-i18n="denomColAmount">AMOUNT</th>
+              </tr>
+            </thead>
+            <tbody id="denomTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="denom-action-row">
+          <button type="button" class="denom-save-btn" onclick="openDenomSaveModal()">
+            <span>💾</span>
+            <span data-i18n="denomSaveBtn">Save Tally</span>
+          </button>
+          <button type="button" class="denom-share-btn" onclick="shareCurrentDenomSlip()">
+            <span>📲</span>
+            <span data-i18n="denomShareBtn">Share Slip (WhatsApp / Image)</span>
+          </button>
+        </div>
+
+        <div class="denom-saved-card">
+          <div class="sec-caps-title" style="margin-top:0;">
+            <span data-i18n="denomSavedTitle">SAVED TALLIES</span>
+            <span id="denomSavedCountBadge">0</span>
+          </div>
+          <div id="denomSavedListContainer"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- BOTTOM NAVIGATION BAR: SOFT GREY -->
     <nav class="bottom-nav">
       <button class="nav-btn active" id="nav-home" onclick="switchView('home')">
@@ -5262,6 +5666,13 @@
         <button class="more-card" onclick="closeModal('moreModal');switchView('reports')">
           <span class="qa-icon" style="background:#F3E8FF;color:#7E22CE;">📊</span>
           <div><div class="more-title">Reports (5-in-1)</div><div class="more-sub">Cashflow, Yearly, P&amp;L, Schemes &amp; Town/Dept</div></div>
+        </button>
+        <button class="more-card" style="border-color:#BFDBFE;background:#F8FAFC;" onclick="closeModal('moreModal');switchView('denomination')">
+          <span class="qa-icon" style="background:linear-gradient(135deg,#0F172A,#1D4ED8);color:#FACC15;">💵</span>
+          <div>
+            <div class="more-title" style="color:#0F172A;" data-i18n="moreDenomTitle">Cash Denomination (கேஷ் டினாமினேஷன்)</div>
+            <div class="more-sub" data-i18n="moreDenomSub">Count notes/coins, save tallies &amp; share WhatsApp slip</div>
+          </div>
         </button>
         <button class="more-card" onclick="closeModal('moreModal');window.print()">
           <span class="qa-icon" style="background:#F1F5F9;color:#334155;">🖨️</span>
@@ -5974,6 +6385,13 @@
           <span class="media-count-pill" id="upiCountBadge">0 Saved</span>
           <button type="button" class="media-add-btn" onclick="openUpiAddModal()">+ Add UPI</button>
         </div>
+        <div class="upi-search-wrap">
+          <span class="upi-search-ico" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input class="upi-search-input" id="upiSearchInput" type="text" placeholder="Search UPI name..." oninput="onUpiSearchInput()" />
+          <button type="button" class="upi-search-clear" id="upiSearchClearBtn" aria-label="Clear search" onclick="clearUpiSearch()">✕</button>
+        </div>
         <div class="upi-list" id="upiListContainer"></div>
       </div>
     </div>
@@ -6194,6 +6612,43 @@
     </div>
   </div>
 
+  <!-- MODAL: SAVE CASH TALLY (OPTIONAL LABEL + INSTANT SAVE) -->
+  <div class="modal-backdrop pms-dialog-backdrop" id="denomSaveModal" onclick="if(event.target===this)closeDenomSaveModal()">
+    <div class="pms-dialog-card" role="dialog" aria-modal="true" aria-labelledby="denomSaveHeading">
+      <div class="pms-dialog-visual">
+        <div class="pms-dialog-icon-gold" aria-hidden="true">💾</div>
+      </div>
+      <div class="pms-dialog-badge" id="denomSaveAmountBadge">₹ 0 /-</div>
+      <h3 class="pms-dialog-title" id="denomSaveHeading" data-i18n="denomSaveModalTitle">Save Cash Tally</h3>
+      <p class="pms-dialog-sub" style="margin-bottom:12px;" data-i18n="denomSaveModalSub">Add an optional label or tap Save Tally immediately.</p>
+      <div class="field" style="text-align:left;margin-bottom:14px;">
+        <input id="denomLabelInput" placeholder="e.g. Evening Collection (Optional)" style="text-align:left;font-weight:700;" onkeydown="if(event.key==='Enter')confirmSaveDenomTally()" />
+      </div>
+      <div class="pms-dialog-actions">
+        <button type="button" class="pms-dialog-cancel" onclick="closeDenomSaveModal()">Cancel</button>
+        <button type="button" class="pms-dialog-save-btn" onclick="confirmSaveDenomTally()" data-i18n="denomSaveBtn">Save Tally</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GENERIC PMS ACTION CONFIRMATION -->
+  <div class="modal-backdrop pms-dialog-backdrop" id="pmsActionConfirmModal" onclick="if(event.target===this)closePmsActionConfirm()">
+    <div class="pms-dialog-card" role="dialog" aria-modal="true" aria-labelledby="pmsActionConfirmTitle">
+      <div class="pms-dialog-visual">
+        <div class="pms-dialog-icon-danger" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </div>
+      </div>
+      <div class="pms-dialog-badge" id="pmsActionConfirmBadge">Confirm</div>
+      <h3 class="pms-dialog-title" id="pmsActionConfirmTitle">Are you sure?</h3>
+      <p class="pms-dialog-sub" id="pmsActionConfirmSub">This action cannot be undone.</p>
+      <div class="pms-dialog-actions">
+        <button type="button" class="pms-dialog-cancel" onclick="closePmsActionConfirm()">Cancel</button>
+        <button type="button" class="pms-dialog-danger-btn" id="pmsActionConfirmBtn" onclick="executePmsActionConfirm()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PIN LOCK OVERLAY -->
   <div class="pin-overlay" id="pinOverlay">
     <div style="font-size:18px;font-weight:800;color:#FDE68A;">PMS LEDGER LOCKED</div>
@@ -6252,7 +6707,13 @@
         addCustBtn: '+ Add Customer', intColLbl: 'Interest Collected', intPendLbl: 'Interest Pending',
         prinOutLbl: 'Principal Out', addLoanBtn: '+ Add Loan', myLoansHeader: 'My Loans (என் கடன்கள்)',
         mlIntPaidLbl: 'Interest Paid', mlIntPendLbl: 'Interest Pending', mlTotalPayable: 'Total Payable',
-        addMyLoanBtn: '+ Add My Loan', navHome: 'Home', navCol: 'Collection', navLoans: 'Loans', navMore: 'More'
+        addMyLoanBtn: '+ Add My Loan', navHome: 'Home', navCol: 'Collection', navLoans: 'Loans', navMore: 'More',
+        moreDenomTitle: 'Cash Denomination (கேஷ் டினாமினேஷன்)', moreDenomSub: 'Count notes/coins, save tallies & share WhatsApp slip',
+        denomBack: '< More', denomTitle: 'Cash Denomination Calculator', denomSummaryTitle: 'CASH SUMMARY • TALLY REPORT',
+        denomDateLbl: 'Date:', denomNotesLbl: 'Total Notes / Coins:', denomTotalLbl: 'Total Amount:',
+        denomColCurrency: 'CURRENCY', denomColCount: 'COUNT', denomColAmount: 'AMOUNT',
+        denomSaveBtn: 'Save Tally', denomShareBtn: 'Share Slip (WhatsApp / Image)', denomSavedTitle: 'SAVED TALLIES',
+        denomSaveModalTitle: 'Save Cash Tally', denomSaveModalSub: 'Add an optional label or tap Save Tally immediately.'
       },
       ta: {
         langBtn: 'EN', headerSub: 'சீட்டு, கடன் & கிஃப்ட் மார்ட்', thisMonthCol: 'இந்த மாத மொத்த வசூல்',
@@ -6267,7 +6728,13 @@
         addCustBtn: '+ புதிய கஸ்டமர்', intColLbl: 'வட்டி வசூல்', intPendLbl: 'வட்டி பாக்கி',
         prinOutLbl: 'வெளியே உள்ள அசல்', addLoanBtn: '+ புதிய கடன்', myLoansHeader: 'என் கடன்கள் (My Loans)',
         mlIntPaidLbl: 'கட்டிய வட்டி', mlIntPendLbl: 'கட்ட வேண்டிய வட்டி', mlTotalPayable: 'கொடுக்க வேண்டிய அசல்',
-        addMyLoanBtn: '+ என் கடன் சேர்', navHome: 'முகப்பு', navCol: 'வசூல்', navLoans: 'கடன்கள்', navMore: 'மேலும்'
+        addMyLoanBtn: '+ என் கடன் சேர்', navHome: 'முகப்பு', navCol: 'வசூல்', navLoans: 'கடன்கள்', navMore: 'மேலும்',
+        moreDenomTitle: 'கேஷ் டினாமினேஷன் (Cash Tally)', moreDenomSub: 'நோட்டுகள் எண்ணுதல், சேமிப்பு & WhatsApp ஸ்லிப்',
+        denomBack: '< மேலும்', denomTitle: 'கேஷ் டினாமினேஷன் கால்குலேட்டர்', denomSummaryTitle: 'ரொக்க சுருக்கம் • TALLY REPORT',
+        denomDateLbl: 'தேதி:', denomNotesLbl: 'மொத்த நோட்டுகள்:', denomTotalLbl: 'மொத்த தொகை:',
+        denomColCurrency: 'நாணயம்', denomColCount: 'எண்ணிக்கை', denomColAmount: 'தொகை',
+        denomSaveBtn: 'சேமிக்கவும்', denomShareBtn: 'ஸ்லிப் பகிர் (WhatsApp / Image)', denomSavedTitle: 'சேமித்த கணக்குகள்',
+        denomSaveModalTitle: 'கணக்கை சேமி', denomSaveModalSub: 'விருப்பப்பட்டால் குறிப்பு சேர்க்கவும் அல்லது உடனே சேமிக்கவும்.'
       }
     };
 
@@ -11548,58 +12015,124 @@
       saveState(); renderAll();
     }
 
-    function buildPrincipalReturnTableHtml(principal, returns, delFnName, entityId, isMyLoan = false, loanDate = '') {
-      const sorted = [...(returns || [])].sort((a, b) => {
-        const da = String(a.sortDate || a.date || '');
-        const db = String(b.sortDate || b.date || '');
-        return da.localeCompare(db);
-      });
-      let runningBal = Number(principal) || 0;
-      const openingRow = `
-        <tr class="opening-loan-row">
-          <td style="text-align:center;">•</td>
-          <td>${esc(fmtDateDMY(loanDate)) || '—'}</td>
-          <td style="text-align:right;">${isMyLoan ? 'Loan Taken' : 'Loan Given'}<div style="font-size:9.5px;color:#92400E;font-weight:700;">Opening Principal</div></td>
-          <td style="text-align:right;font-weight:900;">${fmtINR(runningBal)}</td>
-          <td style="text-align:center;width:30px;">—</td>
-        </tr>`;
-      const rowsHtml = sorted.length ? sorted.map((r, idx) => {
+    function buildCombinedLoanLedgerHtml(entity, isMyLoan = false) {
+      const principal = Number(entity.principal) || 0;
+      const loanDate = entity.loanDate || '';
+      const prefix = entity.id + '_';
+      const paymentsMap = isMyLoan ? (state.myLoanPayments || {}) : (state.loanPayments || {});
+      const events = [];
+
+      // 1. Principal return events (direct returns + EMI / Flex monthly principal)
+      const prinReturns = isMyLoan ? (entity.returns || []).map(r => ({
+        ...r,
+        sortDate: toISODateSafe(r.date, String(r.date || '').slice(0, 7) || ymKey())
+      })) : getCombinedLoanPrincipalReturns(entity);
+
+      prinReturns.forEach(r => {
         const amt = Number(r.amount) || 0;
-        runningBal = Math.max(0, runningBal - amt);
+        if (amt <= 0) return;
         const modeTxt = r.mode || (isMyLoan ? 'GPay' : 'Cash');
-        const subTxt = r.sourceLabel
+        const detailTxt = r.sourceLabel
           ? `${modeTxt} · ${r.sourceLabel}`
           : `${modeTxt} · ${r.interestTiming === 'next_month' ? 'Next Mo' : 'This Mo'}`;
         const delClick = r.isMonthlyPrincipal
-          ? `clearLoanMonthlyPrincipal('${entityId}', '${r.ym}')`
-          : `${delFnName}('${entityId}', '${r.id}')`;
+          ? `clearLoanMonthlyPrincipal('${entity.id}', '${r.ym}')`
+          : `${isMyLoan ? 'deleteMyLoanReturn' : 'deleteLoanReturn'}('${entity.id}', '${r.id}')`;
+        events.push({
+          kind: 'principal',
+          kindOrder: 0,
+          sortDate: String(r.sortDate || toISODateSafe(r.date, ymKey())),
+          dateDisplay: fmtDateDMY(r.date),
+          badgeLabel: isMyLoan ? 'Prin Paid' : 'Principal',
+          detailTxt,
+          amount: amt,
+          delClick
+        });
+      });
+
+      // 2. Monthly Interest Payment events
+      Object.entries(paymentsMap).forEach(([k, v]) => {
+        if (!k.startsWith(prefix) || !v || !v.paid) return;
+        const ym = k.slice(prefix.length);
+        const intAmt = isMyLoan ? (Number(v.amount) || 0) : (Number(v.interest) || 0);
+        if (intAmt <= 0) return;
+        const modeTxt = v.mode || (isMyLoan ? 'GPay' : 'Cash');
+        const sortDate = toISODateSafe(v.date, ym);
+        const dateDisplay = v.date ? fmtDateDMY(v.date) : fmtYmLabel(ym);
+        const delClick = `clearMonthlyInterestLedgerEntry('${entity.id}', '${ym}', ${isMyLoan ? 'true' : 'false'})`;
+        events.push({
+          kind: 'interest',
+          kindOrder: 1,
+          sortDate,
+          dateDisplay,
+          badgeLabel: 'Interest',
+          detailTxt: `${fmtYmLabel(ym)} · ${modeTxt}`,
+          amount: intAmt,
+          delClick
+        });
+      });
+
+      // 3. Calculate exact chronological running principal balance (oldest -> newest)
+      events.sort((a, b) => a.sortDate.localeCompare(b.sortDate) || (a.kindOrder - b.kindOrder));
+      let runningBal = principal;
+      const computedAsc = events.map(ev => {
+        if (ev.kind === 'principal') {
+          runningBal = Math.max(0, runningBal - ev.amount);
+        }
+        return { ...ev, balAfter: runningBal };
+      });
+
+      // 4. Reverse for Newest-First display; keep Opening Principal cleanly at bottom as baseline
+      const displayDesc = [...computedAsc].reverse();
+      const rowsHtml = displayDesc.length ? displayDesc.map(ev => {
+        const isPrin = ev.kind === 'principal';
+        const amtColor = isPrin ? '#059669' : '#1D4ED8';
+        const amtPrefix = isPrin ? '+' : '';
         return `
-          <tr>
-            <td style="text-align:center;">${idx + 1}</td>
-            <td>${esc(fmtDateDMY(r.date))}</td>
-            <td style="text-align:right;color:#059669;font-weight:900;">${fmtINR(amt)}<div style="font-size:9.5px;color:var(--slate-500);font-weight:700;">${esc(subTxt)}</div></td>
-            <td style="text-align:right;font-weight:900;">${fmtINR(runningBal)}</td>
+          <tr class="${isPrin ? '' : 'mint-row'}">
+            <td>${esc(ev.dateDisplay || '—')}</td>
+            <td>
+              <span class="ledger-type-pill ${isPrin ? 'prin' : 'intr'}">${esc(ev.badgeLabel)}</span>
+              <div style="font-size:10px;color:var(--slate-600);font-weight:700;white-space:normal;line-height:1.2;">${esc(ev.detailTxt)}</div>
+            </td>
+            <td style="text-align:right;color:${amtColor};font-weight:900;">${amtPrefix}${fmtINR(ev.amount)}</td>
+            <td style="text-align:right;font-weight:900;">${fmtINR(ev.balAfter)}</td>
             <td style="text-align:center;width:30px;">
-              <button type="button" class="tbl-del-x" title="Delete entry" onclick="${delClick}">×</button>
+              <button type="button" class="tbl-del-x" title="Delete entry" onclick="${ev.delClick}">×</button>
             </td>
           </tr>`;
-      }).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--slate-500);font-weight:600;padding:10px;">No partial principal ${isMyLoan ? 'repayments' : 'returns'} recorded yet</td></tr>`;
+      }).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--slate-500);font-weight:600;padding:10px;">No payments or returns recorded yet</td></tr>`;
+
+      const openingRow = `
+        <tr class="opening-loan-row">
+          <td>${esc(fmtDateDMY(loanDate)) || '—'}</td>
+          <td>
+            <span class="ledger-type-pill open">${isMyLoan ? 'Loan Taken' : 'Loan Given'}</span>
+            <div style="font-size:10px;color:#92400E;font-weight:700;">Opening Principal</div>
+          </td>
+          <td style="text-align:right;color:#92400E;font-weight:900;">${fmtINR(principal)}</td>
+          <td style="text-align:right;font-weight:900;">${fmtINR(principal)}</td>
+          <td style="text-align:center;width:30px;">—</td>
+        </tr>`;
 
       return `
-        <div class="sec-caps-title"><span>${isMyLoan ? 'PRINCIPAL PAID HISTORY' : 'PRINCIPAL RETURN HISTORY'}</span><span>${sorted.length}</span></div>
+        <div class="sec-caps-title">
+          <span>${isMyLoan ? 'MY LOAN LEDGER HISTORY' : 'LOAN LEDGER HISTORY'}</span>
+          <span>${displayDesc.length}</span>
+        </div>
         <div class="blue-ruled-wrap">
           <div class="blue-ruled-scroll">
             <table class="blue-ruled-table">
               <thead>
                 <tr>
-                  <th style="text-align:center;width:28px;">#</th>
                   <th>DATE</th>
-                  <th style="text-align:right;">${isMyLoan ? 'PAID AMT' : 'RETURNED AMT'}</th>
+                  <th>DETAILS</th>
+                  <th style="text-align:right;">AMOUNT</th>
                   <th style="text-align:right;">BALANCE</th>
                   <th style="text-align:center;width:30px;">DEL</th>
                 </tr>
               </thead>
-              <tbody>${openingRow}${rowsHtml}</tbody>
+              <tbody>${rowsHtml}${openingRow}</tbody>
             </table>
           </div>
         </div>`;
@@ -11635,52 +12168,50 @@
       const k = `${loanId}_${ym}`;
       const p = state.loanPayments && state.loanPayments[k];
       if (!p) return;
-      if (!confirm(`Remove the ${fmtINR(p.principal)} principal portion from ${fmtYmLabel(ym)} payment? Loan balance will be recalculated.`)) return;
-      p.principal = 0;
-      p.total = Number(p.interest) || 0;
-      saveState();
-      renderAll();
-      openLoanDetailModal(loanId);
-      showToast('Monthly principal entry removed');
+      openPmsActionConfirm({
+        badge: 'Principal Portion',
+        title: `Remove ${fmtINR(p.principal)}?`,
+        sub: `This removes the principal portion from ${fmtYmLabel(ym)} payment and recalculates loan balance.`,
+        confirmLabel: 'Remove',
+        onConfirm: () => {
+          p.principal = 0;
+          p.total = Number(p.interest) || 0;
+          saveState();
+          renderAll();
+          openLoanDetailModal(loanId);
+          showToast('Monthly principal entry removed');
+        }
+      });
     }
 
-    function buildMonthlyInterestTableHtml(paymentsMap, entityId, isMyLoan = false) {
-      const prefix = entityId + '_';
-      const paidEntries = Object.entries(paymentsMap || {})
-        .filter(([k, v]) => k.startsWith(prefix) && v && v.paid)
-        .map(([k, v]) => ({
-          ym: k.slice(prefix.length),
-          amount: isMyLoan ? (Number(v.amount) || 0) : (Number(v.interest) || 0),
-          mode: v.mode || 'Cash',
-          date: v.date || ''
-        }))
-        .sort((a, b) => b.ym.localeCompare(a.ym));
-
-      const rowsHtml = paidEntries.length ? paidEntries.map(p => `
-        <tr class="mint-row">
-          <td style="font-weight:800;">${esc(fmtYmLabel(p.ym))}</td>
-          <td style="text-align:right;font-weight:900;">${fmtINR(p.amount)}</td>
-          <td style="text-align:center;">${esc(p.mode)}</td>
-          <td>${esc(fmtDateDMY(p.date))}</td>
-        </tr>`).join('') : `<tr><td colspan="4" style="text-align:center;color:var(--slate-500);font-weight:600;padding:12px;">No monthly interest payments recorded yet</td></tr>`;
-
-      return `
-        <div class="sec-caps-title"><span>MONTHLY INTEREST PAYMENT HISTORY</span><span>${paidEntries.length}</span></div>
-        <div class="blue-ruled-wrap">
-          <div class="blue-ruled-scroll">
-            <table class="blue-ruled-table">
-              <thead>
-                <tr>
-                  <th>MONTH</th>
-                  <th style="text-align:right;">INTEREST</th>
-                  <th style="text-align:center;">MODE</th>
-                  <th>DATE</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </div>
-        </div>`;
+    function clearMonthlyInterestLedgerEntry(entityId, ym, isMyLoan = false) {
+      const k = `${entityId}_${ym}`;
+      const paymentsMap = isMyLoan ? state.myLoanPayments : state.loanPayments;
+      const p = paymentsMap && paymentsMap[k];
+      if (!p) return;
+      const amt = isMyLoan ? (Number(p.amount) || 0) : (Number(p.interest) || 0);
+      openPmsActionConfirm({
+        badge: 'Interest Payment',
+        title: `Delete ${fmtYmLabel(ym)} (${fmtINR(amt)})?`,
+        sub: 'This monthly interest payment entry will be marked unpaid.',
+        confirmLabel: 'Delete',
+        onConfirm: () => {
+          if (isMyLoan) {
+            delete state.myLoanPayments[k];
+            saveState(); renderAll(); openMyLoanDetailModal(entityId);
+          } else {
+            const pAmt = Number(p.principal) || 0;
+            if (pAmt > 0) {
+              p.interest = 0;
+              p.total = pAmt;
+            } else {
+              delete state.loanPayments[k];
+            }
+            saveState(); renderAll(); openLoanDetailModal(entityId);
+          }
+          showToast('Interest entry removed');
+        }
+      });
     }
 
     function openLoanDetailModal(id) {
@@ -11734,8 +12265,7 @@
             <button type="button" class="btn-sm btn-amber-solid" style="height:36px;padding:0 18px;" onclick="recordLoanReturn('${l.id}')">Record Return</button>
           </div>
         </div>
-        ${buildPrincipalReturnTableHtml(l.principal, getCombinedLoanPrincipalReturns(l), 'deleteLoanReturn', l.id, false, l.loanDate)}
-        ${buildMonthlyInterestTableHtml(state.loanPayments, l.id, false)}
+        ${buildCombinedLoanLedgerHtml(l, false)}
       `;
       openModal('loanDetailModal');
     }
@@ -11767,9 +12297,16 @@
     function deleteLoanReturn(loanId, retId) {
       const l = state.loans.find(x => x.id === loanId);
       if (!l) return;
-      if (!confirm('Delete this part-principal return entry? Loan balance will be recalculated.')) return;
-      l.returns = (l.returns || []).filter(r => r.id !== retId);
-      saveState(); renderAll(); openLoanDetailModal(loanId); showToast('Return entry deleted');
+      openPmsActionConfirm({
+        badge: 'Principal Return',
+        title: 'Delete return entry?',
+        sub: 'Loan balance will be recalculated automatically.',
+        confirmLabel: 'Delete',
+        onConfirm: () => {
+          l.returns = (l.returns || []).filter(r => r.id !== retId);
+          saveState(); renderAll(); openLoanDetailModal(loanId); showToast('Return entry deleted');
+        }
+      });
     }
 
     function deleteLoan(id) {
@@ -11899,8 +12436,7 @@
             <button type="button" class="btn-sm btn-amber-solid" style="height:36px;padding:0 18px;" onclick="recordMyLoanRepayment('${ml.id}')">Record Paid</button>
           </div>
         </div>
-        ${buildPrincipalReturnTableHtml(ml.principal, ml.returns, 'deleteMyLoanReturn', ml.id, true, ml.loanDate)}
-        ${buildMonthlyInterestTableHtml(state.myLoanPayments, ml.id, true)}
+        ${buildCombinedLoanLedgerHtml(ml, true)}
       `;
       openModal('myLoanDetailModal');
     }
@@ -11923,9 +12459,16 @@
     function deleteMyLoanReturn(mlId, retId) {
       const ml = state.myLoans.find(x => x.id === mlId);
       if (!ml) return;
-      if (!confirm('Delete this part-principal paid entry? Payable balance will be recalculated.')) return;
-      ml.returns = (ml.returns || []).filter(r => r.id !== retId);
-      saveState(); renderAll(); openMyLoanDetailModal(mlId); showToast('Repayment entry deleted');
+      openPmsActionConfirm({
+        badge: 'Principal Paid',
+        title: 'Delete repayment entry?',
+        sub: 'Payable loan balance will be recalculated automatically.',
+        confirmLabel: 'Delete',
+        onConfirm: () => {
+          ml.returns = (ml.returns || []).filter(r => r.id !== retId);
+          saveState(); renderAll(); openMyLoanDetailModal(mlId); showToast('Repayment entry deleted');
+        }
+      });
     }
 
     function deleteMyLoan(id) {
@@ -12249,6 +12792,8 @@
         if (getSyncKey() && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
           refreshGiftMartStatuses({ silent: true });
         }
+      } else if (name === 'denomination') {
+        initDenominationView();
       }
     }
 
@@ -12261,6 +12806,10 @@
         if (dict[k]) el.textContent = dict[k];
       });
       renderAll();
+      if (typeof updateDenominationSummary === 'function') {
+        updateDenominationSummary();
+        renderSavedTallies();
+      }
     }
 
     function savePinSetting() {
@@ -12422,7 +12971,8 @@
         await mediaVaultEnsureReady();
         mediaItems = Array.isArray(mediaVaultCache) ? mediaVaultCache : [];
       } catch (e) {}
-      const payload = { ...state, mediaVault: { version: 1, items: mediaItems } };
+      const cashTallies = typeof loadCashTallies === 'function' ? loadCashTallies() : [];
+      const payload = { ...state, cashTallies, mediaVault: { version: 1, items: mediaItems } };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -12455,7 +13005,9 @@
             const incomingMedia = parsed.mediaVault && Array.isArray(parsed.mediaVault.items)
               ? parsed.mediaVault.items
               : null;
+            const incomingTallies = Array.isArray(parsed.cashTallies) ? parsed.cashTallies : null;
             if (parsed.mediaVault) delete parsed.mediaVault;
+            if (parsed.cashTallies) delete parsed.cashTallies;
             state = parsed;
             if (!Array.isArray(state.reminders)) state.reminders = [];
             if (!Array.isArray(state.expenses)) state.expenses = [];
@@ -12474,6 +13026,10 @@
             }
             ensureNotificationSettings();
             saveState();
+            if (incomingTallies && typeof saveCashTallies === 'function') {
+              saveCashTallies(incomingTallies);
+              renderSavedTallies();
+            }
             if (incomingMedia) {
               try { await mediaVaultReplaceAll(incomingMedia); } catch (err) {}
             }
@@ -13285,8 +13841,15 @@
       }
     }
 
-    // ---- UPI MODAL ----
+    // ---- UPI MODAL & SEARCH ----
+    let upiSearchQuery = '';
+
     async function openUpiModal() {
+      upiSearchQuery = '';
+      const inp = document.getElementById('upiSearchInput');
+      if (inp) inp.value = '';
+      const clr = document.getElementById('upiSearchClearBtn');
+      if (clr) clr.classList.remove('show');
       openModal('upiModal');
       const box = document.getElementById('upiListContainer');
       if (box && mediaVaultCache.length === 0) {
@@ -13296,16 +13859,46 @@
       renderUpiList();
     }
 
+    function onUpiSearchInput() {
+      const inp = document.getElementById('upiSearchInput');
+      upiSearchQuery = inp ? inp.value : '';
+      const clr = document.getElementById('upiSearchClearBtn');
+      if (clr) clr.classList.toggle('show', upiSearchQuery.length > 0);
+      renderUpiList();
+    }
+
+    function clearUpiSearch() {
+      upiSearchQuery = '';
+      const inp = document.getElementById('upiSearchInput');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      const clr = document.getElementById('upiSearchClearBtn');
+      if (clr) clr.classList.remove('show');
+      renderUpiList();
+    }
+
     function renderUpiList() {
-      const items = mediaVaultCache
+      const allUpi = mediaVaultCache
         .filter(x => x.category === 'upi')
         .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      const q = upiSearchQuery.trim().toLowerCase();
+      const items = q
+        ? allUpi.filter(x => String(x.title || '').toLowerCase().includes(q))
+        : allUpi;
       const badge = document.getElementById('upiCountBadge');
-      if (badge) badge.textContent = `${items.length} Saved`;
+      if (badge) {
+        badge.textContent = q ? `${items.length} / ${allUpi.length} Match` : `${allUpi.length} Saved`;
+      }
       const box = document.getElementById('upiListContainer');
       if (!box) return;
-      if (items.length === 0) {
+      if (allUpi.length === 0) {
         box.innerHTML = '<div class="empty-state">No UPI cards saved yet. Tap "+ Add UPI" to upload your QR / UPI photo.</div>';
+        return;
+      }
+      if (items.length === 0) {
+        box.innerHTML = `<div class="empty-state">No UPI cards matching "${esc(upiSearchQuery.trim())}"</div>`;
         return;
       }
       box.innerHTML = items.map(item => `
@@ -13772,6 +14365,588 @@
         ? `${item.duration} ${item.amount > 0 ? fmtINR(item.amount) : item.title}`
         : (item.title || 'Photo');
       showToast(`"${deletedLabel}" deleted`);
+    }
+
+    // ---- GENERIC PMS IN-APP CONFIRMATION DIALOG ----
+    let pendingPmsConfirmCb = null;
+
+    function openPmsActionConfirm(opts) {
+      pendingPmsConfirmCb = typeof opts.onConfirm === 'function' ? opts.onConfirm : null;
+      const badge = document.getElementById('pmsActionConfirmBadge');
+      const title = document.getElementById('pmsActionConfirmTitle');
+      const sub = document.getElementById('pmsActionConfirmSub');
+      const btn = document.getElementById('pmsActionConfirmBtn');
+      if (badge) badge.textContent = opts.badge || 'Confirm';
+      if (title) title.textContent = opts.title || 'Are you sure?';
+      if (sub) sub.textContent = opts.sub || 'This action cannot be undone.';
+      if (btn) btn.textContent = opts.confirmLabel || 'Confirm';
+      openModal('pmsActionConfirmModal');
+    }
+
+    function closePmsActionConfirm() {
+      pendingPmsConfirmCb = null;
+      closeModal('pmsActionConfirmModal');
+    }
+
+    function executePmsActionConfirm() {
+      const cb = pendingPmsConfirmCb;
+      closePmsActionConfirm();
+      if (typeof cb === 'function') cb();
+    }
+
+    // ---- CASH DENOMINATION CALCULATOR + 2x HD CUSTOMER WHATSAPP SLIP ----
+    const DENOM_VALUES = [2000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
+    const DENOM_STORAGE_KEY = 'pms_cash_tallies_v1';
+    let denomCounts = {};
+    DENOM_VALUES.forEach(d => { denomCounts[d] = 0; });
+
+    function openMoreFromDenom() {
+      switchView('home');
+      openModal('moreModal');
+    }
+
+    function formatDenomDateTime(ts = Date.now()) {
+      const d = new Date(ts);
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const mons = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const dayName = days[d.getDay()];
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mon = mons[d.getMonth()];
+      const yy = String(d.getFullYear()).slice(-2);
+      let hr = d.getHours();
+      const ampm = hr >= 12 ? 'pm' : 'am';
+      hr = hr % 12 || 12;
+      const mn = String(d.getMinutes()).padStart(2, '0');
+      return `${dayName}, ${dd} ${mon} ${yy}, ${String(hr).padStart(2, '0')}:${mn} ${ampm}`;
+    }
+
+    function numberToIndianRupeesWords(num) {
+      const n = Math.floor(Math.max(0, Number(num) || 0));
+      if (n === 0) return 'Zero Rupees Only';
+      if (n === 1) return 'One Rupee Only';
+      const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
+        'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+      const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+      function twoDigits(v) {
+        if (v === 0) return '';
+        if (v < 20) return ones[v];
+        return tens[Math.floor(v / 10)] + (v % 10 ? ' ' + ones[v % 10] : '');
+      }
+
+      function threeDigits(v) {
+        const h = Math.floor(v / 100);
+        const rem = v % 100;
+        const parts = [];
+        if (h > 0) parts.push(ones[h] + ' Hundred');
+        if (rem > 0) parts.push(twoDigits(rem));
+        return parts.join(' ');
+      }
+
+      const parts = [];
+      const crore = Math.floor(n / 10000000);
+      const lakh = Math.floor((n % 10000000) / 100000);
+      const thousand = Math.floor((n % 100000) / 1000);
+      const rest = n % 1000;
+
+      if (crore > 0) parts.push((crore >= 100 ? numberToIndianRupeesWords(crore).replace(/ Rupees Only$/, '') : twoDigits(crore)) + ' Crore');
+      if (lakh > 0) parts.push(twoDigits(lakh) + ' Lakh');
+      if (thousand > 0) parts.push(twoDigits(thousand) + ' Thousand');
+      if (rest > 0) parts.push(threeDigits(rest));
+
+      return parts.join(' ').trim() + ' Rupees Only';
+    }
+
+    function computeDenomTotals(countsMap = denomCounts) {
+      let totalNotes = 0;
+      let totalAmount = 0;
+      DENOM_VALUES.forEach(d => {
+        const c = Math.max(0, Math.floor(Number(countsMap[d]) || 0));
+        totalNotes += c;
+        totalAmount += c * d;
+      });
+      return { totalNotes, totalAmount };
+    }
+
+    function initDenominationView() {
+      renderDenomTable();
+      updateDenominationSummary();
+      renderSavedTallies();
+    }
+
+    function renderDenomTable() {
+      const tbody = document.getElementById('denomTableBody');
+      if (!tbody) return;
+      const rowsHtml = DENOM_VALUES.map(d => {
+        const cnt = Math.max(0, Math.floor(Number(denomCounts[d]) || 0));
+        const rowAmt = cnt * d;
+        return `
+          <tr id="denomRow_${d}" class="${cnt > 0 ? 'denom-row-active' : ''}">
+            <td style="text-align:left;white-space:nowrap;">₹ ${d.toLocaleString('en-IN')}</td>
+            <td style="text-align:center;">
+              <div class="denom-count-wrap">
+                <span class="denom-times">×</span>
+                <input class="denom-input" id="denomInput_${d}" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" value="${cnt > 0 ? cnt : ''}" oninput="onDenomInputChange(${d}, this)" />
+              </div>
+            </td>
+            <td id="denomRowAmt_${d}" style="text-align:right;font-weight:900;color:${cnt > 0 ? '#059669' : '#334155'};white-space:nowrap;">₹ ${rowAmt.toLocaleString('en-IN')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const { totalNotes, totalAmount } = computeDenomTotals();
+      const totalRow = `
+        <tr class="denom-total-row">
+          <td style="text-align:left;color:#0F172A;">TOTAL</td>
+          <td id="denomTableTotalNotes" style="text-align:center;color:#1D4ED8;">${totalNotes.toLocaleString('en-IN')} ${lang === 'ta' ? 'நோட்டுகள்' : 'Notes'}</td>
+          <td id="denomTableTotalAmt" style="text-align:right;color:#16A34A;">₹ ${totalAmount.toLocaleString('en-IN')} /-</td>
+        </tr>`;
+      tbody.innerHTML = rowsHtml + totalRow;
+    }
+
+    function onDenomInputChange(denom, inputEl) {
+      const cleanDigits = String(inputEl.value || '').replace(/\D/g, '').slice(0, 6);
+      const count = cleanDigits ? parseInt(cleanDigits, 10) : 0;
+      if (inputEl.value !== cleanDigits) {
+        inputEl.value = cleanDigits;
+      }
+      denomCounts[denom] = count;
+
+      const row = document.getElementById(`denomRow_${denom}`);
+      const amtCell = document.getElementById(`denomRowAmt_${denom}`);
+      const rowAmt = count * denom;
+      if (row) row.classList.toggle('denom-row-active', count > 0);
+      if (amtCell) {
+        amtCell.textContent = `₹ ${rowAmt.toLocaleString('en-IN')}`;
+        amtCell.style.color = count > 0 ? '#059669' : '#334155';
+      }
+      updateDenominationSummary();
+    }
+
+    function updateDenominationSummary() {
+      const { totalNotes, totalAmount } = computeDenomTotals();
+      const liveDate = document.getElementById('denomLiveDate');
+      const notesEl = document.getElementById('denomTotalNotes');
+      const amtEl = document.getElementById('denomTotalAmt');
+      const wordsEl = document.getElementById('denomWordsPill');
+      const tblNotesEl = document.getElementById('denomTableTotalNotes');
+      const tblAmtEl = document.getElementById('denomTableTotalAmt');
+
+      if (liveDate) liveDate.textContent = formatDenomDateTime(Date.now());
+      if (notesEl) notesEl.textContent = totalNotes.toLocaleString('en-IN');
+      if (amtEl) amtEl.textContent = `₹ ${totalAmount.toLocaleString('en-IN')} /-`;
+      if (wordsEl) wordsEl.textContent = numberToIndianRupeesWords(totalAmount);
+      if (tblNotesEl) tblNotesEl.textContent = `${totalNotes.toLocaleString('en-IN')} ${lang === 'ta' ? 'நோட்டுகள்' : 'Notes'}`;
+      if (tblAmtEl) tblAmtEl.textContent = `₹ ${totalAmount.toLocaleString('en-IN')} /-`;
+    }
+
+    function confirmResetDenom() {
+      const { totalNotes, totalAmount } = computeDenomTotals();
+      if (totalNotes === 0 && totalAmount === 0) {
+        return showToast(lang === 'ta' ? 'ஏற்கனவே 0 ஆக உள்ளது' : 'All counts are already zero');
+      }
+      openPmsActionConfirm({
+        badge: 'Reset Calculator',
+        title: lang === 'ta' ? 'அனைத்து எண்ணிக்கையும் அழிக்கவா?' : 'Clear all cash counts?',
+        sub: lang === 'ta' ? 'எல்லா நோட்டு எண்ணிக்கையும் 0-க்கு மாறும்.' : 'This will reset all denomination counts to zero.',
+        confirmLabel: lang === 'ta' ? 'அழி' : 'Clear All',
+        onConfirm: () => {
+          DENOM_VALUES.forEach(d => { denomCounts[d] = 0; });
+          renderDenomTable();
+          updateDenominationSummary();
+          showToast(lang === 'ta' ? 'கணக்கு அழிக்கப்பட்டது' : 'Counts cleared');
+        }
+      });
+    }
+
+    function loadCashTallies() {
+      try {
+        const raw = localStorage.getItem(DENOM_STORAGE_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCashTallies(list) {
+      try {
+        localStorage.setItem(DENOM_STORAGE_KEY, JSON.stringify(Array.isArray(list) ? list : []));
+      } catch (e) {}
+    }
+
+    function openDenomSaveModal() {
+      const { totalAmount } = computeDenomTotals();
+      if (totalAmount <= 0) {
+        return showToast(lang === 'ta' ? 'முதலில் நோட்டு எண்ணிக்கையை உள்ளிடவும்' : 'Enter at least one note/coin count first');
+      }
+      const badge = document.getElementById('denomSaveAmountBadge');
+      const inp = document.getElementById('denomLabelInput');
+      if (badge) badge.textContent = `₹ ${totalAmount.toLocaleString('en-IN')} /-`;
+      if (inp) {
+        inp.value = '';
+        setTimeout(() => inp.focus(), 60);
+      }
+      openModal('denomSaveModal');
+    }
+
+    function closeDenomSaveModal() {
+      closeModal('denomSaveModal');
+    }
+
+    function confirmSaveDenomTally() {
+      const { totalNotes, totalAmount } = computeDenomTotals();
+      if (totalAmount <= 0) {
+        closeDenomSaveModal();
+        return showToast('Enter at least one note count');
+      }
+      const inp = document.getElementById('denomLabelInput');
+      const customLabel = (inp ? inp.value : '').trim();
+      const now = Date.now();
+      const countsSnapshot = {};
+      DENOM_VALUES.forEach(d => {
+        const c = Math.max(0, Math.floor(Number(denomCounts[d]) || 0));
+        if (c > 0) countsSnapshot[d] = c;
+      });
+      const entry = {
+        id: 'dt_' + now,
+        label: customLabel || formatDenomDateTime(now),
+        timestamp: now,
+        totalNotes,
+        totalAmount,
+        counts: countsSnapshot
+      };
+      const list = loadCashTallies();
+      list.unshift(entry);
+      saveCashTallies(list.slice(0, 60));
+      closeDenomSaveModal();
+      renderSavedTallies();
+      showToast(lang === 'ta' ? 'கணக்கு சேமிக்கப்பட்டது' : 'Cash tally saved');
+    }
+
+    function loadSavedTallyIntoCalc(id) {
+      const tally = loadCashTallies().find(t => t.id === id);
+      if (!tally) return;
+      DENOM_VALUES.forEach(d => {
+        denomCounts[d] = Math.max(0, Math.floor(Number(tally.counts && tally.counts[d]) || 0));
+      });
+      renderDenomTable();
+      updateDenominationSummary();
+      showToast(`Loaded "${tally.label}"`);
+    }
+
+    function shareSavedTallySlip(id) {
+      const tally = loadCashTallies().find(t => t.id === id);
+      if (!tally) return;
+      shareDenomSlipFromData(tally.counts || {}, tally.timestamp || Date.now());
+    }
+
+    function deleteSavedTally(id) {
+      const list = loadCashTallies();
+      const target = list.find(t => t.id === id);
+      if (!target) return;
+      openPmsActionConfirm({
+        badge: 'Saved Tally',
+        title: `Delete "${target.label}"?`,
+        sub: `Saved amount ₹ ${Number(target.totalAmount || 0).toLocaleString('en-IN')} /- will be removed.`,
+        confirmLabel: 'Delete',
+        onConfirm: () => {
+          saveCashTallies(loadCashTallies().filter(t => t.id !== id));
+          renderSavedTallies();
+          showToast('Saved tally deleted');
+        }
+      });
+    }
+
+    function renderSavedTallies() {
+      const list = loadCashTallies();
+      const cntBadge = document.getElementById('denomSavedCountBadge');
+      const box = document.getElementById('denomSavedListContainer');
+      if (cntBadge) cntBadge.textContent = String(list.length);
+      if (!box) return;
+      if (list.length === 0) {
+        box.innerHTML = `<div class="empty-state" style="padding:12px;">${lang === 'ta' ? 'சேமித்த கணக்குகள் இன்னும் இல்லை.' : 'No saved cash tallies yet. Tap "Save Tally" after counting.'}</div>`;
+        return;
+      }
+      box.innerHTML = list.map(t => `
+        <div class="denom-saved-item">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:12.5px;font-weight:900;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.label)}</div>
+            <div style="font-size:11px;font-weight:700;color:#64748B;margin-top:2px;">
+              ${esc(formatDenomDateTime(t.timestamp))} · ${Number(t.totalNotes || 0).toLocaleString('en-IN')} Notes
+            </div>
+            <div style="font-size:13.5px;font-weight:900;color:#16A34A;margin-top:2px;">₹ ${Number(t.totalAmount || 0).toLocaleString('en-IN')} /-</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+            <button type="button" class="scheme-sel-mini-btn" onclick="loadSavedTallyIntoCalc('${t.id}')">Load</button>
+            <button type="button" class="wa-share-chip" style="height:30px;font-size:11px;padding:0 9px;" onclick="shareSavedTallySlip('${t.id}')">Share</button>
+            <button type="button" class="media-del-icon" style="width:30px;height:30px;font-size:12px;" aria-label="Delete tally" onclick="deleteSavedTally('${t.id}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function slipRoundRectPath(ctx, x, y, w, h, r) {
+      const rr = typeof r === 'number' ? { tl: r, tr: r, br: r, bl: r } : r;
+      ctx.beginPath();
+      ctx.moveTo(x + rr.tl, y);
+      ctx.lineTo(x + w - rr.tr, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rr.tr);
+      ctx.lineTo(x + w, y + h - rr.br);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rr.br, y + h);
+      ctx.lineTo(x + rr.bl, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rr.bl);
+      ctx.lineTo(x, y + rr.tl);
+      ctx.quadraticCurveTo(x, y, x + rr.tl, y);
+      ctx.closePath();
+    }
+
+    function generateCashSlipCanvas(countsMap, timestampMs) {
+      const activeRows = DENOM_VALUES
+        .map(d => ({ denom: d, count: Math.max(0, Math.floor(Number(countsMap[d]) || 0)) }))
+        .filter(r => r.count > 0)
+        .map(r => ({ ...r, amount: r.denom * r.count }));
+
+      const { totalAmount } = computeDenomTotals(countsMap);
+      const wordsText = numberToIndianRupeesWords(totalAmount);
+      const dateStr = formatDenomDateTime(timestampMs);
+
+      const scale = 2; // 2x crisp HD PNG
+      const baseW = 480;
+      const headerH = 84;
+      const dateBarH = 54;
+      const padX = 28;
+      const tableW = baseW - padX * 2;
+      const tblHeadH = 44;
+      const rowH = 42;
+      const totalRowH = 48;
+      const tableH = tblHeadH + activeRows.length * rowH + totalRowH;
+
+      // Wrap long Indian words text cleanly into 1 or 2 lines inside pill
+      const measureCanvas = document.createElement('canvas');
+      const mCtx = measureCanvas.getContext('2d');
+      mCtx.font = '700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const maxPillTextW = baseW - 104;
+      const wordTokens = wordsText.split(' ');
+      const wordLines = [];
+      let curLine = '';
+      wordTokens.forEach(tok => {
+        const test = curLine ? curLine + ' ' + tok : tok;
+        if (mCtx.measureText(test).width > maxPillTextW && curLine) {
+          wordLines.push(curLine);
+          curLine = tok;
+        } else {
+          curLine = test;
+        }
+      });
+      if (curLine) wordLines.push(curLine);
+
+      const wordLineH = 20;
+      const pillH = wordLines.length === 1 ? 38 : Math.max(54, wordLines.length * wordLineH + 18);
+      const highlightBoxH = 54;
+      const baseH = headerH + dateBarH + 20 + tableH + 22 + highlightBoxH + 18 + pillH + 34;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = baseW * scale;
+      canvas.height = baseH * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      // 1. Warm Cream background (#FBF8EE)
+      ctx.fillStyle = '#FBF8EE';
+      ctx.fillRect(0, 0, baseW, baseH);
+
+      // 2. Top Header Banner: Navy to Royal Blue gradient + thin Gold bottom border + centered CASH DENOMINATION SLIP
+      const grad = ctx.createLinearGradient(0, 0, baseW, headerH);
+      grad.addColorStop(0, '#0F172A');
+      grad.addColorStop(1, '#1D4ED8');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, baseW, headerH);
+
+      ctx.fillStyle = '#FACC15';
+      ctx.fillRect(0, headerH - 3.5, baseW, 3.5);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('CASH DENOMINATION SLIP', baseW / 2, (headerH - 3.5) / 2);
+
+      // 3. Date Strip (Ivory bar displaying ONLY Date on the left — zero note counts)
+      ctx.fillStyle = '#FFFDF8';
+      ctx.fillRect(0, headerH, baseW, dateBarH);
+      ctx.fillStyle = '#E8DEC3';
+      ctx.fillRect(0, headerH + dateBarH - 1, baseW, 1);
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      const dateY = headerH + dateBarH / 2;
+      ctx.font = '600 15.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillStyle = '#475569';
+      const prefixTxt = 'Date: ';
+      ctx.fillText(prefixTxt, padX, dateY);
+      const prefixW = ctx.measureText(prefixTxt).width;
+      ctx.font = '800 15.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillStyle = '#0F172A';
+      ctx.fillText(dateStr, padX + prefixW, dateY);
+
+      // 4. Compact Ruled Receipt Table (ONLY rows where Count > 0)
+      const tblX = padX;
+      const tblY = headerH + dateBarH + 20;
+
+      ctx.save();
+      slipRoundRectPath(ctx, tblX, tblY, tableW, tableH, 12);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.stroke();
+      ctx.clip();
+
+      // Table Header (#1D4ED8)
+      ctx.fillStyle = '#1D4ED8';
+      ctx.fillRect(tblX, tblY, tableW, tblHeadH);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textBaseline = 'middle';
+      const colLeftX = tblX + 16;
+      const colMidX = tblX + tableW * 0.50;
+      const colRightX = tblX + tableW - 16;
+
+      ctx.textAlign = 'left';
+      ctx.fillText('DENOMINATION', colLeftX, tblY + tblHeadH / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('COUNT', colMidX, tblY + tblHeadH / 2);
+      ctx.textAlign = 'right';
+      ctx.fillText('AMOUNT', colRightX, tblY + tblHeadH / 2);
+
+      // Active Denomination Rows
+      let curY = tblY + tblHeadH;
+      activeRows.forEach((r, idx) => {
+        ctx.fillStyle = idx % 2 === 1 ? '#FBF8EE' : '#FFFFFF';
+        ctx.fillRect(tblX, curY, tableW, rowH);
+
+        ctx.fillStyle = '#E2E8F0';
+        ctx.fillRect(tblX, curY + rowH - 1, tableW, 1);
+
+        const cy = curY + rowH / 2;
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`₹ ${r.denom.toLocaleString('en-IN')}`, colLeftX, cy);
+
+        ctx.textAlign = 'center';
+        ctx.fillText(`× ${r.count.toLocaleString('en-IN')}`, colMidX, cy);
+
+        ctx.font = '800 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(`₹ ${r.amount.toLocaleString('en-IN')}`, colRightX, cy);
+
+        curY += rowH;
+      });
+
+      // Double hairline separator above TOTAL row
+      ctx.fillStyle = '#CBD5E1';
+      ctx.fillRect(tblX, curY - 3, tableW, 1);
+      ctx.fillRect(tblX, curY, tableW, 1);
+
+      // Bottom TOTAL row (Left: TOTAL, Middle: COMPLETELY BLANK, Right: ₹ XX,XXX /-)
+      ctx.fillStyle = '#FFFDF8';
+      ctx.fillRect(tblX, curY + 1, tableW, totalRowH - 1);
+      const totCy = curY + totalRowH / 2;
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '900 16.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('TOTAL', colLeftX, totCy);
+
+      ctx.textAlign = 'right';
+      ctx.fillText(`₹ ${totalAmount.toLocaleString('en-IN')} /-`, colRightX, totCy);
+      ctx.restore();
+
+      // Re-stroke rounded table outer border crisply
+      slipRoundRectPath(ctx, tblX, tblY, tableW, tableH, 12);
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.stroke();
+
+      // 5. Emerald Green Total Highlight Box (#16A34A)
+      const boxY = tblY + tableH + 22;
+      slipRoundRectPath(ctx, tblX, boxY, tableW, highlightBoxH, 13);
+      ctx.fillStyle = '#16A34A';
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`Total Amount: ₹ ${totalAmount.toLocaleString('en-IN')} /-`, baseW / 2, boxY + highlightBoxH / 2);
+
+      // 6. Warm Cream Amount-in-Words Pill with Soft Gold Border
+      const pillY = boxY + highlightBoxH + 18;
+      ctx.font = '700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const maxLineW = Math.max(...wordLines.map(l => ctx.measureText(l).width));
+      const pillW = Math.min(baseW - 44, maxLineW + 44);
+      const pillX = (baseW - pillW) / 2;
+
+      slipRoundRectPath(ctx, pillX, pillY, pillW, pillH, pillH / 2);
+      ctx.fillStyle = '#FEF9E7';
+      ctx.fill();
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = '#E5B82E';
+      ctx.stroke();
+
+      ctx.fillStyle = '#1E293B';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (wordLines.length === 1) {
+        ctx.fillText(wordLines[0], baseW / 2, pillY + pillH / 2);
+      } else {
+        const startTextY = pillY + pillH / 2 - ((wordLines.length - 1) * wordLineH) / 2;
+        wordLines.forEach((lineTxt, li) => {
+          ctx.fillText(lineTxt, baseW / 2, startTextY + li * wordLineH);
+        });
+      }
+
+      return canvas;
+    }
+
+    function shareCurrentDenomSlip() {
+      shareDenomSlipFromData(denomCounts, Date.now());
+    }
+
+    async function shareDenomSlipFromData(countsMap, timestampMs) {
+      const { totalAmount } = computeDenomTotals(countsMap);
+      if (totalAmount <= 0) {
+        return showToast(lang === 'ta' ? 'முதலில் நோட்டு எண்ணிக்கையை உள்ளிடவும்' : 'Enter at least one denomination count first');
+      }
+      const canvas = generateCashSlipCanvas(countsMap, timestampMs);
+      const dataUrl = canvas.toDataURL('image/png');
+      const fName = `cash-denomination-slip-${todayISO()}.png`;
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.shareImage === 'function') {
+        window.AndroidBridge.shareImage(fName, dataUrl);
+        return;
+      }
+
+      try {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (blob) {
+          const pngFile = new File([blob], fName, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [pngFile] })) {
+            await navigator.share({ files: [pngFile], title: 'Cash Denomination Slip' });
+            return;
+          }
+        }
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = fName;
+      a.click();
+      showToast('Cash Denomination Slip PNG downloaded');
     }
 
     // INIT
