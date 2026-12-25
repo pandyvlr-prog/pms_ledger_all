@@ -3433,6 +3433,275 @@
       border: 1px solid #D9A726;
     }
 
+    .pnl-print-only { display: none; }
+
+    /* Single-Pool P&L & Capital (Mobile 4-Block) */
+    .spnl-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 2px 0;
+    }
+    .spnl-page-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0F172A;
+      letter-spacing: -0.2px;
+    }
+    .spnl-page-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748B;
+      margin-top: 1px;
+    }
+    .spnl-add-exp-btn {
+      background: #F8D75E;
+      color: #0F172A;
+      border: 1.5px solid #D4AF37;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(212, 175, 55, 0.25);
+    }
+    .spnl-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .spnl-kpi-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 13px;
+      padding: 10px 8px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .spnl-kpi-card.net-neg { border-top: 3px solid #DC2626; }
+    .spnl-kpi-card.net-pos { border-top: 3px solid #16A34A; }
+    .spnl-kpi-card.cash-card { border-top: 3px solid #1D4ED8; }
+    .spnl-kpi-card.debt-card { border-top: 3px solid #D4AF37; }
+    .spnl-kpi-lbl {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #475569;
+      line-height: 1.2;
+    }
+    .spnl-kpi-val {
+      font-size: 13.5px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #0F172A;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .spnl-kpi-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: #64748B;
+      line-height: 1.2;
+    }
+    .spnl-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 12px 13px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .spnl-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .spnl-card-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #0F172A;
+    }
+    .spnl-pill-blue {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      white-space: nowrap;
+    }
+    .spnl-pill-slate {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+      white-space: nowrap;
+    }
+    .spnl-sum-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 12px;
+      color: #0F172A;
+      font-weight: 700;
+    }
+    .spnl-sum-hint {
+      font-size: 9.8px;
+      font-weight: 600;
+      color: #64748B;
+      display: block;
+      margin-top: 1px;
+    }
+    .spnl-sum-amt {
+      font-size: 12.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .spnl-sum-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      margin-top: 3px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border-top: 1.5px solid #CBD5E1;
+      border: 1px solid #CBD5E1;
+    }
+    .spnl-grp-card {
+      background: #FFFDF8;
+      border: 1px solid #E2D9C2;
+      border-radius: 11px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .spnl-grp-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .spnl-grp-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: #FEF9C3;
+      border: 1px solid #D4AF37;
+      color: #0F172A;
+      font-size: 10.5px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .spnl-status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .spnl-status-pill.done {
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+    .spnl-status-pill.pending {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+    }
+    .spnl-grp-detail {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #475569;
+      font-variant-numeric: tabular-nums;
+    }
+    .spnl-grp-foot {
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .spnl-ring-layout {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: #FBF8EE;
+      border: 1px solid #E5DEC9;
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+    .spnl-ring-rows {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .spnl-ring-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #334155;
+      font-weight: 700;
+    }
+    .spnl-ring-row strong {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .spnl-edit-bal-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #1D4ED8;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .spnl-unrealized-note {
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748B;
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      border-radius: 8px;
+      padding: 6px 8px;
+      line-height: 1.35;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
     @media print {
       html, body, .app-shell, .view-panel, .table-scroll, .home-scroll, .blue-ruled-scroll {
         height: auto !important;
@@ -3440,10 +3709,19 @@
         background: #FFFFFF !important;
         max-width: 100% !important;
         box-shadow: none !important;
-        padding-bottom: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
       }
-      .pastel-header, .bottom-nav, .fixed-controls, .modal-backdrop, .toast, .pin-overlay, .no-print {
+      .pastel-header, .bottom-nav, .fixed-controls, .modal-backdrop, .toast, .pin-overlay, .no-print, .spnl-screen-only {
         display: none !important;
+      }
+      .pnl-print-only {
+        display: block !important;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       table.ruled-table thead th, table.blue-ruled-table thead th {
         position: static !important;
@@ -3456,12 +3734,150 @@
         position: static !important;
         box-shadow: none !important;
       }
-      .blue-ruled-wrap, .report-card, .exec-card, .pb-card {
+      .blue-ruled-wrap, .report-card, .exec-card, .pb-card,
+      .pp-section, .pp-kpi-grid, .pp-side-grid, .pp-table tr {
         break-inside: avoid;
+        page-break-inside: avoid;
       }
       .exec-banner, .pb-banner {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+      }
+      .pp-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 8px;
+      }
+      .pp-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .pp-logo-box {
+        width: 40px;
+        height: 40px;
+        border-radius: 7px;
+        background: #0F172A;
+        border: 1.5px solid #D4AF37;
+        color: #F8D75E;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .pp-brand-name { font-size: 18px; font-weight: 900; color: #0F172A; letter-spacing: 0.4px; }
+      .pp-brand-sub { font-size: 9.5px; font-weight: 800; color: #1D4ED8; letter-spacing: 0.4px; margin-top: 2px; }
+      .pp-period-box { text-align: right; }
+      .pp-period-main { font-size: 11.5px; font-weight: 900; color: #0F172A; }
+      .pp-period-sub { font-size: 9.5px; font-weight: 700; color: #475569; margin-top: 2px; }
+      .pp-rule-blue { height: 2px; background: #1D4ED8; margin: 0; }
+      .pp-rule-gold { height: 1px; background: #D4AF37; margin: 2px 0 12px; }
+      .pp-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 13px;
+      }
+      .pp-kpi-box {
+        border: 1px solid #CBD5E1;
+        border-radius: 6px;
+        padding: 9px 11px;
+        background: #FFFFFF;
+      }
+      .pp-kpi-box.net-neg { border-top: 3px solid #DC2626; }
+      .pp-kpi-box.net-pos { border-top: 3px solid #16A34A; }
+      .pp-kpi-box.cash-box { border-top: 3px solid #1D4ED8; }
+      .pp-kpi-box.debt-box { border-top: 3px solid #D4AF37; }
+      .pp-kpi-lbl { font-size: 9px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.35px; }
+      .pp-kpi-val { font-size: 16px; font-weight: 900; font-variant-numeric: tabular-nums; margin: 2px 0; color: #0F172A; }
+      .pp-kpi-sub { font-size: 9px; font-weight: 600; color: #64748B; }
+      .pp-section { margin-bottom: 13px; }
+      .pp-sec-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px;
+        font-weight: 900;
+        color: #0F172A;
+        margin-bottom: 5px;
+      }
+      .pp-sec-tag {
+        font-size: 8.5px;
+        font-weight: 800;
+        color: #1D4ED8;
+        background: #EFF6FF;
+        border: 1px solid #BFDBFE;
+        padding: 1px 7px;
+        border-radius: 999px;
+      }
+      table.pp-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+        font-variant-numeric: tabular-nums;
+      }
+      table.pp-table thead th {
+        background: #1D4ED8;
+        color: #FFFFFF;
+        font-size: 8.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        padding: 6px 8px;
+        border: 1px solid #1D4ED8;
+        text-align: left;
+      }
+      table.pp-table thead th.r { text-align: right; }
+      table.pp-table thead th.c { text-align: center; }
+      table.pp-table tbody td {
+        padding: 6px 8px;
+        border: 1px solid #CBD5E1;
+        color: #0F172A;
+        font-weight: 600;
+        vertical-align: middle;
+      }
+      table.pp-table tbody td.r { text-align: right; font-weight: 700; white-space: nowrap; }
+      table.pp-table tbody td.c { text-align: center; }
+      table.pp-table tr.pp-total-row td {
+        background: #F8FAFC;
+        font-weight: 900;
+        border-top: 1.5px solid #94A3B8;
+        color: #0F172A;
+      }
+      .pp-grp-line1 { font-size: 10px; font-weight: 900; color: #0F172A; line-height: 1.25; }
+      .pp-grp-line2 { font-size: 8.8px; font-weight: 700; color: #1D4ED8; line-height: 1.25; margin-top: 1px; }
+      .pp-unrealized {
+        font-size: 8.6px;
+        color: #475569;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+      .pp-side-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .pp-footnote {
+        font-size: 8.8px;
+        color: #475569;
+        font-weight: 600;
+        line-height: 1.4;
+        margin: 8px 0 6px;
+      }
+      .pp-footer-rule { height: 1px; background: #D4AF37; margin-bottom: 5px; }
+      .pp-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 8.5px;
+        font-weight: 700;
+        color: #64748B;
       }
     }
 
@@ -5471,7 +5887,7 @@
         <div class="sub-page-bar">
           <button class="back-btn" onclick="switchView('home')">‹ Home</button>
           <div style="font-size:14px;font-weight:800;" data-i18n="qaReports">Reports (6-in-1)</div>
-          <button class="btn-sm btn-outline" onclick="window.print()">Print A4</button>
+          <button class="btn-sm btn-outline" onclick="window.print()" data-i18n="printA4Btn">Print A4</button>
         </div>
         <div class="month-bar">
           <button class="month-nav-btn" onclick="changeMonth(-1)">‹</button>
@@ -5484,7 +5900,7 @@
         <div class="pill-row">
           <button class="filter-pill active" id="repTabMonthly" onclick="setReportTab('monthly')">Cashflow</button>
           <button class="filter-pill" id="repTabYearly" onclick="setReportTab('yearly')">Yearly Summary</button>
-          <button class="filter-pill" id="repTabPnl" onclick="setReportTab('pnl')">P&amp;L &amp; Capital</button>
+          <button class="filter-pill" id="repTabPnl" onclick="setReportTab('pnl')" data-i18n="repTabPnl">P&amp;L &amp; Capital</button>
           <button class="filter-pill" id="repTabPassbook" onclick="setReportTab('passbook')">Passbook</button>
           <button class="filter-pill" id="repTabSchemes" onclick="setReportTab('schemes')">Schemes</button>
           <button class="filter-pill" id="repTabTowndept" onclick="setReportTab('towndept')">Town / Dept</button>
@@ -6060,6 +6476,13 @@
         <div class="form-grid-2">
           <div class="field"><label>Payout Date</label><input id="gtDate" type="date" /></div>
           <div class="field"><label>Payout Amount (₹)</label><input id="gtPayout" type="text" inputmode="numeric" data-inr-input="1" placeholder="50,000" /></div>
+        </div>
+        <div class="field">
+          <label>Payment Mode (Cash Pool)</label>
+          <select id="gtMode">
+            <option value="GPay">Bank / GPay</option>
+            <option value="Cash">Cash in Hand</option>
+          </select>
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
           <button type="button" class="btn-sm btn-rose" id="gtDelBtn" style="display:none;height:36px;" onclick="deleteGt()">Delete</button>
@@ -6748,7 +7171,8 @@
         denomDateLbl: 'Date:', denomNotesLbl: 'Total Notes / Coins:', denomTotalLbl: 'Total Amount:',
         denomColCurrency: 'CURRENCY', denomColCount: 'COUNT', denomColAmount: 'AMOUNT',
         denomSaveBtn: 'Save Tally', denomShareBtn: 'Share Slip (WhatsApp / Image)', denomSavedTitle: 'SAVED TALLIES',
-        denomSaveModalTitle: 'Save Cash Tally', denomSaveModalSub: 'Add an optional label or tap Save Tally immediately.'
+        denomSaveModalTitle: 'Save Cash Tally', denomSaveModalSub: 'Add an optional label or tap Save Tally immediately.',
+        printA4Btn: 'Print A4', repTabPnl: 'P&L & Capital'
       },
       ta: {
         langBtn: 'EN', headerSub: 'சீட்டு, கடன் & கிஃப்ட் மார்ட்', thisMonthCol: 'இந்த மாத மொத்த வசூல்',
@@ -6769,7 +7193,118 @@
         denomDateLbl: 'தேதி:', denomNotesLbl: 'மொத்த நோட்டுகள்:', denomTotalLbl: 'மொத்த தொகை:',
         denomColCurrency: 'நாணயம்', denomColCount: 'எண்ணிக்கை', denomColAmount: 'தொகை',
         denomSaveBtn: 'சேமிக்கவும்', denomShareBtn: 'ஸ்லிப் பகிர் (WhatsApp / Image)', denomSavedTitle: 'சேமித்த கணக்குகள்',
-        denomSaveModalTitle: 'கணக்கை சேமி', denomSaveModalSub: 'விருப்பப்பட்டால் குறிப்பு சேர்க்கவும் அல்லது உடனே சேமிக்கவும்.'
+        denomSaveModalTitle: 'கணக்கை சேமி', denomSaveModalSub: 'விருப்பப்பட்டால் குறிப்பு சேர்க்கவும் அல்லது உடனே சேமிக்கவும்.',
+        printA4Btn: 'A4 பிரிண்ட்', repTabPnl: 'லாப-நஷ்டம் & மூலதனம்'
+      }
+    };
+
+    const MONTHS_TA_FULL = ['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'];
+    const PNL_I18N = {
+      en: {
+        tabTitle: 'P&L & Capital',
+        addExpense: '+ Add Expense',
+        editOpening: 'Edit Opening Bal',
+        printSub: 'P&L & CAPITAL STATEMENT (SINGLE-POOL)',
+        periodLbl: 'Period:',
+        overallScope: 'Overall PMS Summary',
+        kpiNet: 'NET PROFIT',
+        kpiNetSub: 'Overall P&L',
+        kpiCash: 'CASH POOL',
+        kpiCashSub: 'Cash + Bank',
+        kpiDebt: 'EXTERNAL DEBT',
+        kpiDebtSub: 'Principal Due',
+        sumTitle: 'Single-Pool P&L Summary',
+        sumBadge: 'Overall PMS',
+        rowChitNet: 'Chit Net',
+        rowChitHint: '(Collected - GT Payout)',
+        rowIntInc: '+ Interest Income',
+        rowIntPaid: '- Interest Paid',
+        rowGiftExp: '- Gift Mart / Expenses',
+        rowNetTotal: 'Net Profit / Loss',
+        grpTitle: 'Group Pool Status (Revolving)',
+        grpBadge: 'Chronological',
+        collected: 'Collected',
+        gtPayout: 'GT Payout',
+        bonusGapNet: 'Bonus Gap / Net',
+        contract: 'Contract',
+        scheme: 'Scheme',
+        durSuffix: 'M',
+        emptyGroups: 'No active chit groups recorded yet.',
+        bottomTitle: 'Cash Pool & External Debt',
+        cashBreakTitle: 'CASH POOL BREAKDOWN',
+        cashInHand: 'Cash in Hand',
+        bankGpay: 'Bank / GPay',
+        totalCashPool: 'Total Cash Pool',
+        liabTitle: 'LIABILITIES & NET WORTH',
+        extDebtPrin: 'External Debt (Principal)',
+        netWorthLbl: 'Net Worth (Cash - Debt)',
+        colParticulars: 'PARTICULARS',
+        colAmount: 'AMOUNT',
+        colGroup: 'GROUP',
+        colGtStatus: 'GT STATUS',
+        colCollected: 'COLLECTED',
+        colGtPayout: 'GT PAYOUT',
+        colNetContract: 'NET / CONTRACT',
+        totalRow: 'TOTAL',
+        sfxGap: '(Gap)',
+        sfxMargin: '(Margin)',
+        unrealizedPrefix: 'Ongoing collection on pending seats (included in Cash Pool, not in Net Profit):',
+        footnote: 'Note: Borrowed or lent loan principal affects Cash Pool & Debt balances only, not Net Profit.',
+        footerSuffix: 'A4 Print Statement',
+        gtStatusFmt: (t, m, p) => `${t}/${m} GT Taken (${p} Pending)`
+      },
+      ta: {
+        tabTitle: 'லாப-நஷ்டம் & மூலதனம்',
+        addExpense: '+ செலவு பதிவு',
+        editOpening: 'ஆரம்ப இருப்பு',
+        printSub: 'லாப-நஷ்டம் & மூலதன அறிக்கை (ஒரே பூல்)',
+        periodLbl: 'காலம்:',
+        overallScope: 'மொத்த PMS சுருக்கம்',
+        kpiNet: 'நிகர லாபம்',
+        kpiNetSub: 'மொத்த லாப-நஷ்டம்',
+        kpiCash: 'மொத்த கையிருப்பு',
+        kpiCashSub: 'ரொக்கம் + வங்கி',
+        kpiDebt: 'வெளிக்கடன்',
+        kpiDebtSub: 'அசல் நிலுவை',
+        sumTitle: 'மொத்த லாப-நஷ்டக் கணக்கு',
+        sumBadge: 'மொத்த PMS',
+        rowChitNet: 'சீட்டு நிகரம்',
+        rowChitHint: '(வசூல் - பட்டுவாடா)',
+        rowIntInc: '+ வட்டி வருமானம்',
+        rowIntPaid: '- கட்டிய வட்டி',
+        rowGiftExp: '- கிப்ட் மார்ட் / செலவுகள்',
+        rowNetTotal: 'நிகர லாபம் / நஷ்டம்',
+        grpTitle: 'குழுக்களின் நிலை (சுழற்சி)',
+        grpBadge: 'கால வரிசைப்படி',
+        collected: 'வசூல்',
+        gtPayout: 'பட்டுவாடா',
+        bonusGapNet: 'போனஸ் இடைவெளி / நிகரம்',
+        contract: 'திட்டத் தொகை',
+        scheme: 'திட்டம்',
+        durSuffix: ' மா.',
+        emptyGroups: 'நடப்பு சீட்டு குழுக்கள் இன்னும் இல்லை.',
+        bottomTitle: 'கையிருப்பு & வெளிக்கடன்',
+        cashBreakTitle: 'கையிருப்பு விபரம்',
+        cashInHand: 'கையிலுள்ள ரொக்கம்',
+        bankGpay: 'வங்கி / GPay',
+        totalCashPool: 'மொத்த கையிருப்பு',
+        liabTitle: 'கடன் & நிகர மதிப்பு',
+        extDebtPrin: 'வெளிக்கடன் (அசல்)',
+        netWorthLbl: 'நிகர மதிப்பு (ரொக்கம் - கடன்)',
+        colParticulars: 'விவரம்',
+        colAmount: 'தொகை',
+        colGroup: 'குழு',
+        colGtStatus: 'பட்டுவாடா நிலை',
+        colCollected: 'வசூல்',
+        colGtPayout: 'பட்டுவாடா',
+        colNetContract: 'நிகரம் / திட்டம்',
+        totalRow: 'மொத்தம்',
+        sfxGap: '(இடைவெளி)',
+        sfxMargin: '(உபரி)',
+        unrealizedPrefix: 'நிலுவை சீட்டுகளின் நடப்பு வசூல் (கையிருப்பில் சேரும், நிகர லாபத்தில் சேராது):',
+        footnote: 'குறிப்பு: வாங்கிய அல்லது கொடுத்த கடன் அசல் கையிருப்பு மற்றும் கடன் நிலுவையை மட்டுமே மாற்றும்; நிகர லாபத்தில் சேராது.',
+        footerSuffix: 'A4 பிரிண்ட் அறிக்கை',
+        gtStatusFmt: (t, m, p) => `${t}/${m} சீட்டு எடுத்தவர் (${p} நிலுவை)`
       }
     };
 
@@ -9653,62 +10188,240 @@
       return { cash, gpay, total: cash + gpay };
     }
 
-    function computeGroupPoolStatuses() {
+    function fmtSignedINR(n) {
+      const num = Math.round(Number(n) || 0);
+      return (num >= 0 ? '+₹' : '-₹') + Math.abs(num).toLocaleString('en-IN');
+    }
+
+    function isChitSeatActive(c) {
+      if (!c || typeof c !== 'object') return false;
+      if (c.inactive === true || c.cancelled === true || c.canceled === true) return false;
+      const st = String(c.status || '').trim().toLowerCase();
+      if (st === 'inactive' || st === 'cancelled' || st === 'canceled') return false;
+      return true;
+    }
+
+    function resolveTrueSchemeValue(chit, gtRec = null) {
+      if (chit && Number(chit.schemeValue) > 0) return Math.round(Number(chit.schemeValue));
+      if (chit && Number(chit.val) > 0) return Math.round(Number(chit.val));
+      if (gtRec && gtRec.scheme) {
+        const parsed = parseSchemeLabel(gtRec.scheme);
+        if (parsed.val > 0) return parsed.val;
+      }
+      if (gtRec && Number(gtRec.schemeValue) > 0) return Math.round(Number(gtRec.schemeValue));
+      const dur = chit ? (Number(chit.dur) || 12) : (gtRec ? parseSchemeLabel(gtRec.scheme).dur : 12);
+      const val = chit ? (Number(chit.val) || 0) : 0;
+      return getSchemeContractTotal(dur, val);
+    }
+
+    function parseGroupMonthYear(groupStr) {
+      const s = String(groupStr || '').trim().toUpperCase();
+      const parts = s.split(/\s+/);
+      const mIdx = MONTHS.indexOf(parts[0]);
+      const yr = parseInt(parts[1], 10);
+      return {
+        startMonth: mIdx >= 0 ? mIdx : 0,
+        startYear: !isNaN(yr) && yr > 1990 ? yr : curYear
+      };
+    }
+
+    function formatMonthYearLabel(mIdx, yr, curLang = lang) {
+      const safeIdx = Math.max(0, Math.min(11, Number(mIdx) || 0));
+      return `${curLang === 'ta' ? MONTHS_TA_FULL[safeIdx] : MONTHS[safeIdx]} ${yr}`;
+    }
+
+    function computeGroupPoolStatuses(cutoffYM = null) {
       const groups = {};
-      (state.chits || []).forEach(c => {
-        const dur = Number(c.dur) || 12;
-        const gKey = `${MONTHS[c.startMonth]} ${c.startYear} • ${dur}M`;
+      const gtByChitId = {};
+      (state.gtRecords || []).forEach(g => {
+        if (!g || !g.chitId) return;
+        const gYm = String(g.date || '').slice(0, 7);
+        if (cutoffYM && gYm && gYm > cutoffYM) return;
+        gtByChitId[g.chitId] = g;
+      });
+
+      const ensureGroup = (startYear, startMonth, schemeValue, dur) => {
+        const gKey = `${startYear}-${String(startMonth).padStart(2, '0')}-${schemeValue}-${dur}`;
         if (!groups[gKey]) {
           groups[gKey] = {
             key: gKey,
-            dur,
-            sort: (Number(c.startYear) || 0) * 120 + (Number(c.startMonth) || 0) * 10 + (dur === 20 ? 1 : 0),
+            startYear: Number(startYear) || 0,
+            startMonth: Number(startMonth) || 0,
+            schemeValue: Number(schemeValue) || 0,
+            dur: Number(dur) || 12,
             memberCount: 0,
             gtTakenCount: 0,
+            pendingCount: 0,
             collected: 0,
             payouts: 0,
-            contractSum: 0,
-            distinctContracts: new Set()
+            realizedCollected: 0,
+            realizedNet: 0,
+            pendingCollected: 0,
+            pendingContractSum: 0,
+            contractSum: 0
           };
         }
-        const grp = groups[gKey];
-        grp.memberCount++;
-        const ct = getSchemeContractTotal(dur, c.val);
-        grp.contractSum += ct;
-        grp.distinctContracts.add(ct);
+        return groups[gKey];
+      };
+
+      const seenActiveChitIds = new Set();
+
+      (state.chits || []).forEach(c => {
+        if (!isChitSeatActive(c)) return;
+        seenActiveChitIds.add(c.id);
+        const dur = Number(c.dur) || 12;
+        const startYear = Number(c.startYear) || curYear;
+        const startMonth = Number(c.startMonth) || 0;
+        const gt = gtByChitId[c.id] || null;
+        const schemeValue = resolveTrueSchemeValue(c, gt);
+        const grp = ensureGroup(startYear, startMonth, schemeValue, dur);
+
+        let seatCollected = 0;
         Object.entries(state.chitPayments || {}).forEach(([pk, pv]) => {
-          if (pk.startsWith(c.id + '_') && pv && pv.paid) {
-            const [py, pm] = pk.slice(c.id.length + 1).split('-').map(Number);
-            const idx = getChitMonthIndex(c, py, (pm || 1) - 1);
-            grp.collected += getChitInstallment(c.dur, c.val, idx);
-          }
+          if (!pk.startsWith(c.id + '_') || !pv || !pv.paid) return;
+          const pym = pk.slice(c.id.length + 1);
+          if (cutoffYM && pym && pym > cutoffYM) return;
+          const [py, pm] = pym.split('-').map(Number);
+          const idx = getChitMonthIndex(c, py, (pm || 1) - 1);
+          seatCollected += getChitInstallment(c.dur, c.val, idx);
+        });
+
+        const ct = getSchemeContractTotal(dur, c.val || schemeValue);
+        grp.memberCount++;
+        grp.contractSum += ct;
+        grp.collected += seatCollected;
+
+        if (gt) {
+          const payoutAmt = Number(gt.payout) || 0;
+          grp.gtTakenCount++;
+          grp.payouts += payoutAmt;
+          grp.realizedCollected += seatCollected;
+          grp.realizedNet += (seatCollected - payoutAmt);
+        } else {
+          grp.pendingCount++;
+          grp.pendingCollected += seatCollected;
+          grp.pendingContractSum += ct;
+        }
+      });
+
+      // Handle orphan legacy GT records whose chit record no longer exists
+      const inactiveChitIds = new Set((state.chits || []).filter(c => !isChitSeatActive(c)).map(c => c.id));
+      (state.gtRecords || []).forEach(g => {
+        if (!g) return;
+        const gYm = String(g.date || '').slice(0, 7);
+        if (cutoffYM && gYm && gYm > cutoffYM) return;
+        if (g.chitId && (seenActiveChitIds.has(g.chitId) || inactiveChitIds.has(g.chitId))) return;
+        const parsed = parseSchemeLabel(g.scheme);
+        const my = parseGroupMonthYear(g.group);
+        const schemeValue = resolveTrueSchemeValue(null, g);
+        const grp = ensureGroup(my.startYear, my.startMonth, schemeValue, parsed.dur || 12);
+        const payoutAmt = Number(g.payout) || 0;
+        const ct = getSchemeContractTotal(parsed.dur || 12, schemeValue);
+        grp.memberCount++;
+        grp.gtTakenCount++;
+        grp.payouts += payoutAmt;
+        grp.contractSum += ct;
+        grp.realizedNet += (0 - payoutAmt);
+      });
+
+      return Object.values(groups).sort((a, b) =>
+        (a.startYear - b.startYear) ||
+        (a.startMonth - b.startMonth) ||
+        (a.schemeValue - b.schemeValue) ||
+        (a.dur - b.dur)
+      );
+    }
+
+    function computeSinglePoolSnapshot(y, m) {
+      const cutoffYM = ymKey(y, m);
+      const groups = computeGroupPoolStatuses(cutoffYM);
+
+      let totalMembers = 0, totalTaken = 0, totalPending = 0;
+      let totalCollected = 0, totalPayouts = 0;
+      let realizedChitNet = 0, unrealizedPendingCol = 0;
+      groups.forEach(g => {
+        totalMembers += g.memberCount;
+        totalTaken += g.gtTakenCount;
+        totalPending += g.pendingCount;
+        totalCollected += g.collected;
+        totalPayouts += g.payouts;
+        realizedChitNet += g.realizedNet;
+        unrealizedPendingCol += g.pendingCollected;
+      });
+
+      // Interest Income (cumulative <= cutoffYM)
+      let interestIncome = 0;
+      (state.loans || []).forEach(l => {
+        Object.entries(state.loanPayments || {}).forEach(([k, v]) => {
+          if (!k.startsWith(l.id + '_') || !v || !v.paid) return;
+          const pym = k.slice(l.id.length + 1);
+          if (pym > cutoffYM) return;
+          interestIncome += Number(v.interest) || 0;
         });
       });
 
-      (state.gtRecords || []).forEach(g => {
-        const info = resolveGtSchemeInfo(g);
-        const chit = (state.chits || []).find(c => c.id === g.chitId);
-        const gKey = chit
-          ? `${MONTHS[chit.startMonth]} ${chit.startYear} • ${Number(chit.dur) || 12}M`
-          : `${g.group || 'JAN 2026'} • ${info.dur}M`;
-        if (!groups[gKey]) {
-          groups[gKey] = {
-            key: gKey,
-            dur: info.dur,
-            sort: 0,
-            memberCount: 0,
-            gtTakenCount: 0,
-            collected: 0,
-            payouts: 0,
-            contractSum: info.contractTotal,
-            distinctContracts: new Set([info.contractTotal])
-          };
-        }
-        groups[gKey].gtTakenCount++;
-        groups[gKey].payouts += info.payout;
+      // External Borrowing Interest Paid (cumulative <= cutoffYM)
+      let interestPaid = 0;
+      (state.myLoans || []).forEach(ml => {
+        Object.entries(state.myLoanPayments || {}).forEach(([k, v]) => {
+          if (!k.startsWith(ml.id + '_') || !v || !v.paid) return;
+          const pym = k.slice(ml.id.length + 1);
+          if (pym > cutoffYM) return;
+          interestPaid += Number(v.amount) || 0;
+        });
       });
 
-      return Object.values(groups).sort((a, b) => a.sort - b.sort);
+      // Gift Mart & Operating Expenses (cumulative <= cutoffYM)
+      let manualExpenses = 0;
+      (state.expenses || []).forEach(e => {
+        const eYm = String(e.date || '').slice(0, 7);
+        if (eYm && eYm > cutoffYM) return;
+        manualExpenses += Number(e.amount) || 0;
+      });
+      let giftMartExp = 0;
+      getDeliveredGiftExpenseEntries().forEach(ge => {
+        const gYm = String(ge.date || '').slice(0, 7);
+        if (gYm && gYm > cutoffYM) return;
+        giftMartExp += Number(ge.amount) || 0;
+      });
+      const giftAndExpenses = manualExpenses + giftMartExp;
+
+      // Single-Pool P&L Total (Strictly excludes borrowed/lent principal & opening balance)
+      const netProfit = realizedChitNet + interestIncome - interestPaid - giftAndExpenses;
+
+      // Cash Pool & External Debt Balance Sheet (cumulative <= cutoffYM)
+      const liq = computeLiquidCapital(cutoffYM, false);
+      let externalDebt = 0;
+      (state.myLoans || []).forEach(ml => {
+        if (ml.closed) return;
+        const mlYm = String(ml.loanDate || '').slice(0, 7);
+        if (mlYm && mlYm > cutoffYM) return;
+        externalDebt += getMyLoanBalAsOf(ml, y, m);
+      });
+      const netWorth = liq.total - externalDebt;
+
+      return {
+        cutoffYM,
+        groups,
+        totalMembers,
+        totalTaken,
+        totalPending,
+        totalCollected,
+        totalPayouts,
+        realizedChitNet,
+        unrealizedPendingCol,
+        interestIncome,
+        interestPaid,
+        manualExpenses,
+        giftMartExp,
+        giftAndExpenses,
+        netProfit,
+        cashInHand: liq.cash,
+        bankGpay: liq.gpay,
+        cashPool: liq.total,
+        externalDebt,
+        netWorth
+      };
     }
 
     function fmtDrCrBal(val) {
@@ -9891,367 +10604,363 @@
             </div>
           </div>`;
       } else if (reportTab === 'pnl') {
-        const m = getPeriodOperatingMetrics(curYear, curMonth, pnlScope);
-        const periodTitle = pnlScope === 'year' ? `Full Year ${curYear}` : `${MONTHS[curMonth]} ${curYear}`;
-        const activeChitsCnt = (state.chits || []).length;
-        const activeLoansCnt = (state.loans || []).filter(l => !l.closed).length;
-        const activeMyLoansCnt = (state.myLoans || []).filter(ml => !ml.closed).length;
-        let mlTotalPayable = 0;
-        (state.myLoans || []).forEach(ml => { if (!ml.closed) mlTotalPayable += getMyLoanBalAsOf(ml, curYear, curMonth); });
+        const t = PNL_I18N[lang] || PNL_I18N.en;
+        const snap = computeSinglePoolSnapshot(curYear, curMonth);
+        const periodLabel = formatMonthYearLabel(curMonth, curYear, lang);
+        const isNetPos = snap.netProfit >= 0;
+        const netColor = isNetPos ? '#16A34A' : '#DC2626';
+        const chitColor = snap.realizedChitNet >= 0 ? '#16A34A' : '#DC2626';
+        const cashColor = snap.cashPool >= 0 ? '#0F172A' : '#DC2626';
 
-        const isProfit = m.operatingNetProfit >= 0;
-        const statusBadgeTxt = isProfit
-          ? (pnlScope === 'year' ? 'Net Annual Profit' : 'Net Monthly Profit')
-          : 'Net Operating Deficit';
-
-        const barDenom = Math.max(1, m.totalIncomeForBar + m.totalExpenseForBar);
-        const incPct = m.totalIncomeForBar + m.totalExpenseForBar > 0 ? Math.round((m.totalIncomeForBar / barDenom) * 100) : 50;
-        const expPct = m.totalIncomeForBar + m.totalExpenseForBar > 0 ? (100 - incPct) : 50;
-
-        const chitMarginSub = m.gtCount > 0
-          ? `${m.gtCount} GT payout${m.gtCount > 1 ? 's' : ''} • Contract ${fmtINR(m.gtTotalContract)} vs Paid ${fmtINR(m.gtPayout)}`
-          : `No GT payouts disbursed in ${periodTitle}`;
-        const expSubParts = [];
-        if (m.manualExpenses > 0) expSubParts.push(`Manual: ${fmtINR(m.manualExpenses)} (${m.manualExpItems.length})`);
-        if (m.giftMartExp > 0) expSubParts.push(`Delivered Gifts: ${fmtINR(m.giftMartExp)} (${m.giftMartItems.length})`);
-        const expSubTxt = expSubParts.length ? expSubParts.join(' • ') : 'No logged expenses or Gift Mart deliveries';
-
-        // Group-wise Chit Pool Status (Chronological)
-        const groupList = computeGroupPoolStatuses();
-        const groupRowsHtml = groupList.length ? groupList.map(g => {
-          const bal = g.collected - g.payouts;
-          const totalSlots = Math.max(g.dur, g.memberCount);
-          const pendingSlots = Math.max(0, totalSlots - g.gtTakenCount);
-          const contractText = g.distinctContracts.size === 1
-            ? `Scheme Contract: ${fmtINR([...g.distinctContracts][0])}`
-            : `Total Contract: ${fmtINR(g.contractSum)}`;
-          return `
-            <div class="group-pool-row">
-              <div class="group-pool-top">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <span class="group-badge">${esc(g.key)}</span>
-                  <span class="exec-chip blue">${g.gtTakenCount}/${totalSlots} GT Taken (${pendingSlots} Pending)</span>
-                </div>
-                <strong style="font-size:13px;font-variant-numeric:tabular-nums;color:${bal >= 0 ? '#16A34A' : '#EF4444'};">${bal >= 0 ? '+' : ''}${fmtINR(bal)}</strong>
-              </div>
-              <div class="group-pool-sub">
-                <span>Collected: ${fmtINR(g.collected)} • GT Taken: ${fmtINR(g.payouts)}</span>
-                <span style="color:#1E3A8A;font-weight:800;">${contractText}</span>
-              </div>
-            </div>`;
-        }).join('') : `<div class="rep-sub">No chit groups recorded yet</div>`;
-
-        // Liquid Capital Allocation & SVG Donut Chart
-        const capCutoff = pnlScope === 'year' ? `${curYear}-12` : ymKey(curYear, curMonth);
-        const liq = computeLiquidCapital(capCutoff, false);
-        const cashPos = Math.max(0, liq.cash);
-        const gpayPos = Math.max(0, liq.gpay);
-        const splitDenom = cashPos + gpayPos;
-        const cashShare = splitDenom > 0 ? Math.round((cashPos / splitDenom) * 100) : 50;
-        const gpayShare = splitDenom > 0 ? (100 - cashShare) : 50;
-        const donutR = 34;
-        const donutC = 2 * Math.PI * donutR;
-        const cashArc = splitDenom > 0 ? (cashPos / splitDenom) * donutC : donutC * 0.5;
-        const gpayArc = donutC - cashArc;
-        const openCash = Number(state.openingCapital && state.openingCapital.cash) || 0;
-        const openGpay = Number(state.openingCapital && state.openingCapital.gpay) || 0;
-
-        // 12-Month Trend Data (JAN-DEC of curYear)
-        const monthSeries = [];
-        let maxBarVal = 1000;
-        let ytdMargin = 0, ytdLoanInt = 0, ytdExp = 0, ytdNet = 0;
-        for (let mo = 0; mo < 12; mo++) {
-          const mm = getPeriodOperatingMetrics(curYear, mo, 'month');
-          const mIncome = mm.loanIntIncome + Math.max(0, mm.netChitMargin);
-          const mExpense = mm.mlIntPaid + mm.totalGiftAndOpEx + Math.max(0, -mm.netChitMargin);
-          maxBarVal = Math.max(maxBarVal, mIncome, mExpense);
-          ytdMargin += mm.netChitMargin;
-          ytdLoanInt += mm.loanIntIncome;
-          ytdExp += (mm.mlIntPaid + mm.totalGiftAndOpEx);
-          ytdNet += mm.operatingNetProfit;
-          monthSeries.push({
-            mo,
-            label: MONTHS[mo],
-            chitMargin: mm.netChitMargin,
-            loanInt: mm.loanIntIncome,
-            expenses: mm.mlIntPaid + mm.totalGiftAndOpEx,
-            netProfit: mm.operatingNetProfit,
-            barInc: mIncome,
-            barExp: mExpense
-          });
+        // Safe SVG Ring Chart (handles positive, zero, and negative Cash Pool cleanly)
+        const ringR = 34;
+        const ringC = 2 * Math.PI * ringR;
+        let ringSvg = '';
+        if (snap.cashPool <= 0) {
+          const strokeCol = snap.cashPool < 0 ? '#DC2626' : '#CBD5E1';
+          const trackCol = snap.cashPool < 0 ? '#FEE2E2' : '#F1F5F9';
+          ringSvg = `
+            <svg width="90" height="90" viewBox="0 0 90 90" style="flex-shrink:0;" role="img" aria-label="${esc(t.kpiCash)}">
+              <circle cx="45" cy="45" r="${ringR}" fill="none" stroke="${trackCol}" stroke-width="11"/>
+              <circle cx="45" cy="45" r="${ringR}" fill="none" stroke="${strokeCol}" stroke-width="11" stroke-dasharray="${ringC.toFixed(2)} 0" transform="rotate(-90 45 45)" opacity="${snap.cashPool < 0 ? '0.85' : '0.7'}"/>
+              <text x="45" y="40" text-anchor="middle" font-size="7.2" font-weight="800" fill="#64748B">${esc(t.kpiCash)}</text>
+              <text x="45" y="53" text-anchor="middle" font-size="9.5" font-weight="900" fill="${cashColor}">${fmtINR(snap.cashPool)}</text>
+            </svg>`;
+        } else {
+          const cPos = Math.max(0, snap.cashInHand);
+          const bPos = Math.max(0, snap.bankGpay);
+          const denom = cPos + bPos;
+          const cashRatio = denom > 0 ? Math.min(1, Math.max(0, cPos / denom)) : 0.5;
+          const cashArc = Math.max(0, Math.min(ringC, cashRatio * ringC));
+          const bankArc = Math.max(0, ringC - cashArc);
+          ringSvg = `
+            <svg width="90" height="90" viewBox="0 0 90 90" style="flex-shrink:0;" role="img" aria-label="${esc(t.kpiCash)}">
+              <circle cx="45" cy="45" r="${ringR}" fill="none" stroke="#1D4ED8" stroke-width="11"/>
+              <circle cx="45" cy="45" r="${ringR}" fill="none" stroke="#D4AF37" stroke-width="11" stroke-dasharray="${cashArc.toFixed(2)} ${bankArc.toFixed(2)}" transform="rotate(-90 45 45)"/>
+              <text x="45" y="40" text-anchor="middle" font-size="7.2" font-weight="800" fill="#64748B">${esc(t.kpiCash)}</text>
+              <text x="45" y="53" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0F172A">${fmtINR(snap.cashPool)}</text>
+            </svg>`;
         }
 
-        // Compact grouped vertical SVG bar chart (JAN–DEC)
-        const svgW = 360, svgH = 128, plotTop = 12, plotBot = 102, plotH = plotBot - plotTop;
-        const colW = svgW / 12;
-        const barsSvg = monthSeries.map((pt, idx) => {
-          const xBase = idx * colW + 4;
-          const bw = 9;
-          const incH = Math.max(pt.barInc > 0 ? 3 : 0, Math.round((pt.barInc / maxBarVal) * plotH));
-          const expH = Math.max(pt.barExp > 0 ? 3 : 0, Math.round((pt.barExp / maxBarVal) * plotH));
-          const isCur = idx === curMonth;
+        // Mobile Group Pool Cards
+        const mobileGroupHtml = snap.groups.length ? snap.groups.map(g => {
+          const monYr = formatMonthYearLabel(g.startMonth, g.startYear, lang);
+          const badgeTxt = `${monYr} • ${fmtINR(g.schemeValue)} • ${g.dur}${t.durSuffix}`;
+          const statusTxt = t.gtStatusFmt(g.gtTakenCount, g.memberCount, g.pendingCount);
+          const statusCls = g.pendingCount === 0 ? 'done' : 'pending';
+          const netVal = g.gtTakenCount > 0 ? g.realizedNet : 0;
+          const netClsColor = netVal < 0 ? '#DC2626' : '#16A34A';
+          const bottomLine = g.gtTakenCount > 0
+            ? `<div class="spnl-grp-foot" style="color:${g.realizedNet < 0 ? '#DC2626' : '#16A34A'};">${esc(t.bonusGapNet)}: ${fmtSignedINR(g.realizedNet)}</div>`
+            : `<div class="spnl-grp-foot" style="color:#1D4ED8;">${esc(t.contract)}: ${fmtINR(g.pendingContractSum)}</div>`;
           return `
-            ${isCur ? `<rect x="${idx * colW + 1}" y="${plotTop - 4}" width="${colW - 2}" height="${plotH + 26}" rx="5" fill="#EFF6FF"/>` : ''}
-            <rect x="${xBase}" y="${plotBot - incH}" width="${bw}" height="${incH}" rx="2.5" fill="#16A34A"/>
-            <rect x="${xBase + bw + 2}" y="${plotBot - expH}" width="${bw}" height="${expH}" rx="2.5" fill="#EF4444"/>
-            <text x="${idx * colW + colW / 2}" y="${svgH - 6}" text-anchor="middle" font-size="8.5" font-weight="${isCur ? '900' : '700'}" fill="${isCur ? '#1D4ED8' : '#64748B'}">${pt.label}</text>`;
-        }).join('');
+            <div class="spnl-grp-card">
+              <div class="spnl-grp-top">
+                <div style="display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;">
+                  <span class="spnl-grp-badge">${esc(badgeTxt)}</span>
+                  <span class="spnl-status-pill ${statusCls}">${esc(statusTxt)}</span>
+                </div>
+                <strong style="font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:${netClsColor};">${fmtSignedINR(netVal)}</strong>
+              </div>
+              <div class="spnl-grp-detail">${esc(t.collected)}: ${fmtINR(g.collected)} • ${esc(t.gtPayout)}: ${fmtINR(g.payouts)}</div>
+              ${bottomLine}
+            </div>`;
+        }).join('') : `<div class="rep-sub">${esc(t.emptyGroups)}</div>`;
 
-        const trendTableRows = monthSeries.map(pt => `
-          <tr class="${pt.mo === curMonth ? 'selected-month-row' : ''}">
-            <td style="font-weight:900;color:${pt.mo === curMonth ? '#1D4ED8' : 'var(--slate-900)'};">${pt.label}</td>
-            <td class="amt-cell" style="color:${pt.chitMargin >= 0 ? '#16A34A' : '#EF4444'};">${pt.chitMargin >= 0 ? '+' : ''}${fmtINR(pt.chitMargin)}</td>
-            <td class="amt-cell" style="color:#16A34A;">${fmtINR(pt.loanInt)}</td>
-            <td class="amt-cell" style="color:#EF4444;">${fmtINR(pt.expenses)}</td>
-            <td class="amt-cell" style="font-weight:900;color:${pt.netProfit >= 0 ? '#16A34A' : '#EF4444'};">${pt.netProfit >= 0 ? '+' : ''}${fmtINR(pt.netProfit)}</td>
-          </tr>`).join('');
+        // Print A4 Group Table Rows (2-line GROUP cell)
+        const printGroupRows = snap.groups.length ? snap.groups.map(g => {
+          const monYr = formatMonthYearLabel(g.startMonth, g.startYear, lang);
+          const line1 = `${monYr} • ${g.dur}${t.durSuffix}`;
+          const line2 = `${t.scheme}: ${fmtINR(g.schemeValue)}`;
+          const statusTxt = t.gtStatusFmt(g.gtTakenCount, g.memberCount, g.pendingCount);
+          let netContractCell = '';
+          if (g.gtTakenCount > 0) {
+            const sfx = g.realizedNet < 0 ? ` ${t.sfxGap}` : (g.realizedNet > 0 ? ` ${t.sfxMargin}` : '');
+            const cCol = g.realizedNet < 0 ? '#DC2626' : '#16A34A';
+            netContractCell = `<span style="color:${cCol};font-weight:800;">${fmtSignedINR(g.realizedNet)}${esc(sfx)}</span>`;
+          } else {
+            netContractCell = `<span style="color:#1D4ED8;font-weight:700;">${esc(t.contract)}: ${fmtINR(g.pendingContractSum)}</span>`;
+          }
+          return `
+            <tr>
+              <td>
+                <div class="pp-grp-line1">${esc(line1)}</div>
+                <div class="pp-grp-line2">${esc(line2)}</div>
+              </td>
+              <td class="c" style="font-size:9px;font-weight:700;">${esc(statusTxt)}</td>
+              <td class="r">${fmtINR(g.collected)}</td>
+              <td class="r">${fmtINR(g.payouts)}</td>
+              <td class="r">${netContractCell}</td>
+            </tr>`;
+        }).join('') : `<tr><td colspan="5" class="c" style="color:#64748B;padding:10px;">${esc(t.emptyGroups)}</td></tr>`;
 
-        // Circular Chit Rotation Pool SVG Diagram
-        const surplusColor = m.chitPoolSurplus >= 0 ? '#16A34A' : '#EF4444';
-        const rotationSvg = `
-          <svg viewBox="0 0 340 124" width="100%" style="display:block;max-height:132px;" role="img" aria-label="Chit Rotation Pool Diagram">
-            <defs>
-              <marker id="rotArrBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
-              </marker>
-              <marker id="rotArrGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#CA8A04"/>
-              </marker>
-            </defs>
-            <!-- Top & Bottom Rotation Arcs -->
-            <path d="M 96 34 C 134 8, 206 8, 244 34" fill="none" stroke="#1D4ED8" stroke-width="2.4" stroke-dasharray="4 3" marker-end="url(#rotArrBlue)"/>
-            <path d="M 244 90 C 206 116, 134 116, 96 90" fill="none" stroke="#CA8A04" stroke-width="2.4" stroke-dasharray="4 3" marker-end="url(#rotArrGold)"/>
-            <!-- Left Box: Chit Collection -->
-            <rect x="6" y="34" width="96" height="56" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
-            <text x="54" y="54" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E40AF">CHIT COLLECTION</text>
-            <text x="54" y="75" text-anchor="middle" font-size="13" font-weight="900" fill="#1D4ED8">${fmtINR(m.chitCol)}</text>
-            <!-- Center Circle: Pool Surplus / Deficit -->
-            <circle cx="170" cy="62" r="40" fill="#FFFDF8" stroke="${surplusColor}" stroke-width="2.5"/>
-            <text x="170" y="52" text-anchor="middle" font-size="7.8" font-weight="800" fill="#64748B">POOL ${m.chitPoolSurplus >= 0 ? 'SURPLUS' : 'DEFICIT'}</text>
-            <text x="170" y="70" text-anchor="middle" font-size="12" font-weight="900" fill="${surplusColor}">${m.chitPoolSurplus >= 0 ? '+' : ''}${fmtINR(m.chitPoolSurplus)}</text>
-            <text x="170" y="83" text-anchor="middle" font-size="7.5" font-weight="700" fill="#94A3B8">Col − GT Pay</text>
-            <!-- Right Box: GT Payouts -->
-            <rect x="238" y="34" width="96" height="56" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"/>
-            <text x="286" y="54" text-anchor="middle" font-size="8.5" font-weight="800" fill="#991B1B">GT PAYOUTS</text>
-            <text x="286" y="75" text-anchor="middle" font-size="13" font-weight="900" fill="#EF4444">${fmtINR(m.gtPayout)}</text>
-          </svg>`;
-
-        const surplusAlertHtml = (m.chitPoolSurplus > 0 && mlTotalPayable > 0) ? `
-          <div class="surplus-callout">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:1px;">
-              <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" fill="#FACC15" stroke="#854D0E" stroke-width="1.6"/>
-              <text x="12" y="15.5" text-anchor="middle" font-size="10.5" font-weight="900" fill="#422006">₹</text>
-            </svg>
-            <div><strong>Surplus Action:</strong> ${fmtINR(m.chitPoolSurplus)} available in Chit Pool. Consider repaying My Loans bank gold loan principal (${fmtINR(mlTotalPayable)} active) to save on monthly interest!</div>
-          </div>` : '';
+        const unrealizedNoteMobile = snap.unrealizedPendingCol > 0
+          ? `<div class="spnl-unrealized-note">${esc(t.unrealizedPrefix)} <strong>${fmtINR(snap.unrealizedPendingCol)}</strong></div>`
+          : '';
+        const unrealizedNotePrint = snap.unrealizedPendingCol > 0
+          ? `<div class="pp-unrealized">${esc(t.unrealizedPrefix)} ${fmtINR(snap.unrealizedPendingCol)}</div>`
+          : '';
 
         box.innerHTML = `
-          <!-- 1. EXECUTIVE HEADER & EXPENSE LOGGER -->
-          <div class="exec-banner">
-            <div class="exec-banner-top">
-              <div class="exec-title-wrap">
-                <div class="exec-emblem">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/><path d="M16 7h4v4"/>
-                  </svg>
-                </div>
-                <div style="min-width:0;">
-                  <div class="exec-title">P&amp;L &amp; Capital</div>
-                  <div class="exec-sub">${activeChitsCnt} Chits • ${activeLoansCnt} Loans • ${activeMyLoansCnt} External Debt • ${periodTitle}</div>
-                </div>
-              </div>
-              <button type="button" class="exec-add-btn no-print" onclick="openExpenseModal()">+ Add Expense</button>
-            </div>
-            <div class="exec-controls-row">
-              <div class="exec-period-mini">
-                <button type="button" class="exec-nav-sm no-print" onclick="changeMonth(-1)">‹</button>
-                <span class="exec-period-lbl">${MONTHS[curMonth]} ${curYear}</span>
-                <button type="button" class="exec-nav-sm no-print" onclick="changeMonth(1)">›</button>
-              </div>
-              <div class="exec-scope-toggle no-print">
-                <button type="button" class="exec-scope-pill ${pnlScope === 'month' ? 'active' : ''}" onclick="setPnlScope('month')">This Month</button>
-                <button type="button" class="exec-scope-pill ${pnlScope === 'year' ? 'active' : ''}" onclick="setPnlScope('year')">Full Year</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2. BUSINESS P&L CARD (CHIT MARGIN + LOAN INTEREST) -->
-          <div class="exec-card">
-            <div class="exec-card-head">
-              <div class="exec-card-title">Business P&amp;L — ${periodTitle}</div>
-              <div class="exec-chip-row">
-                <span class="exec-chip blue">Chit Margin + Loan Interest Profit</span>
-                <span class="exec-chip gold">Dynamic Scheme Contract</span>
-              </div>
-            </div>
-
-            <div class="pnl-hero-box">
-              <div class="pnl-hero-top">
-                <span class="pnl-hero-lbl">Operating Net Profit</span>
-                <span class="exec-chip ${isProfit ? 'green' : 'red'}">${statusBadgeTxt}</span>
-              </div>
-              <div class="pnl-big-num ${isProfit ? 'pos' : 'neg'}">${isProfit ? '+' : ''}${fmtINR(m.operatingNetProfit)}</div>
-              <div class="pnl-bar-wrap">
-                <div class="pnl-bar-track">
-                  <div class="pnl-bar-inc" style="width:${incPct}%;"></div>
-                  <div class="pnl-bar-exp" style="width:${expPct}%;"></div>
-                </div>
-                <div class="pnl-bar-legend">
-                  <span style="color:#16A34A;">Income: ${fmtINR(m.totalIncomeForBar)}</span>
-                  <span style="color:#EF4444;">Expenses: ${fmtINR(m.totalExpenseForBar)}</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div class="pnl-line">
-                <div class="pnl-line-left">
-                  <div class="pnl-line-ic" style="background:#F0FDF4;color:#16A34A;">↗</div>
-                  <div style="min-width:0;">
-                    <div class="pnl-line-title">Customer Loan Interest Income</div>
-                    <div class="pnl-line-sub">Pulled from Loans (${m.loanIntItems.length} payment${m.loanIntItems.length === 1 ? '' : 's'} • Cash ${fmtINR(m.loanIntCash)} • GPay ${fmtINR(m.loanIntGpay)})</div>
-                  </div>
-                </div>
-                <div class="pnl-line-amt" style="color:#16A34A;">+${fmtINR(m.loanIntIncome)}</div>
-              </div>
-
-              <div class="pnl-line">
-                <div class="pnl-line-left">
-                  <div class="pnl-line-ic" style="background:#FEFCE8;color:#A16207;">🏷️</div>
-                  <div style="min-width:0;">
-                    <div class="pnl-line-title">Net Chit Margin</div>
-                    <div class="pnl-line-sub">${esc(chitMarginSub)}</div>
-                  </div>
-                </div>
-                <div class="pnl-line-amt" style="color:${m.netChitMargin >= 0 ? '#16A34A' : '#EF4444'};">${m.netChitMargin >= 0 ? '+' : ''}${fmtINR(m.netChitMargin)}</div>
-              </div>
-
-              <div class="pnl-line">
-                <div class="pnl-line-left">
-                  <div class="pnl-line-ic" style="background:#FEF2F2;color:#EF4444;">↙</div>
-                  <div style="min-width:0;">
-                    <div class="pnl-line-title">My Loans Interest Paid (External Debt)</div>
-                    <div class="pnl-line-sub">${m.mlIntByLoan.length ? m.mlIntByLoan.map(x => `${esc(x.name)}: ${fmtINR(x.amount)}`).join(' • ') : 'Pulled automatically from My Loans'}</div>
-                  </div>
-                </div>
-                <div class="pnl-line-amt" style="color:#EF4444;">-${fmtINR(m.mlIntPaid)}</div>
-              </div>
-
-              <div class="pnl-line">
-                <div class="pnl-line-left">
-                  <div class="pnl-line-ic" style="background:#FFF7ED;color:#C2410C;">🎁</div>
-                  <div style="min-width:0;">
-                    <div class="pnl-line-title">Gift Mart &amp; Operating Expenses</div>
-                    <div class="pnl-line-sub">${esc(expSubTxt)}</div>
-                  </div>
-                </div>
-                <div class="pnl-line-amt" style="color:#EF4444;">-${fmtINR(m.totalGiftAndOpEx)}</div>
-              </div>
-            </div>
-
-            <div class="pnl-total-bar ${isProfit ? 'pos' : 'neg'}">
+          <!-- MOBILE 4-BLOCK SINGLE-POOL VIEW -->
+          <div class="spnl-screen-only" style="display:flex;flex-direction:column;gap:11px;">
+            <div class="spnl-header-row">
               <div style="min-width:0;">
-                <div style="font-size:12.5px;font-weight:900;color:var(--slate-900);">Total Net Operating Profit</div>
-                <div style="font-size:9.8px;font-weight:700;color:var(--slate-600);margin-top:2px;">Calculation: (Chit Margin + Loan Interest) − (My Loans Interest + Expenses)</div>
+                <div class="spnl-page-title">${esc(t.tabTitle)}</div>
+                <div class="spnl-page-sub">${esc(t.overallScope)} • ${esc(periodLabel)}</div>
               </div>
-              <div style="font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;color:${isProfit ? '#16A34A' : '#EF4444'};">${isProfit ? '+' : ''}${fmtINR(m.operatingNetProfit)}</div>
+              <button type="button" class="spnl-add-exp-btn no-print" onclick="openExpenseModal()">${esc(t.addExpense)}</button>
+            </div>
+
+            <!-- 1. TOP 3 KPI CARDS -->
+            <div class="spnl-kpi-row">
+              <div class="spnl-kpi-card ${isNetPos ? 'net-pos' : 'net-neg'}">
+                <div class="spnl-kpi-lbl">${esc(t.kpiNet)}</div>
+                <div class="spnl-kpi-val" style="color:${netColor};">${fmtINR(snap.netProfit)}</div>
+                <div class="spnl-kpi-sub">${esc(t.kpiNetSub)}</div>
+              </div>
+              <div class="spnl-kpi-card cash-card">
+                <div class="spnl-kpi-lbl">${esc(t.kpiCash)}</div>
+                <div class="spnl-kpi-val" style="color:${cashColor};">${fmtINR(snap.cashPool)}</div>
+                <div class="spnl-kpi-sub">${esc(t.kpiCashSub)}</div>
+              </div>
+              <div class="spnl-kpi-card debt-card">
+                <div class="spnl-kpi-lbl">${esc(t.kpiDebt)}</div>
+                <div class="spnl-kpi-val" style="color:#0F172A;">${fmtINR(snap.externalDebt)}</div>
+                <div class="spnl-kpi-sub">${esc(t.kpiDebtSub)}</div>
+              </div>
+            </div>
+
+            <!-- 2. SINGLE-POOL P&L SUMMARY CARD -->
+            <div class="spnl-card">
+              <div class="spnl-card-head">
+                <div class="spnl-card-title">${esc(t.sumTitle)}</div>
+                <span class="spnl-pill-blue">${esc(t.sumBadge)}</span>
+              </div>
+              <div>
+                <div class="spnl-sum-row">
+                  <div style="min-width:0;">
+                    <span>${esc(t.rowChitNet)}</span>
+                    <span class="spnl-sum-hint">${esc(t.rowChitHint)}</span>
+                  </div>
+                  <span class="spnl-sum-amt" style="color:${chitColor};">${fmtINR(snap.realizedChitNet)}</span>
+                </div>
+                <div class="spnl-sum-row">
+                  <span>${esc(t.rowIntInc)}</span>
+                  <span class="spnl-sum-amt" style="color:#16A34A;">${fmtINR(snap.interestIncome)}</span>
+                </div>
+                <div class="spnl-sum-row">
+                  <span>${esc(t.rowIntPaid)}</span>
+                  <span class="spnl-sum-amt" style="color:${snap.interestPaid > 0 ? '#DC2626' : '#0F172A'};">${fmtINR(snap.interestPaid)}</span>
+                </div>
+                <div class="spnl-sum-row" style="border-bottom:none;">
+                  <span>${esc(t.rowGiftExp)}</span>
+                  <span class="spnl-sum-amt" style="color:${snap.giftAndExpenses > 0 ? '#DC2626' : '#0F172A'};">${fmtINR(snap.giftAndExpenses)}</span>
+                </div>
+              </div>
+              <div class="spnl-sum-total">
+                <span style="font-size:12.5px;font-weight:900;color:#0F172A;">${esc(t.rowNetTotal)}</span>
+                <strong style="font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;color:${netColor};">${fmtINR(snap.netProfit)}</strong>
+              </div>
+            </div>
+
+            <!-- 3. GROUP POOL STATUS (REVOLVING) CARD -->
+            <div class="spnl-card">
+              <div class="spnl-card-head">
+                <div class="spnl-card-title">${esc(t.grpTitle)}</div>
+                <span class="spnl-pill-slate">${esc(t.grpBadge)}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                ${mobileGroupHtml}
+              </div>
+              ${unrealizedNoteMobile}
+            </div>
+
+            <!-- 4. CASH POOL & EXTERNAL DEBT CARD -->
+            <div class="spnl-card">
+              <div class="spnl-card-head">
+                <div class="spnl-card-title">${esc(t.bottomTitle)}</div>
+                <button type="button" class="spnl-edit-bal-btn no-print" onclick="openOpeningCapModal()">${esc(t.editOpening)}</button>
+              </div>
+              <div class="spnl-ring-layout">
+                ${ringSvg}
+                <div class="spnl-ring-rows">
+                  <div class="spnl-ring-row">
+                    <span><span class="donut-dot" style="background:#D4AF37;"></span>${esc(t.cashInHand)}</span>
+                    <strong style="color:${snap.cashInHand < 0 ? '#DC2626' : '#0F172A'};">${fmtINR(snap.cashInHand)}</strong>
+                  </div>
+                  <div class="spnl-ring-row">
+                    <span><span class="donut-dot" style="background:#1D4ED8;"></span>${esc(t.bankGpay)}</span>
+                    <strong style="color:${snap.bankGpay < 0 ? '#DC2626' : '#1D4ED8'};">${fmtINR(snap.bankGpay)}</strong>
+                  </div>
+                  <div class="spnl-ring-row" style="border-top:1px dashed #CBD5E1;padding-top:5px;">
+                    <span>${esc(t.kpiDebt)}</span>
+                    <strong style="color:#0F172A;">${fmtINR(snap.externalDebt)}</strong>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- 3. CHIT ROTATION POOL CARD (MEMBER CASHFLOW — NON-PROFIT) -->
-          <div class="exec-card">
-            <div class="exec-card-head">
-              <div class="exec-card-title">Chit Rotation Pool (${periodTitle})</div>
-              <span class="exec-chip gold">Non-Profit • Member Fund</span>
-            </div>
-            ${rotationSvg}
-            ${surplusAlertHtml}
-          </div>
-
-          <!-- 4. GROUP-WISE CHIT POOL & LIQUID CAPITAL CARD -->
-          <div class="exec-card">
-            <div class="exec-card-head">
-              <div class="exec-card-title">Group Pool Status (Revolving)</div>
-              <span class="exec-chip slate">Chronological</span>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:7px;">
-              ${groupRowsHtml}
-            </div>
-
-            <div style="border-top:1px dashed var(--border-warm);padding-top:10px;display:flex;flex-direction:column;gap:8px;">
-              <div class="exec-card-head">
+          <!-- DEDICATED INK-SAVING A4 PORTRAIT PRINT STATEMENT -->
+          <div class="pnl-print-only">
+            <div class="pp-header">
+              <div class="pp-brand">
+                <div class="pp-logo-box">
+                  <span style="font-size:11px;letter-spacing:0.6px;">PMS</span>
+                  <span style="font-size:6px;color:#FFFFFF;letter-spacing:0.8px;margin-top:2px;">LEDGER</span>
+                </div>
                 <div>
-                  <div class="exec-card-title">Liquid Capital Allocation</div>
-                  <div class="pnl-line-sub">Opening (${fmtINR(openCash + openGpay)}) + Cumulative Net Cashflow</div>
+                  <div class="pp-brand-name">PMS LEDGER</div>
+                  <div class="pp-brand-sub">${esc(t.printSub)}</div>
                 </div>
-                <button type="button" class="btn-sm btn-outline no-print" style="height:28px;font-size:10.5px;" onclick="openOpeningCapModal()">Edit Opening Bal</button>
               </div>
-              <div class="donut-layout">
-                <svg width="92" height="92" viewBox="0 0 92 92" style="flex-shrink:0;" role="img" aria-label="Cash vs GPay Donut Chart">
-                  <circle cx="46" cy="46" r="${donutR}" fill="none" stroke="#1D4ED8" stroke-width="13"/>
-                  <circle cx="46" cy="46" r="${donutR}" fill="none" stroke="#FACC15" stroke-width="13"
-                    stroke-dasharray="${cashArc.toFixed(2)} ${gpayArc.toFixed(2)}"
-                    transform="rotate(-90 46 46)"/>
-                  <text x="46" y="43" text-anchor="middle" font-size="7.5" font-weight="800" fill="#64748B">TOTAL</text>
-                  <text x="46" y="55" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0F172A">${fmtINR(liq.total)}</text>
-                </svg>
-                <div class="donut-legend">
-                  <div>
-                    <div style="font-size:10px;font-weight:800;color:var(--slate-500);text-transform:uppercase;">Total Liquid Capital</div>
-                    <div style="font-size:17px;font-weight:900;color:${liq.total >= 0 ? '#0F172A' : '#EF4444'};font-variant-numeric:tabular-nums;">${fmtINR(liq.total)}</div>
-                  </div>
-                  <div class="donut-leg-item">
-                    <span><span class="donut-dot" style="background:#FACC15;border:1px solid #CA8A04;"></span>Cash in Hand</span>
-                    <strong style="font-variant-numeric:tabular-nums;color:#854D0E;">${fmtINR(liq.cash)} (${cashShare}%)</strong>
-                  </div>
-                  <div class="donut-leg-item">
-                    <span><span class="donut-dot" style="background:#1D4ED8;"></span>Bank / GPay</span>
-                    <strong style="font-variant-numeric:tabular-nums;color:#1D4ED8;">${fmtINR(liq.gpay)} (${gpayShare}%)</strong>
-                  </div>
-                </div>
+              <div class="pp-period-box">
+                <div class="pp-period-main">${esc(t.periodLbl)} ${esc(periodLabel)}</div>
+                <div class="pp-period-sub">${esc(t.overallScope)}</div>
               </div>
             </div>
-          </div>
+            <div class="pp-rule-blue"></div>
+            <div class="pp-rule-gold"></div>
 
-          <!-- 5. MONTHLY CHIT MARGIN & LOAN P&L TREND (BAR CHART + RULED TABLE) -->
-          <div class="exec-card">
-            <div class="exec-card-head">
-              <div class="exec-card-title">Monthly Chit Margin &amp; Loan P&amp;L Trend — ${curYear}</div>
-              <div style="display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;">
-                <span style="color:#16A34A;">■ Income</span>
-                <span style="color:#EF4444;">■ Expenses</span>
+            <div class="pp-kpi-grid">
+              <div class="pp-kpi-box ${isNetPos ? 'net-pos' : 'net-neg'}">
+                <div class="pp-kpi-lbl">${esc(t.kpiNet)}</div>
+                <div class="pp-kpi-val" style="color:${netColor};">${fmtINR(snap.netProfit)}</div>
+                <div class="pp-kpi-sub">${esc(t.kpiNetSub)}</div>
+              </div>
+              <div class="pp-kpi-box cash-box">
+                <div class="pp-kpi-lbl">${esc(t.kpiCash)}</div>
+                <div class="pp-kpi-val" style="color:${cashColor};">${fmtINR(snap.cashPool)}</div>
+                <div class="pp-kpi-sub">${esc(t.kpiCashSub)}</div>
+              </div>
+              <div class="pp-kpi-box debt-box">
+                <div class="pp-kpi-lbl">${esc(t.kpiDebt)}</div>
+                <div class="pp-kpi-val">${fmtINR(snap.externalDebt)}</div>
+                <div class="pp-kpi-sub">${esc(t.kpiDebtSub)}</div>
               </div>
             </div>
-            <div style="background:#FFFDF8;border:1px solid #E5DEC9;border-radius:11px;padding:6px 4px 2px;">
-              <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="display:block;" role="img" aria-label="Monthly Income vs Expenses Bar Chart">
-                <line x1="2" y1="${plotBot}" x2="${svgW - 2}" y2="${plotBot}" stroke="#CBD5E1" stroke-width="1"/>
-                ${barsSvg}
-              </svg>
+
+            <div class="pp-section">
+              <div class="pp-sec-title">
+                <span>${esc(t.sumTitle)}</span>
+                <span class="pp-sec-tag">${esc(t.sumBadge)}</span>
+              </div>
+              <table class="pp-table">
+                <thead>
+                  <tr>
+                    <th>${esc(t.colParticulars)}</th>
+                    <th class="r">${esc(t.colAmount)}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>${esc(t.rowChitNet)} <span style="color:#64748B;font-size:8.8px;">${esc(t.rowChitHint)}</span></td>
+                    <td class="r" style="color:${chitColor};">${fmtINR(snap.realizedChitNet)}</td>
+                  </tr>
+                  <tr>
+                    <td>${esc(t.rowIntInc)}</td>
+                    <td class="r" style="color:#16A34A;">${fmtINR(snap.interestIncome)}</td>
+                  </tr>
+                  <tr>
+                    <td>${esc(t.rowIntPaid)}</td>
+                    <td class="r" style="color:${snap.interestPaid > 0 ? '#DC2626' : '#0F172A'};">${fmtINR(snap.interestPaid)}</td>
+                  </tr>
+                  <tr>
+                    <td>${esc(t.rowGiftExp)}</td>
+                    <td class="r" style="color:${snap.giftAndExpenses > 0 ? '#DC2626' : '#0F172A'};">${fmtINR(snap.giftAndExpenses)}</td>
+                  </tr>
+                  <tr class="pp-total-row">
+                    <td>${esc(t.rowNetTotal)}</td>
+                    <td class="r" style="color:${netColor};">${fmtINR(snap.netProfit)}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            <div class="blue-ruled-wrap">
-              <div class="blue-ruled-scroll">
-                <table class="blue-ruled-table sticky-first-col">
+
+            <div class="pp-section">
+              <div class="pp-sec-title">
+                <span>${esc(t.grpTitle)}</span>
+                <span class="pp-sec-tag">${esc(t.grpBadge)}</span>
+              </div>
+              <table class="pp-table">
+                <thead>
+                  <tr>
+                    <th style="width:27%;">${esc(t.colGroup)}</th>
+                    <th class="c" style="width:25%;">${esc(t.colGtStatus)}</th>
+                    <th class="r" style="width:15%;">${esc(t.colCollected)}</th>
+                    <th class="r" style="width:15%;">${esc(t.colGtPayout)}</th>
+                    <th class="r" style="width:18%;">${esc(t.colNetContract)}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${printGroupRows}
+                  <tr class="pp-total-row">
+                    <td>${esc(t.totalRow)}</td>
+                    <td class="c" style="font-size:9px;">${esc(t.gtStatusFmt(snap.totalTaken, snap.totalMembers, snap.totalPending))}</td>
+                    <td class="r">${fmtINR(snap.totalCollected)}</td>
+                    <td class="r">${fmtINR(snap.totalPayouts)}</td>
+                    <td class="r" style="color:${chitColor};">${fmtINR(snap.realizedChitNet)}</td>
+                  </tr>
+                </tbody>
+              </table>
+              ${unrealizedNotePrint}
+            </div>
+
+            <div class="pp-side-grid">
+              <div>
+                <div class="pp-sec-title"><span>${esc(t.cashBreakTitle)}</span></div>
+                <table class="pp-table">
                   <thead>
                     <tr>
-                      <th>MON</th>
-                      <th style="text-align:right;">CHIT MARGIN</th>
-                      <th style="text-align:right;">LOAN INT</th>
-                      <th style="text-align:right;">EXPENSES</th>
-                      <th style="text-align:right;">NET PROFIT</th>
+                      <th>${esc(t.colParticulars)}</th>
+                      <th class="r">${esc(t.colAmount)}</th>
                     </tr>
                   </thead>
                   <tbody>
-                    ${trendTableRows}
-                    <tr class="total-row">
-                      <td>TOTAL YTD</td>
-                      <td class="amt-cell" style="color:${ytdMargin >= 0 ? '#16A34A' : '#EF4444'};">${ytdMargin >= 0 ? '+' : ''}${fmtINR(ytdMargin)}</td>
-                      <td class="amt-cell" style="color:#16A34A;">${fmtINR(ytdLoanInt)}</td>
-                      <td class="amt-cell" style="color:#EF4444;">${fmtINR(ytdExp)}</td>
-                      <td class="matrix-total-col" style="color:${ytdNet >= 0 ? '#16A34A' : '#EF4444'};">${ytdNet >= 0 ? '+' : ''}${fmtINR(ytdNet)}</td>
+                    <tr>
+                      <td>${esc(t.cashInHand)}</td>
+                      <td class="r" style="color:${snap.cashInHand < 0 ? '#DC2626' : '#0F172A'};">${fmtINR(snap.cashInHand)}</td>
+                    </tr>
+                    <tr>
+                      <td>${esc(t.bankGpay)}</td>
+                      <td class="r" style="color:${snap.bankGpay < 0 ? '#DC2626' : '#0F172A'};">${fmtINR(snap.bankGpay)}</td>
+                    </tr>
+                    <tr class="pp-total-row">
+                      <td>${esc(t.totalCashPool)}</td>
+                      <td class="r" style="color:${cashColor};">${fmtINR(snap.cashPool)}</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
+              <div>
+                <div class="pp-sec-title"><span>${esc(t.liabTitle)}</span></div>
+                <table class="pp-table">
+                  <thead>
+                    <tr>
+                      <th>${esc(t.colParticulars)}</th>
+                      <th class="r">${esc(t.colAmount)}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>${esc(t.extDebtPrin)}</td>
+                      <td class="r">${fmtINR(snap.externalDebt)}</td>
+                    </tr>
+                    <tr class="pp-total-row">
+                      <td>${esc(t.netWorthLbl)}</td>
+                      <td class="r" style="color:${snap.netWorth < 0 ? '#DC2626' : '#16A34A'};">${fmtINR(snap.netWorth)}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="pp-footnote">${esc(t.footnote)}</div>
+            <div class="pp-footer-rule"></div>
+            <div class="pp-footer">
+              <span>PMS Ledger • ${esc(periodLabel)} • ${esc(t.footerSuffix)}</span>
+              <span>${esc(t.overallScope)}</span>
             </div>
           </div>`;
       } else if (reportTab === 'passbook') {
@@ -12579,6 +13288,8 @@
       document.getElementById('gtDate').value = editRec
         ? (editRec.date || `${curYear}-${String(curMonth + 1).padStart(2, '0')}-05`)
         : `${curYear}-${String(curMonth + 1).padStart(2, '0')}-05`;
+      const gtModeEl = document.getElementById('gtMode');
+      if (gtModeEl) gtModeEl.value = (editRec && editRec.mode === 'Cash') ? 'Cash' : 'GPay';
 
       renderGtPickerTable();
       onGtCustChange(editRec);
@@ -12739,6 +13450,9 @@
       const payout = parseINRInput(document.getElementById('gtPayout').value);
       if (payout <= 0) return showToast('Enter valid payout amount');
 
+      const modeEl = document.getElementById('gtMode');
+      const gtMode = (modeEl && modeEl.value === 'Cash') ? 'Cash' : 'GPay';
+
       const rec = {
         id: editId || ('gt' + Date.now()),
         chitId: c.id,
@@ -12747,7 +13461,8 @@
         scheme: `${c.dur}M / ${fmtSchemeVal(c.val)}`,
         takenMonth,
         date: document.getElementById('gtDate').value || todayISO(),
-        payout
+        payout,
+        mode: gtMode
       };
 
       if (editId) {
