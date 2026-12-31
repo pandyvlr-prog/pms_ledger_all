@@ -733,8 +733,12 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       align-items: center;
+      padding-right: 22px;
+      padding-bottom: 2px;
+      scroll-padding-inline-end: 20px;
     }
 
     .pill-row::-webkit-scrollbar { display: none; }
@@ -867,33 +871,42 @@
       background: linear-gradient(135deg, #6D4C41 0%, #8D6E63 100%);
     }
     table.ruled-table.sticky-name-table tbody td:nth-child(1) {
-      z-index: 11;
-      background: var(--surface-ivory);
+      z-index: 12;
+      background: #FFFDF8 !important;
+      border-right: 1px solid #E2D5B8;
     }
     table.ruled-table.sticky-name-table tbody tr.row-paid td:nth-child(1) {
-      background: #E8F5E9;
+      background: #E8F5E9 !important;
     }
     table.ruled-table.sticky-name-table thead th:nth-child(2) {
       position: sticky;
       left: 42px;
       z-index: 30;
       min-width: 132px;
-      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
-      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.16);
+      max-width: 158px;
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
+      border-right: 2px solid #93C5FD;
+      box-shadow: 3px 0 6px -2px rgba(15, 23, 42, 0.22);
     }
     table.ruled-table.bronze-table.sticky-name-table thead th:nth-child(2) {
-      background: linear-gradient(135deg, #6D4C41 0%, #8D6E63 100%);
+      background: linear-gradient(135deg, #6D4C41 0%, #8D6E63 100%) !important;
+      border-right: 2px solid #D7CCC8;
     }
     table.ruled-table.sticky-name-table tbody td:nth-child(2) {
       position: sticky;
       left: 42px;
-      z-index: 10;
+      z-index: 11;
       min-width: 132px;
-      background: var(--surface-ivory);
-      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.08);
+      max-width: 158px;
+      padding-right: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: #FFFDF8 !important;
+      border-right: 2px solid #CBD5E1;
+      box-shadow: 3px 0 6px -2px rgba(15, 23, 42, 0.14);
     }
     table.ruled-table.sticky-name-table tbody tr.row-paid td:nth-child(2) {
-      background: #E8F5E9;
+      background: #E8F5E9 !important;
     }
     table.ruled-table.sticky-name-table .num-col {
       text-align: right;
@@ -1011,8 +1024,8 @@
       justify-content: center;
       gap: 3px;
       height: 26px;
-      padding: 0 8px;
-      border-radius: 8px;
+      padding: 0 9px;
+      border-radius: 999px;
       background: #DCFCE7;
       color: #166534;
       border: 1px solid #86EFAC;
@@ -1020,6 +1033,7 @@
       font-weight: 800;
       text-decoration: none;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .dir-call-btn.disabled {
       opacity: 0.4;
@@ -1064,13 +1078,17 @@
       position: sticky !important;
       left: 44px;
       z-index: 15;
-      min-width: 112px;
-      max-width: 138px;
+      min-width: 108px;
+      max-width: 132px;
       overflow: hidden;
       text-overflow: ellipsis;
       font-weight: 800;
+      background: #FFFDF8 !important;
+      border-right: 1.5px solid #CBD5E1;
       box-shadow: 2px 0 5px -2px rgba(15, 23, 42, 0.14);
     }
+    .sticky-col-1 { background: #FFFDF8 !important; }
+    tr.row-paid td.sticky-col-1, tr.row-paid td.sticky-col-2 { background: #E8F5E9 !important; }
 
     table.ruled-table thead th.sticky-col-1,
     table.ruled-table thead th.sticky-col-2 {
@@ -5396,6 +5414,284 @@
       gap: 8px;
       margin-top: 8px;
     }
+
+    /* ============ v1.4 POLISH, RESERVE FUND & STATISTICS ============ */
+    .cust-dir-table { width: max-content; min-width: 100%; }
+    .cust-dir-table th, .cust-dir-table td { white-space: nowrap; }
+    .cust-dir-table td:nth-child(5), .cust-dir-table th:nth-child(5) { min-width: 72px; padding-left: 8px; padding-right: 8px; }
+    .cust-dir-table td:nth-child(6), .cust-dir-table th:nth-child(6) { min-width: 74px; padding-left: 8px; padding-right: 12px; }
+
+    .gm-fund-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 1px solid #F59E0B;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .gm-fund-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .gm-fund-lbl { font-size: 9.5px; font-weight: 800; color: #92400E; text-transform: uppercase; letter-spacing: 0.3px; }
+    .gm-fund-amt { font-size: 15px; font-weight: 900; color: #78350F; font-variant-numeric: tabular-nums; }
+    .gm-fund-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #78350F;
+      background: #FFFFFF;
+      border: 1px solid #FCD34D;
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .gm-fund-toggle input { width: 14px; height: 14px; accent-color: #16A34A; margin: 0; }
+
+    .pb-helper-note {
+      margin: 6px 0 2px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E40AF;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .wa-paid-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 8px auto 0;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      border: 2px solid #16A34A;
+      color: #14532D;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .cust-more-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px dashed #94A3B8;
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cust-more-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+    }
+    .cust-more-panel.open { display: flex; }
+
+    .res-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .res-kpi-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D5B8;
+      border-radius: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .res-kpi-card.em { border-top: 3px solid #1D4ED8; }
+    .res-kpi-card.gf { border-top: 3px solid #D97706; }
+    .res-kpi-lbl { font-size: 10px; font-weight: 800; color: #475569; text-transform: uppercase; }
+    .res-kpi-val { font-size: 19px; font-weight: 900; font-variant-numeric: tabular-nums; color: #0F172A; }
+    .res-kpi-sub { font-size: 10px; font-weight: 600; color: #64748B; }
+    .res-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D5B8;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .res-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .res-card-title { font-size: 13px; font-weight: 900; color: #0F172A; }
+    .res-lock-pill { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #DCFCE7; color: #166534; }
+    .res-lock-pill.open { background: #FEF3C7; color: #92400E; }
+    .res-info-note {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1E40AF;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 9px;
+      padding: 7px 9px;
+      line-height: 1.35;
+    }
+    .res-preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 0;
+      border-bottom: 1px dashed #E2E8F0;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-preview-row:last-child { border-bottom: none; }
+    .res-confirm-btn {
+      width: 100%;
+      height: 40px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .res-confirm-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .res-err-box {
+      display: none;
+      font-size: 11px;
+      font-weight: 800;
+      color: #B91C1C;
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      border-radius: 9px;
+      padding: 7px 10px;
+    }
+
+    /* Statistics Tab (7th Tab in Reports 7-in-1) */
+    .st-range-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid #CBD5E1;
+    }
+    .st-range-btn {
+      height: 29px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .st-range-btn.active {
+      background: #0F172A;
+      color: #FACC15;
+    }
+    .st-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .st-kpi-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D5B8;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .st-kpi-lbl { font-size: 9.5px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.25px; }
+    .st-kpi-val { font-size: 17px; font-weight: 900; color: #0F172A; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .st-kpi-sub { font-size: 9.8px; font-weight: 700; color: #64748B; line-height: 1.3; }
+    .st-aging-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+    .st-aging-pill {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 999px;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      white-space: nowrap;
+    }
+    .st-risk-pill {
+      display: inline-flex;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .st-risk-pill.low { background: #DCFCE7; color: #166534; }
+    .st-risk-pill.med { background: #FEF3C7; color: #92400E; }
+    .st-risk-pill.high { background: #FEE2E2; color: #B91C1C; }
+    .st-insight-card {
+      background: #FFFFFF;
+      border: 1px solid #E2D5B8;
+      border-left: 4px solid #1D4ED8;
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .st-insight-card.safe { border-left-color: #16A34A; }
+    .st-insight-card.caution { border-left-color: #D97706; }
+    .st-insight-card.danger { border-left-color: #DC2626; }
+    .st-insight-title { font-size: 11.5px; font-weight: 900; color: #0F172A; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .st-insight-body { font-size: 10.8px; font-weight: 600; color: #334155; line-height: 1.4; }
+    .st-print-btn {
+      width: 100%;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid #0F172A;
+      background: #0F172A;
+      color: #FACC15;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .st-print-only { display: none; }
+    .scheme-toggle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .scheme-toggle-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #422006;
+      background: #FFFDF5;
+      border: 1px solid #D4AF37;
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    @media print {
+      .st-screen-only, .no-print { display: none !important; }
+      .st-print-only { display: block !important; background: #FFFFFF !important; color: #0F172A !important; }
+    }
   </style>
 </head>
 <body>
@@ -5831,6 +6127,17 @@
           <button type="button" class="gm-open-btn" id="openGiftManagerBtn" onclick="openGiftManagerSso(this)">Open Gift Manager ↗</button>
         </div>
 
+        <div class="gm-fund-bar">
+          <div class="gm-fund-left">
+            <span class="gm-fund-lbl" id="gmFundBarLbl">Gift Mart Fund Available</span>
+            <span class="gm-fund-amt" id="gmFundBarAmt">₹0</span>
+          </div>
+          <label class="gm-fund-toggle">
+            <input type="checkbox" id="gmDeductFundChk" checked onchange="onGiftDeductToggle(this.checked)" />
+            <span id="gmDeductFundTxt">Deduct from Gift Mart Fund</span>
+          </label>
+        </div>
+
         <div class="gm-kpi-grid">
           <div class="gm-kpi-card">
             <div class="gm-kpi-lbl">Pending Members</div>
@@ -5881,12 +6188,12 @@
       </div>
     </section>
 
-    <!-- VIEW 7: REPORTS (6-IN-1) -->
+    <!-- VIEW 7: REPORTS (7-IN-1) -->
     <section id="view-reports" class="view-panel flex-view">
       <div class="fixed-controls">
         <div class="sub-page-bar">
           <button class="back-btn" onclick="switchView('home')">‹ Home</button>
-          <div style="font-size:14px;font-weight:800;" data-i18n="qaReports">Reports (6-in-1)</div>
+          <div style="font-size:14px;font-weight:800;" data-i18n="qaReports">Reports (7-in-1)</div>
           <button class="btn-sm btn-outline" onclick="window.print()" data-i18n="printA4Btn">Print A4</button>
         </div>
         <div class="month-bar">
@@ -5904,6 +6211,7 @@
           <button class="filter-pill" id="repTabPassbook" onclick="setReportTab('passbook')">Passbook</button>
           <button class="filter-pill" id="repTabSchemes" onclick="setReportTab('schemes')">Schemes</button>
           <button class="filter-pill" id="repTabTowndept" onclick="setReportTab('towndept')">Town / Dept</button>
+          <button class="filter-pill" id="repTabStatistics" onclick="setReportTab('statistics')" data-i18n="repTabStats">Statistics</button>
         </div>
       </div>
       <div class="home-scroll" id="reportsBody" style="padding-top:10px;"></div>
@@ -5941,7 +6249,7 @@
         <div class="pill-row" id="custDirFilterPills"></div>
       </div>
       <div class="table-scroll">
-        <table class="ruled-table">
+        <table class="ruled-table cust-dir-table">
           <thead>
             <tr>
               <th class="sticky-col-1">SL.NO</th>
@@ -6024,6 +6332,26 @@
           <div id="denomSavedListContainer"></div>
         </div>
       </div>
+    </section>
+
+    <!-- VIEW 10: RESERVE & GIFT MART FUND (FROM MORE MENU ONLY) -->
+    <section id="view-reserves" class="view-panel flex-view">
+      <div class="fixed-controls">
+        <div class="sub-page-bar">
+          <button class="back-btn" onclick="openModal('moreModal');switchView('home')">‹ More</button>
+          <div style="font-size:13.5px;font-weight:800;" data-i18n="resViewTitle">Reserve &amp; Gift Fund</div>
+          <button class="btn-sm btn-outline" onclick="openModal('settingsModal');openSettingsSection('reserves')">⚙ Rules</button>
+        </div>
+        <div class="month-bar">
+          <button class="month-nav-btn" onclick="changeMonth(-1)">‹</button>
+          <div class="month-selects">
+            <select id="resSelMonth" onchange="onMonthYearChange('res')"></select>
+            <select id="resSelYear" onchange="onMonthYearChange('res')"></select>
+          </div>
+          <button class="month-nav-btn" onclick="changeMonth(1)">›</button>
+        </div>
+      </div>
+      <div class="home-scroll" id="reservesBody" style="padding-top:10px;display:flex;flex-direction:column;gap:10px;"></div>
     </section>
 
     <!-- BOTTOM NAVIGATION BAR: SOFT GREY -->
@@ -6114,9 +6442,13 @@
           <span class="qa-icon" style="background:#EFEBE9;color:#6D4C41;">💼</span>
           <div><div class="more-title" style="color:var(--bronze-dark);">My Loans (என் கடன்கள்)</div><div class="more-sub">Borrowed money, part principal paid &amp; P&amp;L</div></div>
         </button>
+        <button class="more-card" style="border-color:#BFDBFE;" onclick="closeModal('moreModal');switchView('reserves')">
+          <span class="qa-icon" style="background:#EFF6FF;color:#1D4ED8;">🛡️</span>
+          <div><div class="more-title" data-i18n="moreReserveTitle">Reserve &amp; Gift Fund (நிதி ஒதுக்கீடு)</div><div class="more-sub" data-i18n="moreReserveSub">Editable loan-interest reserve, gift fund &amp; month-end settle</div></div>
+        </button>
         <button class="more-card" onclick="closeModal('moreModal');switchView('reports')">
           <span class="qa-icon" style="background:#F3E8FF;color:#7E22CE;">📊</span>
-          <div><div class="more-title">Reports (5-in-1)</div><div class="more-sub">Cashflow, Yearly, P&amp;L, Schemes &amp; Town/Dept</div></div>
+          <div><div class="more-title" data-i18n="moreReportsTitle">Reports (7-in-1)</div><div class="more-sub">Cashflow, Yearly, P&amp;L, Passbook, Schemes, Town &amp; Statistics</div></div>
         </button>
         <button class="more-card" style="border-color:#BFDBFE;background:#F8FAFC;" onclick="closeModal('moreModal');switchView('denomination')">
           <span class="qa-icon" style="background:linear-gradient(135deg,#0F172A,#1D4ED8);color:#FACC15;">💵</span>
@@ -6233,12 +6565,14 @@
         <div class="form-grid-2">
           <div class="field">
             <label>Town / Village (ஊர் பெயர்)</label>
-            <input id="chitTown" list="townDatalist" placeholder="e.g. VELLORE" autocomplete="off" />
+            <select id="chitTownSelect" onchange="onNormalizedSelectChange('chitTownSelect','chitTown','town')"></select>
+            <input id="chitTown" list="townDatalist" placeholder="Type new town..." autocomplete="off" style="display:none;margin-top:4px;" />
             <datalist id="townDatalist"></datalist>
           </div>
           <div class="field">
             <label>Department (டிபார்ட்மெண்ட்)</label>
-            <input id="chitDept" list="deptDatalist" placeholder="e.g. POLICE / SCHOOL" autocomplete="off" />
+            <select id="chitDeptSelect" onchange="onNormalizedSelectChange('chitDeptSelect','chitDept','dept')"></select>
+            <input id="chitDept" list="deptDatalist" placeholder="Type new dept..." autocomplete="off" style="display:none;margin-top:4px;" />
             <datalist id="deptDatalist"></datalist>
           </div>
         </div>
@@ -6257,6 +6591,49 @@
           <div class="field">
             <label>Scheme Value</label>
             <select id="chitVal" onchange="updateChitFormPreview()"></select>
+          </div>
+        </div>
+        <button type="button" class="cust-more-toggle" onclick="toggleCustMoreDetails()">
+          <span data-i18n="moreCustDetailsLbl">More Details (கூடுதல் விவரங்கள் — Optional)</span>
+          <span id="custMoreChevron">▾</span>
+        </button>
+        <div class="cust-more-panel" id="custMorePanel">
+          <div class="form-grid-2">
+            <div class="field"><label>Join Date (சேர்ந்த தேதி)</label><input id="chitJoinDate" type="date" /></div>
+            <div class="field">
+              <label>Occupation (தொழில் வகை)</label>
+              <select id="chitOccupation">
+                <option value="Unspecified">Unspecified</option>
+                <option value="Salaried">Salaried (சம்பளதாரர்)</option>
+                <option value="Business">Business (வணிகம்)</option>
+                <option value="Daily Wage">Daily Wage (கூலித் தொழில்)</option>
+                <option value="Other">Other (பிற)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Referral Source (யார் மூலம் சேர்ந்தார்?)</label>
+            <select id="chitRefSource" onchange="onRefSourceChange()">
+              <option value="Unspecified">Unspecified</option>
+              <option value="Direct">Direct</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Existing Customer">Existing Customer</option>
+              <option value="Gift Mart Gift">Gift Mart Gift</option>
+              <option value="Agent">Agent</option>
+            </select>
+          </div>
+          <div class="field" id="chitRefCustWrap" style="display:none;">
+            <label>Referring Customer (A–Z)</label>
+            <input id="chitRefCust" list="refCustDatalist" placeholder="Search existing customer..." autocomplete="off" />
+            <datalist id="refCustDatalist"></datalist>
+          </div>
+          <div class="field" id="chitRefAgentWrap" style="display:none;">
+            <label>Agent Name (Optional)</label>
+            <input id="chitRefAgent" placeholder="e.g. MURUGAN" />
+          </div>
+          <div class="form-grid-2">
+            <div class="field"><label>Credit Limit (₹ Optional)</label><input id="chitCreditLimit" type="text" inputmode="numeric" data-inr-input="1" placeholder="e.g. 50,000" /></div>
+            <div class="field"><label>Family Group Tag</label><input id="chitFamilyGroup" list="familyGroupDatalist" placeholder="e.g. ANITHA FAMILY" autocomplete="off" /><datalist id="familyGroupDatalist"></datalist></div>
           </div>
         </div>
         <div class="info-box" id="chitPreviewBox" style="background:var(--primary-light);border-color:var(--primary-border);"></div>
@@ -6348,6 +6725,24 @@
         <div class="field" id="loanTenureWrap" style="display:none;">
           <label>Tenure (Months — Fixed EMI)</label>
           <input id="loanTenure" type="number" value="10" min="1" max="60" />
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label>Monthly Due Date (Day 1–31)</label>
+            <input id="loanDueDay" type="number" min="1" max="31" placeholder="e.g. 5 or 10" />
+          </div>
+          <div class="field">
+            <label>Loan Status</label>
+            <select id="loanStatus" onchange="onLoanStatusSelectChange()">
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+              <option value="defaulted">Defaulted (வாராக்கடன்)</option>
+            </select>
+          </div>
+        </div>
+        <div id="loanDefaultWriteoffTip" class="res-info-note" style="display:none;background:#FEF2F2;border-color:#FCA5A5;color:#991B1B;">
+          ⚠️ This loan is marked <strong>Defaulted (வாராக்கடன்)</strong> and excluded from active overdue alerts.
+          <button type="button" class="btn-sm btn-rose" style="margin-top:6px;height:28px;" onclick="openWriteoffFromLoanModal()">Record Emergency Reserve Write-off ›</button>
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
           <button type="button" class="btn-sm btn-rose" id="loanDelBtn" style="display:none;height:36px;" onclick="deleteLoan(document.getElementById('loanEditId').value)">Delete</button>
@@ -6532,6 +6927,15 @@
             <span class="settings-menu-chev">›</span>
           </button>
 
+          <button type="button" class="settings-menu-row" onclick="openSettingsSection('reserves')">
+            <span class="settings-menu-ico" style="background:#EFF6FF;color:#1D4ED8;">🛡️</span>
+            <span class="settings-menu-info">
+              <span class="settings-menu-title">Reserve &amp; Auto-Rules (தானியங்கி ஒதுக்கீடு)</span>
+              <span class="settings-menu-sub" id="setMenuSubReserves">Emergency: 10% • Gift Mart: 5% • Loan Interest Only</span>
+            </span>
+            <span class="settings-menu-chev">›</span>
+          </button>
+
           <button type="button" class="settings-menu-row" onclick="openSettingsSection('backup')">
             <span class="settings-menu-ico" style="background:#E0E7FF;color:#4338CA;">💾</span>
             <span class="settings-menu-info">
@@ -6545,7 +6949,7 @@
             <span class="settings-menu-ico" style="background:#DBEAFE;color:#1D4ED8;">🚀</span>
             <span class="settings-menu-info">
               <span class="settings-menu-title">App Updates</span>
-              <span class="settings-menu-sub" id="setMenuSubUpdates">v1.0 • GitHub Auto-Update</span>
+              <span class="settings-menu-sub" id="setMenuSubUpdates">v1.4 • GitHub Auto-Update</span>
             </span>
             <span class="settings-menu-chev">›</span>
           </button>
@@ -6652,6 +7056,62 @@
           </div>
         </div>
 
+        <!-- SUB-PANEL 3B: RESERVE & AUTO-RULES (LOAN INTEREST ONLY) -->
+        <div id="setPanelReserves" class="settings-sub-panel">
+          <div class="notif-settings-card">
+            <div class="notif-settings-head">
+              <span class="notif-settings-title">🛡️ Reserve &amp; Gift Mart Auto-Rules</span>
+            </div>
+            <div class="res-info-note">
+              Calculated strictly from <strong>Monthly Loan Interest Income only</strong> (மாதாந்திர கடன் வட்டி வருமானம் மட்டும்). Chit / Savings Scheme deposits &amp; GT payouts are excluded.
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>Emergency Reserve %<br><small style="color:var(--slate-500);">அவசரக் கால ஒதுக்கம்</small></label>
+                <input id="setResEmergencyPct" type="number" step="0.1" min="0" max="100" value="10" oninput="previewReserveSettings()" />
+              </div>
+              <div class="field">
+                <label>Gift Mart Fund %<br><small style="color:var(--slate-500);">கிப்ட் மார்ட் நிதி</small></label>
+                <input id="setResGiftPct" type="number" step="0.1" min="0" max="100" value="5" oninput="previewReserveSettings()" />
+              </div>
+            </div>
+            <div id="setResValidationErr" class="res-err-box">Emergency % + Gift Mart % cannot exceed 100%. (மொத்த ஒதுக்கீடு 100%-ஐ தாண்டக்கூடாது.)</div>
+            <div class="info-box" id="setResPreviewBox" style="background:#ECFDF5;border-color:#86EFAC;color:#065F46;font-weight:800;">
+              Net Profit Kept %: 85%
+            </div>
+            <div class="notif-toggle-row" style="border-top:1px dashed #E2E8F0;padding-top:8px;">
+              <div class="notif-toggle-info">
+                <span class="notif-toggle-label">Month-End Auto-Calculate &amp; Prompt</span>
+                <span class="notif-toggle-desc">Show alert in Notifications bar when a month-end loan-interest allocation is pending</span>
+              </div>
+              <label class="toggle-switch" aria-label="Month-End Auto-Calculate Prompt">
+                <input type="checkbox" id="setResMonthEndPrompt" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div style="font-size:10px;color:var(--slate-600);font-weight:600;">
+              ℹ️ Snapshot rule: Changing global % affects ONLY unlocked / future months. Confirmed months keep their saved % &amp; ₹ snapshot unchanged.
+            </div>
+          </div>
+
+          <div class="notif-settings-card" style="margin-top:8px;">
+            <div class="notif-settings-head">
+              <span class="notif-settings-title">📈 Statistics Targets</span>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>Target Collection Rate % (50–100)</label>
+                <input id="setStatTargetRate" type="number" step="1" min="50" max="100" value="95" />
+              </div>
+              <div class="field">
+                <label>Next-Month Lending Target (₹)</label>
+                <input id="setStatLendingTarget" type="text" inputmode="numeric" data-inr-input="1" placeholder="Optional" />
+              </div>
+            </div>
+            <button type="button" class="btn-sm btn-primary" style="height:40px;width:100%;" onclick="saveReserveSettings()">Save Reserve &amp; Target Rules</button>
+          </div>
+        </div>
+
         <!-- SUB-PANEL 4: BACKUP & RESTORE -->
         <div id="setPanelBackup" class="settings-sub-panel">
           <div class="settings-card-box">
@@ -6683,7 +7143,7 @@
           <div class="notif-settings-card">
             <div class="notif-settings-head" style="justify-content:space-between;">
               <span class="notif-settings-title">🚀 App Version &amp; GitHub Repo</span>
-              <span id="appVerBadge" style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#DBEAFE;color:#1D4ED8;">v1.2</span>
+              <span id="appVerBadge" style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#DBEAFE;color:#1D4ED8;">v1.4</span>
             </div>
             <div style="display:flex;gap:6px;">
               <input id="setUpdateRepo" type="text" autocomplete="off" spellcheck="false" placeholder="pandyvlr-prog/pms_ledger_all" style="flex:1;height:38px;padding:0 10px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;font-size:12.5px;font-weight:700;color:var(--slate-900);min-width:0;" />
@@ -6736,10 +7196,10 @@
       </div>
       <div class="modal-body" style="padding-top:6px;">
         <div class="confirm-warn-box">
-          This will permanently delete <strong>all local data</strong> (customers, chits, loans, payouts, reminders, and Gift Mart records) as well as synced PMS Gift Manager cloud data.
+          This will permanently delete <strong>all local data</strong> (customers, chits, loans, payouts, reminders, reserves, snapshots, town master list, and Gift Mart records) as well as synced PMS Gift Manager cloud data.
         </div>
         <div class="confirm-safe-box">
-          ✓ Your Sync Key, Gift Mart URL, and Notification settings will stay preserved.
+          ✓ Sync Key, Gift Mart URL, and Notification settings stay preserved. Reserve % &amp; Statistics target rules reset to 10% / 5% / 95% defaults.
         </div>
         <div class="form-grid-2" style="margin-top:4px;">
           <button class="btn-sm btn-outline" type="button" style="height:40px;" onclick="closeModal('factoryResetModal')">Cancel</button>
@@ -6760,7 +7220,7 @@
         <div class="form-grid-2">
           <div class="field">
             <label>Category</label>
-            <select id="expCategory">
+            <select id="expCategory" onchange="onExpCategoryChange()">
               <option value="gift_mart">🎁 Gift Mart Reward</option>
               <option value="travel">⛽ Travel / Fuel</option>
               <option value="office">📱 Office / Phone</option>
@@ -6789,6 +7249,10 @@
             </select>
           </div>
         </div>
+        <label id="expDeductGiftWrap" class="gm-deduct-chk" style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;color:#78350F;font-size:11.5px;font-weight:800;">
+          <input type="checkbox" id="expDeductGiftChk" checked />
+          <span id="expDeductGiftLbl">Deduct from Gift Mart Fund (கிப்ட் மார்ட் நிதியிலிருந்து கழிக்கவும்)</span>
+        </label>
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:2px;">
           <button type="button" class="btn-sm btn-outline" style="height:36px;" onclick="closeModal('expenseModal')">Cancel</button>
           <button type="button" class="btn-sm btn-primary" style="height:36px;padding:0 18px;" onclick="saveExpense()">Save Expense</button>
@@ -7157,7 +7621,7 @@
         cash: 'Cash', gpay: 'GPay', chitLbl: 'Chit', intLbl: 'Interest', prinRecLbl: 'Prin. Rec.', gtTakenLbl: 'GT Taken',
         activeChits: 'Active Chits', activeLoans: 'Active Loans', attentionTitle: 'Smart Reminders & Attention',
         quickActions: 'Quick Actions', qaAddCust: 'Add Customer', qaCustomers: 'Customers', qaChitsGt: 'Chits (GT)',
-        qaAddLoan: 'Add Loan', qaRecordChit: 'Record Chit', qaGiftMart: 'Gift Mart', qaReports: 'Reports (6-in-1)',
+        qaAddLoan: 'Add Loan', qaRecordChit: 'Record Chit', qaGiftMart: 'Gift Mart', qaReports: 'Reports (7-in-1)',
         qaMyLoans: 'My Loans', qaPrint: 'Print A4', qaBackup: 'Backup Data',
         qaUpi: 'UPI', qaGallery: 'Gallery', qaSchemeCard: 'Scheme Card',
         custDirHeader: 'Customers (A–Z)', totalCustLbl: 'Total Customers', totalSchemesLbl: 'Total Schemes',
@@ -7172,14 +7636,17 @@
         denomColCurrency: 'CURRENCY', denomColCount: 'COUNT', denomColAmount: 'AMOUNT',
         denomSaveBtn: 'Save Tally', denomShareBtn: 'Share Slip (WhatsApp / Image)', denomSavedTitle: 'SAVED TALLIES',
         denomSaveModalTitle: 'Save Cash Tally', denomSaveModalSub: 'Add an optional label or tap Save Tally immediately.',
-        printA4Btn: 'Print A4', repTabPnl: 'P&L & Capital'
+        printA4Btn: 'Print A4', repTabPnl: 'P&L & Capital', repTabStats: 'Statistics',
+        moreReserveTitle: 'Reserve & Gift Fund (நிதி ஒதுக்கீடு)', moreReserveSub: 'Editable loan-interest reserve, gift fund & month-end settle',
+        moreReportsTitle: 'Reports (7-in-1)', resViewTitle: 'Reserve & Gift Fund',
+        moreCustDetailsLbl: 'More Details (கூடுதல் விவரங்கள் — Optional)'
       },
       ta: {
         langBtn: 'EN', headerSub: 'சீட்டு, கடன் & கிஃப்ட் மார்ட்', thisMonthCol: 'இந்த மாத மொத்த வசூல்',
         cash: 'ரொக்கம்', gpay: 'GPay', chitLbl: 'சீட்டு', intLbl: 'வட்டி', prinRecLbl: 'அசல் வரவு', gtTakenLbl: 'GT எடுத்தது',
         activeChits: 'நடப்பு சீட்டுகள்', activeLoans: 'நடப்பு கடன்கள்', attentionTitle: 'நினைவூட்டல் & கவனம்',
         quickActions: 'விரைவு செயல்கள்', qaAddCust: 'புதிய கஸ்டமர்', qaCustomers: 'கஸ்டமர்கள்', qaChitsGt: 'சீட்டு எடுத்தவர்',
-        qaAddLoan: 'புதிய கடன்', qaRecordChit: 'சீட்டு பதிவு', qaGiftMart: 'கிஃப்ட் மார்ட்', qaReports: 'அறிக்கைகள் (6-in-1)',
+        qaAddLoan: 'புதிய கடன்', qaRecordChit: 'சீட்டு பதிவு', qaGiftMart: 'கிஃப்ட் மார்ட்', qaReports: 'அறிக்கைகள் (7-in-1)',
         qaMyLoans: 'என் கடன்கள்', qaPrint: 'A4 பிரிண்ட்', qaBackup: 'பேக்கப்',
         qaUpi: 'UPI', qaGallery: 'கேலரி', qaSchemeCard: 'சீட்டு கார்டு',
         custDirHeader: 'கஸ்டமர்கள் (A–Z)', totalCustLbl: 'மொத்த கஸ்டமர்கள்', totalSchemesLbl: 'மொத்த சீட்டுகள்',
@@ -7194,7 +7661,10 @@
         denomColCurrency: 'நாணயம்', denomColCount: 'எண்ணிக்கை', denomColAmount: 'தொகை',
         denomSaveBtn: 'சேமிக்கவும்', denomShareBtn: 'ஸ்லிப் பகிர் (WhatsApp / Image)', denomSavedTitle: 'சேமித்த கணக்குகள்',
         denomSaveModalTitle: 'கணக்கை சேமி', denomSaveModalSub: 'விருப்பப்பட்டால் குறிப்பு சேர்க்கவும் அல்லது உடனே சேமிக்கவும்.',
-        printA4Btn: 'A4 பிரிண்ட்', repTabPnl: 'லாப-நஷ்டம் & மூலதனம்'
+        printA4Btn: 'A4 பிரிண்ட்', repTabPnl: 'லாப-நஷ்டம் & மூலதனம்', repTabStats: 'புள்ளிவிவரங்கள்',
+        moreReserveTitle: 'நிதி ஒதுக்கீடு (Reserve & Gift Fund)', moreReserveSub: 'கடன் வட்டி அவசர நிதி, கிப்ட் நிதி & மாத இறுதி தீர்வு',
+        moreReportsTitle: 'அறிக்கைகள் (7-in-1)', resViewTitle: 'நிதி ஒதுக்கீடு',
+        moreCustDetailsLbl: 'கூடுதல் விவரங்கள் (Optional)'
       }
     };
 
@@ -7502,6 +7972,141 @@
       }
     }
 
+    let statRangeMode = 'month'; // 'month' | '6m' | 'year'
+    let townSortMode = 'col';    // 'col' | 'overdue'
+    let showEmptySchemeTiers = false;
+    let deductFromGiftFundPref = true;
+
+    function ensureV14State() {
+      if (!state.reserveSettings || typeof state.reserveSettings !== 'object') {
+        state.reserveSettings = {
+          emergencyPct: 10,
+          giftMartPct: 5,
+          monthEndPrompt: true,
+          targetCollectionRate: 95,
+          nextMonthLendingTarget: 0
+        };
+      } else {
+        if (typeof state.reserveSettings.emergencyPct !== 'number' || isNaN(state.reserveSettings.emergencyPct)) state.reserveSettings.emergencyPct = 10;
+        if (typeof state.reserveSettings.giftMartPct !== 'number' || isNaN(state.reserveSettings.giftMartPct)) state.reserveSettings.giftMartPct = 5;
+        if (typeof state.reserveSettings.monthEndPrompt !== 'boolean') state.reserveSettings.monthEndPrompt = true;
+        if (typeof state.reserveSettings.targetCollectionRate !== 'number' || isNaN(state.reserveSettings.targetCollectionRate)) state.reserveSettings.targetCollectionRate = 95;
+        if (typeof state.reserveSettings.nextMonthLendingTarget !== 'number' || isNaN(state.reserveSettings.nextMonthLendingTarget)) state.reserveSettings.nextMonthLendingTarget = 0;
+      }
+      if (!state.reserveSnapshots || typeof state.reserveSnapshots !== 'object') state.reserveSnapshots = {};
+      if (!Array.isArray(state.reserveLedger)) state.reserveLedger = [];
+      if (!Array.isArray(state.townDeptMaster)) state.townDeptMaster = [];
+      if (!Array.isArray(state.deptMaster)) state.deptMaster = [];
+      if (typeof state.giftDeductDefault !== 'boolean') state.giftDeductDefault = true;
+      deductFromGiftFundPref = state.giftDeductDefault;
+      if (!state.giftFundLinks || typeof state.giftFundLinks !== 'object') state.giftFundLinks = {};
+      // Seed normalized Town/Dept master lists safely from existing records
+      syncMasterListsFromData();
+    }
+
+    function syncMasterListsFromData() {
+      const addUnique = (arr, raw) => {
+        const clean = String(raw || '').trim().replace(/\s+/g, ' ').toUpperCase();
+        if (!clean) return;
+        if (!arr.some(x => String(x).toUpperCase() === clean)) arr.push(clean);
+      };
+      const towns = Array.isArray(state.townDeptMaster) ? state.townDeptMaster : [];
+      const depts = Array.isArray(state.deptMaster) ? state.deptMaster : [];
+      (state.chits || []).forEach(c => {
+        addUnique(towns, c.town);
+        addUnique(depts, c.department);
+      });
+      towns.sort((a, b) => a.localeCompare(b));
+      depts.sort((a, b) => a.localeCompare(b));
+      state.townDeptMaster = towns;
+      state.deptMaster = depts;
+    }
+
+    function getReserveSettings() {
+      ensureV14State();
+      return state.reserveSettings;
+    }
+
+    function getMonthLoanInterestOnly(y, m) {
+      const ym = ymKey(y, m);
+      let interestOnly = 0;
+      (state.loans || []).forEach(l => {
+        if (!l) return;
+        const p = state.loanPayments && state.loanPayments[`${l.id}_${ym}`];
+        if (p && p.paid) {
+          interestOnly += Number(p.interest) || 0;
+        }
+      });
+      return Math.round(interestOnly);
+    }
+
+    function computeReserveBalances() {
+      ensureV14State();
+      let emergency = 0;
+      let gift = 0;
+      (state.reserveLedger || []).forEach(tx => {
+        if (!tx) return;
+        emergency += Number(tx.emergencyDelta) || 0;
+        gift += Number(tx.giftDelta) || 0;
+      });
+      return {
+        emergency: Math.round(emergency),
+        gift: Math.round(gift)
+      };
+    }
+
+    function getMonthReserveSnapshotOrPreview(y, m) {
+      ensureV14State();
+      const ym = ymKey(y, m);
+      const locked = state.reserveSnapshots[ym];
+      if (locked && locked.locked) {
+        return { ...locked, isLocked: true, monthKey: ym };
+      }
+      const rs = getReserveSettings();
+      const interestBase = getMonthLoanInterestOnly(y, m);
+      const emergencyPct = Math.max(0, Math.min(100, Number(rs.emergencyPct) || 0));
+      const giftMartPct = Math.max(0, Math.min(100, Number(rs.giftMartPct) || 0));
+      const emergencyAmt = Math.round((interestBase * emergencyPct) / 100);
+      const giftAmt = Math.round((interestBase * giftMartPct) / 100);
+      const netRetained = interestBase - emergencyAmt - giftAmt;
+      return {
+        monthKey: ym,
+        isLocked: false,
+        interestBase,
+        emergencyPct,
+        giftMartPct,
+        emergencyAmt,
+        giftAmt,
+        netRetained
+      };
+    }
+
+    function isLoanDefaulted(l) {
+      return !!l && String(l.status || '').toLowerCase() === 'defaulted';
+    }
+
+    function getLoanOverdueDays(l, refY = curYear, refM = curMonth) {
+      if (!l || l.closed || isLoanDefaulted(l)) return 0;
+      const ym = ymKey(refY, refM);
+      if (l.loanDate && l.loanDate.slice(0, 7) > ym) return 0;
+      const bal = getLoanBalAsOf(l, refY, refM);
+      if (bal <= 0) return 0;
+      const pay = state.loanPayments && state.loanPayments[`${l.id}_${ym}`];
+      if (pay && pay.paid) return 0;
+      const dueDay = Number(l.dueDateDay) || 0;
+      if (dueDay < 1 || dueDay > 31) return -1; // -1 flags missing due date for aging note
+      const lastDay = new Date(refY, refM + 1, 0).getDate();
+      const clampedDay = Math.min(dueDay, lastDay);
+      const dueDate = new Date(refY, refM, clampedDay);
+      const now = new Date();
+      // Compare against today if viewing current month, or end of viewed month if past
+      const refDate = (refY === now.getFullYear() && refM === now.getMonth())
+        ? new Date(now.getFullYear(), now.getMonth(), now.getDate())
+        : new Date(refY, refM + 1, 0);
+      const diff = Math.floor((refDate - dueDate) / 86400000);
+      return diff > 0 ? diff : 0;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY) || memFallback;
@@ -7522,11 +8127,13 @@
               state.settings.giftUrl = DEFAULT_GIFT_URL;
             }
             ensureNotificationSettings();
+            ensureV14State();
             return;
           }
         }
       } catch (e) {}
       loadSampleData();
+      ensureV14State();
     }
 
     function getLoanBalAsOf(loan, y, m) {
@@ -7590,8 +8197,8 @@
     }
 
     function populateMonthSelects() {
-      const mIds = ['homeSelMonth','colSelMonth','loanSelMonth','myLoanSelMonth','gtSelMonth','repSelMonth'];
-      const yIds = ['homeSelYear','colSelYear','loanSelYear','myLoanSelYear','gtSelYear','repSelYear'];
+      const mIds = ['homeSelMonth','colSelMonth','loanSelMonth','myLoanSelMonth','gtSelMonth','repSelMonth','resSelMonth'];
+      const yIds = ['homeSelYear','colSelYear','loanSelYear','myLoanSelYear','gtSelYear','repSelYear','resSelYear'];
       const mOpts = MONTHS.map((m, i) => `<option value="${i}" ${i === curMonth ? 'selected' : ''}>${m}</option>`).join('');
       const yOpts = [2024, 2025, 2026, 2027, 2028].map(y => `<option value="${y}" ${y === curYear ? 'selected' : ''}>${y}</option>`).join('');
       mIds.forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = mOpts; });
@@ -7602,7 +8209,8 @@
       const map = {
         home: ['homeSelMonth','homeSelYear'], col: ['colSelMonth','colSelYear'],
         loan: ['loanSelMonth','loanSelYear'], myloan: ['myLoanSelMonth','myLoanSelYear'],
-        gt: ['gtSelMonth','gtSelYear'], rep: ['repSelMonth','repSelYear']
+        gt: ['gtSelMonth','gtSelYear'], rep: ['repSelMonth','repSelYear'],
+        res: ['resSelMonth','resSelYear']
       };
       curMonth = Number(document.getElementById(map[src][0]).value);
       curYear = Number(document.getElementById(map[src][1]).value);
@@ -7629,6 +8237,7 @@
       renderGifts();
       renderReports();
       renderCustomers();
+      if (typeof renderReserves === 'function') renderReserves();
       refreshCustomerDetailIfOpen();
       syncNotificationsToAndroid(false);
     }
@@ -7967,7 +8576,7 @@
         });
 
         if (l.loanDate && l.loanDate.slice(0, 7) > ym) return;
-        if (l.closed) return;
+        if (l.closed || isLoanDefaulted(l)) return;
         const bal = getLoanBalAsOf(l, curYear, curMonth);
         const intBal = getLoanInterestBalAsOf(l, curYear, curMonth);
         if (bal <= 0 && intBal <= 0) return;
@@ -8051,15 +8660,17 @@
       });
 
       if (chitPendCnt > 0) {
+        const memWord = chitPendCnt === 1 ? (isTa ? 'நபர்' : 'Member') : (isTa ? 'பேர்' : 'Members');
         cards.push(`<div class="action-card red" onclick="closeModal('alertsModal');switchView('collection','pending')">
           <div class="ac-icon" style="color:var(--rose);">📄</div>
-          <div class="ac-body"><div class="ac-title">${isTa ? 'சீட்டு பாக்கி' : 'Chit Pending'}</div><div class="ac-meta">${chitPendCnt} ${isTa ? 'பேர்' : 'Members'} • ${fmtINR(chitPendAmt)}</div></div>
+          <div class="ac-body"><div class="ac-title">${isTa ? 'சீட்டு பாக்கி' : 'Chit Pending'}</div><div class="ac-meta">${chitPendCnt} ${memWord} • ${fmtINR(chitPendAmt)}</div></div>
           <button class="ac-btn">${isTa ? 'பார்க்க ›' : 'View ›'}</button></div>`);
       }
       if (loanPendCnt > 0) {
+        const memWord = loanPendCnt === 1 ? (isTa ? 'நபர்' : 'Member') : (isTa ? 'பேர்' : 'Members');
         cards.push(`<div class="action-card amber" onclick="closeModal('alertsModal');switchView('loans','pending')">
           <div class="ac-icon" style="color:var(--amber);">%</div>
-          <div class="ac-body"><div class="ac-title">${isTa ? 'வட்டி பாக்கி' : 'Interest Pending'}</div><div class="ac-meta">${loanPendCnt} ${isTa ? 'பேர்' : 'Members'} • ${fmtINR(loanPendAmt)}</div></div>
+          <div class="ac-body"><div class="ac-title">${isTa ? 'வட்டி பாக்கி' : 'Interest Pending'}</div><div class="ac-meta">${loanPendCnt} ${memWord} • ${fmtINR(loanPendAmt)}</div></div>
           <button class="ac-btn">${isTa ? 'பார்க்க ›' : 'View ›'}</button></div>`);
       }
       if (giftPendCnt > 0) {
@@ -8067,6 +8678,15 @@
           <div class="ac-icon" style="color:var(--primary);">🎁</div>
           <div class="ac-body"><div class="ac-title">${isTa ? 'கிஃப்ட் மார்ட் பாக்கி' : 'Gift Mart Pending'}</div><div class="ac-meta">${giftPendCnt} ${isTa ? 'பாக்கி' : 'Pending'} • ${giftPendPts.toLocaleString('en-IN')} pts</div></div>
           <button class="ac-btn">${isTa ? 'அனுப்பு ›' : 'Send ›'}</button></div>`);
+      }
+      // Month-End Reserve & Gift Fund Pending Prompt (Loan Interest ONLY)
+      const rsCfg = getReserveSettings();
+      const curSnap = getMonthReserveSnapshotOrPreview(curYear, curMonth);
+      if (rsCfg.monthEndPrompt && !curSnap.isLocked && curSnap.interestBase > 0) {
+        cards.push(`<div class="action-card blue" style="border-color:#93C5FD;background:#EFF6FF;" onclick="closeModal('alertsModal');switchView('reserves')">
+          <div class="ac-icon" style="color:#1D4ED8;">🛡️</div>
+          <div class="ac-body"><div class="ac-title">${isTa ? 'மாத இறுதி நிதி ஒதுக்கீடு' : 'Reserve Allocation Pending'}</div><div class="ac-meta">${MONTHS[curMonth]} ${curYear} • ${isTa ? 'வட்டி' : 'Interest'} ${fmtINR(curSnap.interestBase)} → ${fmtINR(curSnap.emergencyAmt + curSnap.giftAmt)}</div></div>
+          <button class="ac-btn">${isTa ? 'தீர்வு ›' : 'Settle ›'}</button></div>`);
       }
 
       const alertCnt = cards.length;
@@ -8133,7 +8753,7 @@
         { id: 'gpay', lbl: 'GPay', cnt: rows.filter(r => r.pay.paid && r.pay.mode === 'GPay').length }
       ];
 
-      const grpSelectHtml = `<select class="group-select" onchange="colGroupFilter=this.value;renderCollection()">` +
+      const grpSelectHtml = `<select class="group-select" onchange="colGroupFilter=this.value;colFilter='all';renderCollection()">` +
         groups.map(g => `<option value="${esc(g)}" ${colGroupFilter === g ? 'selected' : ''}>${g === 'ALL' ? 'Group: All' : esc(g)}</option>`).join('') +
         `</select>`;
 
@@ -8205,6 +8825,7 @@
 
       const rows = [...state.loans].sort((a, b) => a.name.localeCompare(b.name)).filter(l => {
         if (l.loanDate && l.loanDate.slice(0, 7) > ym) return false;
+        if (isLoanDefaulted(l)) return false;
         return !l.closed && (getLoanBalAsOf(l, curYear, curMonth) > 0 || getLoanInterestBalAsOf(l, curYear, curMonth) > 0);
       }).map(l => {
         const bal = getLoanBalAsOf(l, curYear, curMonth);
@@ -8504,11 +9125,14 @@
       const profiles = getCustomerProfiles();
       const q = (document.getElementById('custDirSearch')?.value || '').trim().toLowerCase();
 
+      const isCustActive = (p) => {
+        const hasActiveLoan = p.loans.some(l => !l.closed && !isLoanDefaulted(l) && getLoanBalAsOf(l, curYear, curMonth) > 0);
+        return p.activeSchemes.length > 0 || hasActiveLoan;
+      };
+
       let activeCustCnt = 0, completedOnlyCustCnt = 0, totalRunningSchemes = 0, totalFinishedSchemes = 0, remCustCnt = 0;
       profiles.forEach(p => {
-        const hasActiveLoan = p.loans.some(l => !l.closed && getLoanBalAsOf(l, curYear, curMonth) > 0);
-        const isActive = p.activeSchemes.length > 0 || hasActiveLoan;
-        if (isActive) activeCustCnt++;
+        if (isCustActive(p)) activeCustCnt++;
         else completedOnlyCustCnt++;
         totalRunningSchemes += p.activeSchemes.length;
         totalFinishedSchemes += p.completedSchemes.length;
@@ -8532,7 +9156,7 @@
         { id: 'all', lbl: 'All', cnt: profiles.length },
         { id: 'reminders', lbl: '⏰ Reminders', cnt: remCustCnt },
         { id: 'active', lbl: 'Active', cnt: activeCustCnt },
-        { id: 'completed', lbl: 'Completed', cnt: profiles.filter(p => p.completedSchemes.length > 0).length },
+        { id: 'completed', lbl: 'Completed', cnt: completedOnlyCustCnt },
         { id: 'loans', lbl: 'Has Loans', cnt: profiles.filter(p => p.loans.length > 0).length }
       ];
       const pillsEl = document.getElementById('custDirFilterPills');
@@ -8547,10 +9171,10 @@
           const hay = `${p.name} ${p.phone || ''} ${p.town || ''} ${p.department || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
-        const hasActiveLoan = p.loans.some(l => !l.closed && getLoanBalAsOf(l, curYear, curMonth) > 0);
+        const act = isCustActive(p);
         if (custDirFilter === 'reminders') return p.activeReminders.length > 0;
-        if (custDirFilter === 'active') return p.activeSchemes.length > 0 || hasActiveLoan;
-        if (custDirFilter === 'completed') return p.completedSchemes.length > 0;
+        if (custDirFilter === 'active') return act;
+        if (custDirFilter === 'completed') return !act;
         if (custDirFilter === 'loans') return p.loans.length > 0;
         return true;
       });
@@ -8570,7 +9194,8 @@
         const remLabel = hasRem
           ? (firstRem.type === 'payment_promise' ? `📅 ${fmtDateDMY(firstRem.dueDate).slice(0, 5)}` : `🏆 ${MONTHS[firstRem.targetMonth] || 'Alert'}`) + (p.activeReminders.length > 1 ? ` +${p.activeReminders.length - 1}` : '')
           : '⏰ Set';
-        const miniCount = `${p.activeSchemes.length}A${p.completedSchemes.length ? ' · ' + p.completedSchemes.length + 'C' : ''}${p.loans.length ? ' · ' + p.loans.length + 'L' : ''}`;
+        const activeLoanCnt = p.loans.filter(l => !l.closed && !isLoanDefaulted(l) && getLoanBalAsOf(l, curYear, curMonth) > 0).length;
+        const miniCount = `${p.activeSchemes.length}A${p.completedSchemes.length ? ' · ' + p.completedSchemes.length + 'C' : ''}${p.loans.length ? ' · ' + activeLoanCnt + '/' + p.loans.length + 'L' : ''}`;
         return `
           <tr class="clickable-row" onclick="openCustomerDetailModal(${jsName})">
             <td class="sticky-col-1" style="font-weight:800;color:var(--slate-600);">${idx + 1}</td>
@@ -9692,6 +10317,16 @@
     }
 
     function renderGifts() {
+      const rb = computeReserveBalances();
+      const gmFundAmtEl = document.getElementById('gmFundBarAmt');
+      if (gmFundAmtEl) gmFundAmtEl.textContent = fmtINR(rb.gift);
+      const gmFundLblEl = document.getElementById('gmFundBarLbl');
+      if (gmFundLblEl) gmFundLblEl.textContent = lang === 'ta' ? 'கிப்ட் மார்ட் நிதி இருப்பு' : 'Gift Mart Fund Available';
+      const gmDedChk = document.getElementById('gmDeductFundChk');
+      if (gmDedChk) gmDedChk.checked = state.giftDeductDefault !== false;
+      const gmDedTxt = document.getElementById('gmDeductFundTxt');
+      if (gmDedTxt) gmDedTxt.textContent = lang === 'ta' ? 'கிப்ட் நிதியிலிருந்து கழிக்கவும்' : 'Deduct from Gift Mart Fund';
+
       const rows = getGiftRows();
       let pendCnt = 0, inProgCnt = 0, orderedGroupCnt = 0, packedCnt = 0, delivCnt = 0, pendPts = 0;
 
@@ -9788,7 +10423,7 @@
 
     function setReportTab(t) {
       reportTab = t;
-      ['monthly','yearly','pnl','passbook','schemes','towndept'].forEach(id => {
+      ['monthly','yearly','pnl','passbook','schemes','towndept','statistics'].forEach(id => {
         const el = document.getElementById('repTab' + id.charAt(0).toUpperCase() + id.slice(1));
         if (el) el.classList.toggle('active', id === t);
       });
@@ -9862,6 +10497,9 @@
       if (tEl) tEl.value = '';
       const aEl = document.getElementById('expAmount');
       if (aEl) aEl.value = '';
+      const chkEl = document.getElementById('expDeductGiftChk');
+      if (chkEl) chkEl.checked = state.giftDeductDefault !== false;
+      onExpCategoryChange();
       renderExpenseModalList();
       openModal('expenseModal');
     }
@@ -9891,28 +10529,46 @@
     }
 
     function saveExpense() {
+      ensureV14State();
       const category = document.getElementById('expCategory')?.value || 'other';
       const date = document.getElementById('expDate')?.value || todayISO();
       const title = (document.getElementById('expTitle')?.value || '').trim();
       const amount = parseINRInput(document.getElementById('expAmount')?.value);
       const mode = document.getElementById('expMode')?.value || 'Cash';
+      const deductFromGift = category === 'gift_mart' && !!document.getElementById('expDeductGiftChk')?.checked;
       if (!title) return showToast('Enter expense description');
       if (amount <= 0) return showToast('Enter valid expense amount');
       if (!Array.isArray(state.expenses)) state.expenses = [];
+      const expId = 'exp' + Date.now();
       state.expenses.unshift({
-        id: 'exp' + Date.now(),
-        date, category, title, amount, mode
+        id: expId,
+        date, category, title, amount, mode,
+        deductedFromGiftFund: deductFromGift
       });
+      if (deductFromGift) {
+        state.reserveLedger.unshift({
+          id: 'rl_exp_' + expId,
+          date,
+          monthKey: date.slice(0, 7),
+          type: 'gift_expense',
+          note: `Gift Mart Expense: ${title}`,
+          emergencyDelta: 0,
+          giftDelta: -Math.round(amount),
+          refKey: expId
+        });
+      }
       saveState();
       renderExpenseModalList();
       renderAll();
       document.getElementById('expTitle').value = '';
       document.getElementById('expAmount').value = '';
-      showToast('Expense logged');
+      showToast(deductFromGift ? 'Expense logged & deducted from Gift Fund' : 'Expense logged');
     }
 
     function deleteExpense(id) {
+      ensureV14State();
       state.expenses = (state.expenses || []).filter(e => e.id !== id);
+      state.reserveLedger = (state.reserveLedger || []).filter(tx => tx.refKey !== id);
       saveState();
       renderExpenseModalList();
       renderAll();
@@ -10749,6 +11405,27 @@
                   <span>${esc(t.rowIntInc)}</span>
                   <span class="spnl-sum-amt" style="color:#16A34A;">${fmtINR(snap.interestIncome)}</span>
                 </div>
+                ${(() => {
+                  const resSnap = getMonthReserveSnapshotOrPreview(curYear, curMonth);
+                  const rb = computeReserveBalances();
+                  return `
+                    <div class="spnl-sum-row" style="padding-left:10px;background:#F8FAFC;border-radius:6px;">
+                      <span style="font-size:10.5px;color:#475569;">${lang === 'ta' ? `கழி: அவசரக் கால ஒதுக்கம் (${resSnap.emergencyPct}%${resSnap.isLocked ? ' ✓' : ''})` : `Less: Emergency Reserve (${resSnap.emergencyPct}%${resSnap.isLocked ? ' ✓' : ''})`}</span>
+                      <span class="spnl-sum-amt" style="font-size:11px;color:#1D4ED8;">-${fmtINR(resSnap.emergencyAmt)}</span>
+                    </div>
+                    <div class="spnl-sum-row" style="padding-left:10px;background:#FFFBEB;border-radius:6px;">
+                      <span style="font-size:10.5px;color:#78350F;">${lang === 'ta' ? `கழி: கிப்ட் மார்ட் நிதி (${resSnap.giftMartPct}%${resSnap.isLocked ? ' ✓' : ''})` : `Less: Gift Mart Fund (${resSnap.giftMartPct}%${resSnap.isLocked ? ' ✓' : ''})`}</span>
+                      <span class="spnl-sum-amt" style="font-size:11px;color:#B45309;">-${fmtINR(resSnap.giftAmt)}</span>
+                    </div>
+                    <div class="spnl-sum-row" style="padding-left:10px;">
+                      <span style="font-size:10.8px;font-weight:800;color:#065F46;">${lang === 'ta' ? 'நிகர லாபம் (மாத வட்டி மட்டும்)' : 'Net Retained Profit (Month Loan Int.)'}</span>
+                      <span class="spnl-sum-amt" style="font-size:11.5px;color:#16A34A;">${fmtINR(resSnap.netRetained)}</span>
+                    </div>
+                    <div class="spnl-sum-row" style="padding-left:10px;border-bottom:1px dashed #CBD5E1;">
+                      <span style="font-size:10px;color:#64748B;">${lang === 'ta' ? 'ஒதுக்கப்பட்ட நிதி இருப்பு (Cash Pool உள்ளே)' : 'Earmarked Reserves (inside Cash Pool)'}</span>
+                      <span style="font-size:10px;font-weight:800;color:#0F172A;">Em: ${fmtINR(rb.emergency)} • Gift: ${fmtINR(rb.gift)}</span>
+                    </div>`;
+                })()}
                 <div class="spnl-sum-row">
                   <span>${esc(t.rowIntPaid)}</span>
                   <span class="spnl-sum-amt" style="color:${snap.interestPaid > 0 ? '#DC2626' : '#0F172A'};">${fmtINR(snap.interestPaid)}</span>
@@ -10862,6 +11539,22 @@
                     <td>${esc(t.rowIntInc)}</td>
                     <td class="r" style="color:#16A34A;">${fmtINR(snap.interestIncome)}</td>
                   </tr>
+                  ${(() => {
+                    const resSnap = getMonthReserveSnapshotOrPreview(curYear, curMonth);
+                    return `
+                      <tr>
+                        <td style="padding-left:18px;font-size:8.8px;color:#475569;">${lang === 'ta' ? `கழி: அவசரக் கால ஒதுக்கம் (${resSnap.emergencyPct}%${resSnap.isLocked ? ' ✓' : ''})` : `Less: Emergency Reserve (${resSnap.emergencyPct}%${resSnap.isLocked ? ' ✓' : ''})`}</td>
+                        <td class="r" style="font-size:8.8px;color:#1D4ED8;">-${fmtINR(resSnap.emergencyAmt)}</td>
+                      </tr>
+                      <tr>
+                        <td style="padding-left:18px;font-size:8.8px;color:#78350F;">${lang === 'ta' ? `கழி: கிப்ட் மார்ட் நிதி (${resSnap.giftMartPct}%${resSnap.isLocked ? ' ✓' : ''})` : `Less: Gift Mart Fund (${resSnap.giftMartPct}%${resSnap.isLocked ? ' ✓' : ''})`}</td>
+                        <td class="r" style="font-size:8.8px;color:#B45309;">-${fmtINR(resSnap.giftAmt)}</td>
+                      </tr>
+                      <tr>
+                        <td style="padding-left:18px;font-size:8.8px;font-weight:800;color:#065F46;">${lang === 'ta' ? 'நிகர லாபம் (மாத வட்டி மட்டும்)' : 'Net Retained Profit (Month Loan Int.)'}</td>
+                        <td class="r" style="font-size:8.8px;color:#16A34A;">${fmtINR(resSnap.netRetained)}</td>
+                      </tr>`;
+                  })()}
                   <tr>
                     <td>${esc(t.rowIntPaid)}</td>
                     <td class="r" style="color:${snap.interestPaid > 0 ? '#DC2626' : '#0F172A'};">${fmtINR(snap.interestPaid)}</td>
@@ -11244,7 +11937,7 @@
             </div>
             ${(poolMetrics.chitPoolSurplus > 0 && mlTotalPayable > 0)
               ? `<div>🛡️ <strong>Surplus Action:</strong> ${fmtINR(poolMetrics.chitPoolSurplus)} idle in Chit Pool while My Loans balance is ${fmtINR(mlTotalPayable)}. Repaying external loan principal saves monthly interest.</div>`
-              : `<div style="font-size:10.5px;color:#854D0E;">Member chit rotation funds are intentionally excluded from Operating P&amp;L and tracked separately in Cashbook mode.</div>`}
+              : `<div style="font-size:10.5px;color:#854D0E;">${lang === 'ta' ? 'சீட்டு தவணைகள் Operating P&L-ல் அல்ல, Cash & Chit Flow (Cashbook)-ல் காண்பிக்கப்படும்.' : 'Chit installments appear under Cash & Chit Flow (Cashbook), not Operating P&L.'}</div>`}
           </div>` : '';
 
         box.innerHTML = `
@@ -11337,13 +12030,17 @@
           </div>
           ${pbPoolFooterHtml}`;
       } else if (reportTab === 'schemes') {
-        // Fixed complete matrix of all 12M (25K–5L) & 20M (1L–5L) tiers
-        const ALL_TIERS = [
-          { dur: 12, val: 25000 }, { dur: 12, val: 50000 }, { dur: 12, val: 100000 },
-          { dur: 12, val: 200000 }, { dur: 12, val: 300000 }, { dur: 12, val: 400000 }, { dur: 12, val: 500000 },
-          { dur: 20, val: 100000 }, { dur: 20, val: 200000 }, { dur: 20, val: 300000 },
-          { dur: 20, val: 400000 }, { dur: 20, val: 500000 }
+        // Prioritize actual business tiers first: 12M (25K, 50K), then 20M (1L–5L). Unused legacy tiers behind optional toggle.
+        const PRIMARY_TIERS = [
+          { dur: 12, val: 25000, primary: true }, { dur: 12, val: 50000, primary: true },
+          { dur: 20, val: 100000, primary: true }, { dur: 20, val: 200000, primary: true },
+          { dur: 20, val: 300000, primary: true }, { dur: 20, val: 400000, primary: true }, { dur: 20, val: 500000, primary: true }
         ];
+        const LEGACY_TIERS = [
+          { dur: 12, val: 100000, primary: false }, { dur: 12, val: 200000, primary: false },
+          { dur: 12, val: 300000, primary: false }, { dur: 12, val: 400000, primary: false }, { dur: 12, val: 500000, primary: false }
+        ];
+        const ALL_TIERS = [...PRIMARY_TIERS, ...LEGACY_TIERS];
         const gtByChit = {};
         (state.gtRecords || []).forEach(g => { if (g.chitId) gtByChit[g.chitId] = g; });
 
@@ -11383,14 +12080,14 @@
           b.members.push({ chit: c, life, gt: gtByChit[c.id] || null, grp: `${MONTHS[c.startMonth]} ${c.startYear}` });
         });
 
-        // Count ONLY NEW ENROLLMENTS per month (startMonth === m && startYear === curYear)
-        const colTotals = tierCols.map(() => 0);
+        const visibleTierCols = tierCols.filter(b => showEmptySchemeTiers || b.members.length > 0 || PRIMARY_TIERS.some(pt => pt.dur === b.dur && pt.val === b.val));
+        const colTotals = visibleTierCols.map(() => 0);
         let grandTotal = 0;
         let matrixRowsHtml = '';
 
         for (let m = 0; m < 12; m++) {
           let rowSum = 0;
-          const cells = tierCols.map((b, colIdx) => {
+          const cells = visibleTierCols.map((b, colIdx) => {
             let cnt = 0;
             b.members.forEach(item => {
               if (Number(item.chit.startYear) === curYear && Number(item.chit.startMonth) === m) cnt++;
@@ -11408,15 +12105,22 @@
             </tr>`;
         }
 
+        const hiddenEmptyCnt = tierCols.length - visibleTierCols.length;
         const matrixHtml = `
+          <div class="scheme-toggle-bar no-print">
+            <label class="scheme-toggle-lbl">
+              <input type="checkbox" ${showEmptySchemeTiers ? 'checked' : ''} onchange="toggleShowEmptySchemeTiers(this.checked)" style="margin:0;accent-color:#1D4ED8;" />
+              <span>${lang === 'ta' ? `பிற காலியான அடுக்குகளைக் காட்டு${hiddenEmptyCnt > 0 ? ` (${hiddenEmptyCnt})` : ''}` : `Show empty/other tiers${hiddenEmptyCnt > 0 ? ` (${hiddenEmptyCnt})` : ''}`}</span>
+            </label>
+          </div>
           <div class="blue-ruled-wrap schemes-brown-gold" style="margin-bottom:12px;">
-            <div class="matrix-title-bar">New Scheme Enrollments — ${curYear} (12M &amp; 20M All Tiers)</div>
+            <div class="matrix-title-bar">New Scheme Enrollments — ${curYear} (12M ₹25K/₹50K • 20M ₹1L–₹5L)</div>
             <div class="blue-ruled-scroll">
               <table class="blue-ruled-table sticky-first-col">
                 <thead>
                   <tr>
                     <th>MON</th>
-                    ${tierCols.map(b => `<th style="text-align:right;line-height:1.2;">${b.colHeader}</th>`).join('')}
+                    ${visibleTierCols.map(b => `<th style="text-align:right;line-height:1.2;">${b.colHeader}</th>`).join('')}
                     <th style="text-align:right;">TOTAL</th>
                   </tr>
                 </thead>
@@ -11588,6 +12292,295 @@
                 </tbody>
               </table>
             </div>
+          </div>`;
+      } else if (reportTab === 'statistics') {
+        const isTa = lang === 'ta';
+        const st = computeStatisticsSnapshot(curYear, curMonth, statRangeMode);
+        const rs = getReserveSettings();
+        const rb = computeReserveBalances();
+        const periodLbl = statRangeMode === 'month'
+          ? formatMonthYearLabel(curMonth, curYear, lang)
+          : statRangeMode === '6m'
+            ? (isTa ? `கடந்த 6 மாதங்கள் (${MONTHS[curMonth]} ${curYear})` : `Last 6 Months (to ${MONTHS[curMonth]} ${curYear})`)
+            : (isTa ? `முழு ஆண்டு ${curYear}` : `Year ${curYear}`);
+
+        // Inline SVG semicircular gauge for Collection Rate
+        const targetPct = Math.max(50, Math.min(100, Number(rs.targetCollectionRate) || 95));
+        const gVal = Math.max(0, Math.min(100, st.collectionRate));
+        const arcLen = Math.PI * 36;
+        const fillLen = (gVal / 100) * arcLen;
+        const gaugeColor = gVal >= targetPct ? '#16A34A' : (gVal >= 80 ? '#D97706' : '#DC2626');
+        const gaugeSvg = `
+          <svg width="106" height="60" viewBox="0 0 100 58" style="display:block;margin:2px auto 0;">
+            <path d="M 14 50 A 36 36 0 0 1 86 50" fill="none" stroke="#E2E8F0" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 14 50 A 36 36 0 0 1 86 50" fill="none" stroke="${gaugeColor}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${fillLen.toFixed(1)} ${arcLen.toFixed(1)}"/>
+            <text x="50" y="45" text-anchor="middle" font-size="15" font-weight="900" fill="${gaugeColor}">${gVal.toFixed(1)}%</text>
+            <text x="50" y="56" text-anchor="middle" font-size="7" font-weight="800" fill="#64748B">${isTa ? 'இலக்கு' : 'TARGET'}: ${targetPct}%</text>
+          </svg>`;
+
+        // Inline SVG 6-Month Combo Chart (Bars: Monthly Loan Interest ₹, Line: Collection Rate %)
+        const series = st.trend6m;
+        const maxInt = Math.max(1000, ...series.map(d => d.loanInterest));
+        const cw = 320, ch = 138, padL = 34, padR = 26, padT = 16, padB = 26;
+        const plotW = cw - padL - padR, plotH = ch - padT - padB;
+        const slotW = plotW / Math.max(1, series.length);
+        const barW = Math.min(26, slotW * 0.56);
+        const barsSvg = series.map((d, i) => {
+          const cx = padL + slotW * i + slotW / 2;
+          const bh = Math.max(2, (d.loanInterest / maxInt) * plotH);
+          const by = padT + plotH - bh;
+          return `
+            <rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="#1D4ED8" opacity="0.86"/>
+            <text x="${cx.toFixed(1)}" y="${(ch - 9).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="800" fill="#475569">${esc(d.shortLabel)}</text>`;
+        }).join('');
+        const linePts = series.map((d, i) => {
+          const cx = padL + slotW * i + slotW / 2;
+          const ly = padT + plotH - (Math.max(0, Math.min(100, d.collectionRate)) / 100) * plotH;
+          return `${cx.toFixed(1)},${ly.toFixed(1)}`;
+        }).join(' ');
+        const dotsSvg = series.map((d, i) => {
+          const cx = padL + slotW * i + slotW / 2;
+          const ly = padT + plotH - (Math.max(0, Math.min(100, d.collectionRate)) / 100) * plotH;
+          return `<circle cx="${cx.toFixed(1)}" cy="${ly.toFixed(1)}" r="3" fill="#FACC15" stroke="#0F172A" stroke-width="1.3"/>`;
+        }).join('');
+        const comboSvg = `
+          <svg viewBox="0 0 ${cw} ${ch}" style="width:100%;height:auto;display:block;">
+            <line x1="${padL}" y1="${padT}" x2="${cw - padR}" y2="${padT}" stroke="#E2E8F0" stroke-dasharray="2,2"/>
+            <line x1="${padL}" y1="${padT + plotH / 2}" x2="${cw - padR}" y2="${padT + plotH / 2}" stroke="#E2E8F0" stroke-dasharray="2,2"/>
+            <line x1="${padL}" y1="${padT + plotH}" x2="${cw - padR}" y2="${padT + plotH}" stroke="#94A3B8"/>
+            <text x="${padL - 4}" y="${padT + 4}" text-anchor="end" font-size="7" font-weight="700" fill="#64748B">${fmtINR(maxInt)}</text>
+            <text x="${padL - 4}" y="${padT + plotH + 2}" text-anchor="end" font-size="7" font-weight="700" fill="#64748B">₹0</text>
+            <text x="${cw - padR + 3}" y="${padT + 4}" font-size="7" font-weight="700" fill="#854D0E">100%</text>
+            <text x="${cw - padR + 3}" y="${padT + plotH + 2}" font-size="7" font-weight="700" fill="#854D0E">0%</text>
+            ${barsSvg}
+            <polyline fill="none" stroke="#0F172A" stroke-width="2" points="${linePts}"/>
+            ${dotsSvg}
+          </svg>`;
+
+        const townSorted = [...st.townRanking].sort((a, b) =>
+          townSortMode === 'overdue' ? (b.overduePct - a.overduePct) : (b.collectionPct - a.collectionPct)
+        );
+        const townRowsHtml = townSorted.length ? townSorted.map(r => {
+          const riskCls = r.collectionPct >= 90 ? 'low' : (r.collectionPct >= 80 ? 'med' : 'high');
+          const riskLbl = r.collectionPct >= 90 ? (isTa ? 'குறைவு' : 'Low') : (r.collectionPct >= 80 ? (isTa ? 'நடுத்தரம்' : 'Medium') : (isTa ? 'அதிகம்' : 'High'));
+          return `
+            <tr>
+              <td style="font-weight:800;">${esc(r.name)}</td>
+              <td class="num-col">${fmtINR(r.exposure)}</td>
+              <td class="center-col" style="font-weight:800;color:${r.collectionPct >= 90 ? '#16A34A' : (r.collectionPct >= 80 ? '#D97706' : '#DC2626')};">${r.collectionPct.toFixed(0)}%</td>
+              <td class="center-col">${r.overduePct.toFixed(0)}%</td>
+              <td class="center-col"><span class="st-risk-pill ${riskCls}">${riskLbl}</span></td>
+            </tr>`;
+        }).join('') : `<tr><td colspan="5" class="empty-state">${isTa ? 'தகவல் இல்லை' : 'No active town/dept exposure'}</td></tr>`;
+
+        const schemePerfRowsHtml = st.schemePerformance.map(sp => `
+          <tr>
+            <td style="font-weight:800;">${esc(sp.label)}</td>
+            <td class="num-col">${fmtINR(sp.activeValue)}</td>
+            <td class="center-col" style="font-weight:800;color:${sp.onTimePct >= 90 ? '#16A34A' : '#D97706'};">${sp.onTimePct.toFixed(0)}%</td>
+            <td class="center-col" style="color:${sp.overdueCount > 0 ? '#DC2626' : '#475569'};font-weight:800;">${sp.overdueCount}</td>
+          </tr>`).join('');
+
+        const occRowsHtml = st.occupationSummary.map(o => `
+          <tr>
+            <td style="font-weight:800;">${esc(o.label)}</td>
+            <td class="center-col">${o.count}</td>
+            <td class="center-col" style="font-weight:800;">${o.collectionPct.toFixed(0)}%</td>
+          </tr>`).join('');
+
+        const famRowsHtml = st.topFamilies.length ? st.topFamilies.map(f => `
+          <tr>
+            <td style="font-weight:800;">${esc(f.name)}</td>
+            <td class="center-col">${f.members}</td>
+            <td class="num-col" style="font-weight:900;">${fmtINR(f.totalExposure)}</td>
+          </tr>`).join('') : `<tr><td colspan="3" class="empty-state">${isTa ? 'குடும்ப இணைப்பு இல்லை' : 'No tagged families yet'}</td></tr>`;
+
+        const safetyCls = st.safetyStatus === 'SAFE' ? 'safe' : (st.safetyStatus === 'CAUTION' ? 'caution' : 'danger');
+        const lendingTarget = Number(rs.nextMonthLendingTarget) || 0;
+        const targetProgPct = lendingTarget > 0 ? Math.min(100, Math.round((st.activeLoanPrincipal / lendingTarget) * 100)) : 0;
+
+        box.innerHTML = `
+          <div class="st-screen-only" style="display:flex;flex-direction:column;gap:10px;padding-bottom:14px;">
+            <div class="st-range-bar">
+              <button type="button" class="st-range-btn ${statRangeMode === 'month' ? 'active' : ''}" onclick="setStatRange('month')">${isTa ? 'மாதம்' : 'Selected Month'}</button>
+              <button type="button" class="st-range-btn ${statRangeMode === '6m' ? 'active' : ''}" onclick="setStatRange('6m')">${isTa ? '6 மாதங்கள்' : 'Last 6 Months'}</button>
+              <button type="button" class="st-range-btn ${statRangeMode === 'year' ? 'active' : ''}" onclick="setStatRange('year')">${isTa ? 'ஆண்டு' : 'Selected Year'}</button>
+            </div>
+
+            <!-- A. 2x2 KPI GRID -->
+            <div class="st-kpi-grid">
+              <div class="st-kpi-card">
+                <div class="st-kpi-lbl">${isTa ? 'வசூல் விகிதம்' : 'Collection Rate'}</div>
+                ${gaugeSvg}
+                <div class="st-kpi-sub" style="text-align:center;">${isTa ? 'தாமதம்' : 'Delayed'}: ${Math.max(0, 100 - st.collectionRate).toFixed(1)}%</div>
+              </div>
+              <div class="st-kpi-card">
+                <div class="st-kpi-lbl">${isTa ? 'தாமதக் கடன் ரிஸ்க்' : 'Overdue Risk'}</div>
+                <div class="st-kpi-val" style="color:${st.overdueAmt > 0 ? '#DC2626' : '#16A34A'};">${fmtINR(st.overdueAmt)}</div>
+                <div class="st-kpi-sub">${st.overdueLoanPct.toFixed(1)}% ${isTa ? 'நடப்பு கடன்களில்' : 'of active loans'}</div>
+                <div class="st-aging-row">
+                  <span class="st-aging-pill">30+: ${st.aging.d30}</span>
+                  <span class="st-aging-pill">45+: ${st.aging.d45}</span>
+                  <span class="st-aging-pill">60+: ${st.aging.d60}</span>
+                  <span class="st-aging-pill">90+: ${st.aging.d90}</span>
+                </div>
+                ${st.missingDueDateCount > 0 ? `<div style="font-size:8.8px;color:#B45309;font-weight:700;">${isTa ? 'பழைய கடன்களில் Due Date சேர்க்கவும்' : 'Add Due Date on loans for aging breakdown'}</div>` : ''}
+              </div>
+              <div class="st-kpi-card">
+                <div class="st-kpi-lbl">${isTa ? 'நிகர வட்டி லாபம்' : 'Net Margin / Spread'}</div>
+                <div class="st-kpi-val" style="color:${st.netSpread >= 0 ? '#16A34A' : '#DC2626'};">${fmtINR(st.netSpread)}</div>
+                <div class="st-kpi-sub">${st.spreadPct.toFixed(1)}% ${isTa ? 'தக்கவைப்பு' : 'retained'} • Int ${fmtINR(st.grossLoanInterest)}</div>
+                <div style="font-size:8.8px;color:#64748B;font-weight:600;">MyL: -${fmtINR(st.myLoanIntCost)} • Res: -${fmtINR(st.reserveDeducted + st.giftDeducted)}</div>
+              </div>
+              <div class="st-kpi-card">
+                <div class="st-kpi-lbl">${isTa ? 'வாடிக்கையாளர்கள்' : 'Active Customers'}</div>
+                <div class="st-kpi-val" style="color:#1D4ED8;">${st.activeCustomers}</div>
+                <div class="st-kpi-sub">+${st.newThisMonth} ${isTa ? 'இந்த மாதம் புதியவர்' : 'new this month'}</div>
+                <div class="st-kpi-sub" style="color:#059669;">${isTa ? 'தொடர்ச்சி' : 'Retained / Repeat'}: <strong>${st.retentionPct.toFixed(0)}%</strong></div>
+              </div>
+            </div>
+
+            <!-- B. 6-MONTH COMBO CHART -->
+            <div class="report-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                <strong style="font-size:12.5px;color:#0F172A;">${isTa ? '6-மாத வசூல் & வட்டி போக்கு' : '6-Month Collection & Interest Trend'}</strong>
+                <span style="font-size:9px;font-weight:800;color:#1D4ED8;">■ ${isTa ? 'வட்டி ₹' : 'Int ₹'} &nbsp; ● ${isTa ? 'வசூல் %' : 'Rate %'}</span>
+              </div>
+              ${comboSvg}
+              ${st.recordedMonthsCount < 3 ? `<div style="font-size:9.8px;color:#B45309;font-weight:700;text-align:center;margin-top:3px;">${isTa ? `கிடைக்கக்கூடிய ${st.recordedMonthsCount} மாத தரவு மட்டும் காட்டப்படுகிறது.` : `Showing available ${st.recordedMonthsCount} month(s) of recorded data.`}</div>` : ''}
+              <div style="display:flex;justify-content:space-between;gap:8px;padding-top:6px;margin-top:5px;border-top:1px dashed #CBD5E1;font-size:10.5px;font-weight:800;">
+                <span>${isTa ? '6-மாத வட்டி' : '6M Interest'}: <strong style="color:#1D4ED8;">${fmtINR(st.total6mInterest)}</strong></span>
+                <span>${isTa ? 'அவசர நிதி' : 'Emergency Res.'}: <strong style="color:#0F172A;">${fmtINR(rb.emergency)}</strong></span>
+              </div>
+            </div>
+
+            <!-- C. RANKINGS & SEGMENT BREAKDOWN -->
+            <div class="blue-ruled-wrap">
+              <div class="matrix-title-bar" style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <span>${isTa ? 'ஊர் & துறை வசூல் தரவரிசை' : 'Town & Dept Collection Ranking'}</span>
+                <button type="button" class="btn-sm btn-outline no-print" style="height:22px;font-size:9.5px;padding:0 8px;background:#FFFFFF;" onclick="toggleTownSort()">${townSortMode === 'overdue' ? (isTa ? 'Sort: தாமதம்' : 'Sort: Overdue %') : (isTa ? 'Sort: வசூல்' : 'Sort: Collection %')}</button>
+              </div>
+              <div class="blue-ruled-scroll">
+                <table class="blue-ruled-table">
+                  <thead><tr><th>TOWN / DEPT</th><th class="num-col">EXPOSURE</th><th class="center-col">COL %</th><th class="center-col">OVD %</th><th class="center-col">RISK</th></tr></thead>
+                  <tbody>${townRowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="blue-ruled-wrap schemes-brown-gold">
+              <div class="matrix-title-bar">${isTa ? 'திட்ட செயல்பாடு' : 'Scheme Performance'}</div>
+              <div class="blue-ruled-scroll">
+                <table class="blue-ruled-table">
+                  <thead><tr><th>PRODUCT</th><th class="num-col">ACTIVE ₹</th><th class="center-col">ON-TIME %</th><th class="center-col">OVERDUE</th></tr></thead>
+                  <tbody>${schemePerfRowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="blue-ruled-wrap">
+                <div class="matrix-title-bar" style="font-size:10.5px;">${isTa ? 'தொழில் வகை' : 'Occupation'}</div>
+                <table class="blue-ruled-table" style="font-size:10px;">
+                  <thead><tr><th>TYPE</th><th class="center-col">#</th><th class="center-col">COL %</th></tr></thead>
+                  <tbody>${occRowsHtml}</tbody>
+                </table>
+              </div>
+              <div class="blue-ruled-wrap">
+                <div class="matrix-title-bar" style="font-size:10.5px;">${isTa ? 'குடும்ப இணைப்பு' : 'Top Families'}</div>
+                <table class="blue-ruled-table" style="font-size:10px;">
+                  <thead><tr><th>FAMILY</th><th class="center-col">#</th><th class="num-col">EXP.</th></tr></thead>
+                  <tbody>${famRowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- D. GROWTH INSIGHTS & ACTION PANEL -->
+            <div style="font-size:12px;font-weight:900;color:#0F172A;margin-top:2px;">${isTa ? 'வளர்ச்சி ஆலோசனைகள் & நடவடிக்கைகள்' : 'Growth Insights & Action Panel'}</div>
+
+            <div class="st-insight-card ${safetyCls}">
+              <div class="st-insight-title">
+                <span>🛡️ ${isTa ? 'அவசர நிதி பாதுகாப்பு குறியீடு' : 'Emergency Reserve Safety Index'}</span>
+                <span class="st-risk-pill ${safetyCls === 'safe' ? 'low' : (safetyCls === 'caution' ? 'med' : 'high')}">${esc(st.safetyStatus)}</span>
+              </div>
+              <div class="st-insight-body">${esc(st.safetyMessage)}</div>
+            </div>
+
+            <div class="st-insight-card">
+              <div class="st-insight-title"><span>🎁 ${isTa ? 'கிப்ட் மார்ட் ROI & பரிந்துரைகள்' : 'Gift Mart ROI & Referrals'}</span></div>
+              <div class="st-insight-body">
+                ${isTa ? 'கிப்ட் நிதி இருப்பு' : 'Gift Mart Fund'}: <strong>${fmtINR(rb.gift)}</strong> •
+                ${isTa ? 'கிப்ட் பரிந்துரை' : 'Gift Referrals'}: <strong>${st.giftReferrals}</strong> •
+                ${isTa ? 'வாடிக்கையாளர் பரிந்துரை' : 'Existing Cust. Referrals'}: <strong>${st.custReferrals}</strong> •
+                ${isTa ? 'மறு சுழற்சி' : 'Post-Gift Renewals'}: <strong>${st.postGiftRenewals}</strong>
+                ${(st.giftReferrals === 0 && st.custReferrals === 0) ? `<br><span style="color:#B45309;">${isTa ? 'குறிப்பு: கஸ்டமர் படிவத்தில் Referral Source சேர்க்கவும்.' : 'Tip: Tag Referral Source under More Details on customers to measure ROI.'}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="st-insight-card ${st.highRiskTowns.length || st.overdue45Count ? 'danger' : 'safe'}">
+              <div class="st-insight-title"><span>⚠️ ${isTa ? 'ரிஸ்க் எச்சரிக்கைகள்' : 'Risk Management Warnings'}</span></div>
+              <div class="st-insight-body">
+                ${st.highRiskTowns.length ? `${isTa ? '88% கீழ் ஊர்கள்' : 'Below 88% collection'}: <strong>${esc(st.highRiskTowns.join(', '))}</strong><br>` : `${isTa ? 'அனைத்து ஊர்களும் 88%+ வசூலில் உள்ளன.' : 'All active towns/depts are at or above 88% collection.'}<br>`}
+                ${isTa ? '45+ நாட்கள் தாமதம்' : 'Overdue > 45 days'}: <strong>${st.overdue45Count}</strong> ${isTa ? 'கடன்கள்' : 'loan(s)'} (${fmtINR(st.overdue45Amt)})
+              </div>
+            </div>
+
+            <div class="st-insight-card safe">
+              <div class="st-insight-title"><span>⭐ ${isTa ? 'சிறந்த செலுத்துபவர் & கடன் இலக்கு' : 'Top Payer Upgrades & Growth Target'}</span></div>
+              <div class="st-insight-body">
+                ${st.topPayers.length ? `${isTa ? '95%+ சரியான நேரம் (3+ தவணை)' : '≥95% on-time (min 3 cycles)'}: <strong>${esc(st.topPayers.slice(0, 6).join(', '))}</strong>${st.topPayers.length > 6 ? ` +${st.topPayers.length - 6}` : ''}` : (isTa ? '3+ தவணை 95%+ வரலாறு இன்னும் இல்லை.' : 'No customers with ≥3 cycles at ≥95% on-time score yet.')}
+                ${lendingTarget > 0 ? `
+                  <div style="margin-top:6px;">
+                    <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:800;">
+                      <span>${isTa ? 'அடுத்த மாத கடன் இலக்கு' : 'Next-Month Lending Target'}</span>
+                      <span>${fmtINR(st.activeLoanPrincipal)} / ${fmtINR(lendingTarget)} (${targetProgPct}%)</span>
+                    </div>
+                    <div style="height:7px;background:#E2E8F0;border-radius:999px;overflow:hidden;margin-top:3px;">
+                      <div style="height:100%;width:${targetProgPct}%;background:#16A34A;border-radius:999px;"></div>
+                    </div>
+                  </div>` : ''}
+              </div>
+            </div>
+
+            <button type="button" class="st-print-btn no-print" onclick="window.print()">🖨️ ${isTa ? 'புள்ளிவிவர PDF பிரிண்ட் (A4)' : 'Print / Save Statistics PDF (A4)'}</button>
+          </div>
+
+          <!-- DEDICATED A4 PORTRAIT PRINT VIEW FOR STATISTICS -->
+          <div class="st-print-only">
+            <div class="pp-header">
+              <div class="pp-brand">
+                <div class="pp-logo-box"><span style="font-size:11px;">PMS</span><span style="font-size:6px;color:#FFFFFF;margin-top:2px;">LEDGER</span></div>
+                <div>
+                  <div class="pp-brand-name">PMS LEDGER — ${isTa ? 'புள்ளிவிவர அறிக்கை' : 'STATISTICS REPORT'}</div>
+                  <div class="pp-brand-sub">${isTa ? 'வளர்ச்சி, ரிஸ்க் & கடன் வட்டி நிதி பகுப்பாய்வு' : 'Growth, Risk & Loan-Interest Reserve Analytics'}</div>
+                </div>
+              </div>
+              <div class="pp-period-box">
+                <div class="pp-period-main">${esc(periodLbl)}</div>
+                <div class="pp-period-sub">PMS Ledger v1.4</div>
+              </div>
+            </div>
+            <div class="pp-rule-blue"></div>
+            <div class="pp-rule-gold"></div>
+            <div class="pp-kpi-grid">
+              <div class="pp-kpi-box cash-box"><div class="pp-kpi-lbl">${isTa ? 'வசூல் விகிதம்' : 'COLLECTION RATE'}</div><div class="pp-kpi-val">${st.collectionRate.toFixed(1)}%</div><div class="pp-kpi-sub">Target ${targetPct}%</div></div>
+              <div class="pp-kpi-box ${st.overdueAmt > 0 ? 'net-neg' : 'net-pos'}"><div class="pp-kpi-lbl">${isTa ? 'தாமதக் கடன்' : 'OVERDUE RISK'}</div><div class="pp-kpi-val">${fmtINR(st.overdueAmt)}</div><div class="pp-kpi-sub">30+:${st.aging.d30} 45+:${st.aging.d45} 60+:${st.aging.d60} 90+:${st.aging.d90}</div></div>
+              <div class="pp-kpi-box net-pos"><div class="pp-kpi-lbl">${isTa ? 'நிகர வட்டி லாபம்' : 'NET SPREAD'}</div><div class="pp-kpi-val">${fmtINR(st.netSpread)}</div><div class="pp-kpi-sub">Em Res: ${fmtINR(rb.emergency)} | Gift: ${fmtINR(rb.gift)}</div></div>
+            </div>
+            <div class="pp-section">
+              <div class="pp-sec-title"><span>${isTa ? '6-மாத போக்கு' : '6-Month Interest & Collection Trend'}</span></div>
+              <div style="border:1px solid #CBD5E1;border-radius:6px;padding:8px;">${comboSvg}</div>
+            </div>
+            <div class="pp-section">
+              <div class="pp-sec-title"><span>${isTa ? 'ஊர் & துறை தரவரிசை' : 'Town & Dept Ranking'}</span></div>
+              <table class="pp-table"><thead><tr><th>TOWN / DEPT</th><th class="r">EXPOSURE</th><th class="c">COL %</th><th class="c">OVD %</th><th class="c">RISK</th></tr></thead><tbody>${townRowsHtml}</tbody></table>
+            </div>
+            <div class="pp-section">
+              <div class="pp-sec-title"><span>${isTa ? 'திட்ட செயல்பாடு' : 'Scheme Performance'}</span></div>
+              <table class="pp-table"><thead><tr><th>PRODUCT</th><th class="r">ACTIVE ₹</th><th class="c">ON-TIME %</th><th class="c">OVERDUE</th></tr></thead><tbody>${schemePerfRowsHtml}</tbody></table>
+            </div>
+            <div class="pp-footer-rule"></div>
+            <div class="pp-footer"><span>PMS Ledger v1.4 • ${esc(periodLbl)}</span><span>${esc(st.safetyStatus)} • ${isTa ? 'அவசர நிதி' : 'Emergency Res.'}: ${fmtINR(rb.emergency)}</span></div>
           </div>`;
       }
     }
@@ -11964,6 +12957,8 @@
           due: mIdx,
           amount: amt,
           paid: !!(pay && pay.paid),
+          payMode: (pay && pay.mode) || 'Cash',
+          payDate: (pay && pay.date) || '',
           taken
         });
       });
@@ -11980,6 +12975,15 @@
       const totalGtPayout = billGtList.reduce((s, g) => s + (Number(g.payout) || 0), 0);
       const hasGtSection = billGtList.length > 0;
       const netSettlement = hasGtSection ? (totalGtPayout - totalPayable) : totalPayable;
+
+      const allChitsPaid = rows.length > 0 && rows.every(r => r.paid);
+      let paidStampText = '';
+      if (allChitsPaid && !hasGtSection) {
+        const refRow = rows.find(r => r.payDate) || rows[0];
+        const modeTxt = refRow.payMode || 'Cash';
+        const dTxt = refRow.payDate ? fmtDateDMY(refRow.payDate) : fmtDateDMY(todayISO());
+        paidStampText = `PAID ✓ ${modeTxt} (${dTxt})`;
+      }
 
       const firstLoan = state.loans.find(l => memberSet.has(l.name) && l.phone);
       const phone = (rows.find(r => r.phone) && rows.find(r => r.phone).phone) || (firstLoan && firstLoan.phone) || '';
@@ -12000,7 +13004,9 @@
         gtList: billGtList,
         totalGtPayout,
         hasGtSection,
-        netSettlement
+        netSettlement,
+        allChitsPaid,
+        paidStampText
       };
     }
 
@@ -12054,7 +13060,7 @@
           <div class="wa-month-pill-title">${esc(m.title)}</div>
         </div>
         <div class="wa-due-box">
-          <div class="wa-due-head">Due Details</div>
+          <div class="wa-due-head">${m.paidStampText ? 'Payment Receipt' : 'Due Details'}</div>
           <table class="wa-due-table">
             <thead>
               <tr>
@@ -12073,9 +13079,9 @@
           ${gtHtml}
         </div>
         <div class="wa-net-yellow">
-          <div class="wa-net-pill">Net Total Amount</div>
+          <div class="wa-net-pill">${m.paidStampText ? 'Total Paid Amount' : 'Net Total Amount'}</div>
           <div class="wa-net-amt">${fmtINR(Math.abs(m.netSettlement))}</div>
-          ${statusSubHtml}
+          ${m.paidStampText ? `<div style="text-align:center;"><span class="wa-paid-stamp">${esc(m.paidStampText)}</span></div>` : statusSubHtml}
         </div>`;
     }
 
@@ -12151,7 +13157,7 @@
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '800 31px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Due Details', W / 2, cy + dueHeadH / 2);
+      ctx.fillText(m.paidStampText ? 'Payment Receipt' : 'Due Details', W / 2, cy + dueHeadH / 2);
       cy += dueHeadH;
 
       const colW = [innerW * 0.11, innerW * 0.08, innerW * 0.24, innerW * 0.24, innerW * 0.13, innerW * 0.20];
@@ -12363,13 +13369,24 @@
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '800 26px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Net Total Amount', W / 2, y);
+      ctx.fillText(m.paidStampText ? 'Total Paid Amount' : 'Net Total Amount', W / 2, y);
 
       ctx.fillStyle = '#14218C';
       ctx.font = '900 72px sans-serif';
-      ctx.fillText(fmtINR(Math.abs(m.netSettlement)), W / 2, y + (m.hasGtSection ? 84 : 90));
+      ctx.fillText(fmtINR(Math.abs(m.netSettlement)), W / 2, y + (m.hasGtSection || m.paidStampText ? 80 : 90));
 
-      if (m.hasGtSection) {
+      if (m.paidStampText) {
+        const sw = Math.min(innerW - 80, Math.max(360, m.paidStampText.length * 14 + 44));
+        billRoundRect(ctx, (W - sw) / 2, y + 114, sw, 40, 20);
+        ctx.fillStyle = '#DCFCE7';
+        ctx.fill();
+        ctx.strokeStyle = '#16A34A';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = '#14532D';
+        ctx.font = '900 21px sans-serif';
+        ctx.fillText(m.paidStampText, W / 2, y + 134);
+      } else if (m.hasGtSection) {
         ctx.fillStyle = '#08422C';
         ctx.font = '800 20px sans-serif';
         ctx.fillText(m.netSettlement >= 0 ? 'Net Payout to Customer' : 'Balance Due from Customer', W / 2, y + 138);
@@ -12468,12 +13485,23 @@
     }
 
     function populateTownDeptDatalists() {
-      const towns = Array.from(new Set((state.chits || []).map(c => normalizeUpper(c.town)).filter(Boolean))).sort();
-      const depts = Array.from(new Set((state.chits || []).map(c => normalizeUpper(c.department)).filter(Boolean))).sort();
+      syncMasterListsFromData();
+      const towns = Array.isArray(state.townDeptMaster) ? state.townDeptMaster : [];
+      const depts = Array.isArray(state.deptMaster) ? state.deptMaster : [];
       const tEl = document.getElementById('townDatalist');
       const dEl = document.getElementById('deptDatalist');
       if (tEl) tEl.innerHTML = towns.map(t => `<option value="${esc(t)}"></option>`).join('');
       if (dEl) dEl.innerHTML = depts.map(d => `<option value="${esc(d)}"></option>`).join('');
+      const refCustEl = document.getElementById('refCustDatalist');
+      if (refCustEl) {
+        const names = Array.from(new Set((state.chits || []).map(c => normalizeUpper(c.name)).filter(Boolean))).sort();
+        refCustEl.innerHTML = names.map(n => `<option value="${esc(n)}"></option>`).join('');
+      }
+      const famEl = document.getElementById('familyGroupDatalist');
+      if (famEl) {
+        const fams = Array.from(new Set((state.chits || []).map(c => normalizeUpper(c.familyGroup)).filter(Boolean))).sort();
+        famEl.innerHTML = fams.map(f => `<option value="${esc(f)}"></option>`).join('');
+      }
     }
 
     function prefillTownDeptForName(rawName) {
@@ -12487,6 +13515,9 @@
       if (townInp && !townInp.value.trim() && match.town) townInp.value = match.town;
       if (deptInp && !deptInp.value.trim() && match.department) deptInp.value = match.department;
       if (phoneInp && !phoneInp.value.trim() && match.phone) phoneInp.value = match.phone;
+      if (match.town || match.department) {
+        populateNormalizedTownDeptSelects(townInp ? townInp.value : '', deptInp ? deptInp.value : '');
+      }
     }
 
     function openChitModal(id = '', preset = null) {
@@ -12496,6 +13527,28 @@
       document.getElementById('chitEditId').value = id;
       const delBtn = document.getElementById('chitDelBtn');
       const histBox = document.getElementById('chitHistoryBox');
+      const setMoreFields = (obj) => {
+        const jEl = document.getElementById('chitJoinDate');
+        const oEl = document.getElementById('chitOccupation');
+        const rsEl = document.getElementById('chitRefSource');
+        const rcEl = document.getElementById('chitRefCust');
+        const raEl = document.getElementById('chitRefAgent');
+        const clEl = document.getElementById('chitCreditLimit');
+        const fgEl = document.getElementById('chitFamilyGroup');
+        if (jEl) jEl.value = (obj && obj.joinDate) ? obj.joinDate : '';
+        if (oEl) oEl.value = (obj && obj.occupation) ? obj.occupation : 'Unspecified';
+        if (rsEl) rsEl.value = (obj && obj.referralSource) ? obj.referralSource : 'Unspecified';
+        if (rcEl) rcEl.value = (obj && obj.referralCustomer) ? obj.referralCustomer : '';
+        if (raEl) raEl.value = (obj && obj.referralAgent) ? obj.referralAgent : '';
+        if (clEl) {
+          const cv = obj && Number(obj.creditLimit) > 0 ? Number(obj.creditLimit) : 0;
+          if (cv > 0) setINRInputValue(clEl, cv);
+          else clEl.value = '';
+        }
+        if (fgEl) fgEl.value = (obj && obj.familyGroup) ? obj.familyGroup : '';
+        onRefSourceChange();
+        toggleCustMoreDetails(false);
+      };
 
       if (id) {
         const c = state.chits.find(x => x.id === id);
@@ -12505,6 +13558,8 @@
         document.getElementById('chitPhone').value = c.phone || '';
         document.getElementById('chitTown').value = c.town || '';
         document.getElementById('chitDept').value = c.department || '';
+        populateNormalizedTownDeptSelects(c.town || '', c.department || '');
+        setMoreFields(c);
         document.getElementById('chitStartMonth').value = c.startMonth;
         document.getElementById('chitStartYear').value = c.startYear;
         document.getElementById('chitDur').value = c.dur;
@@ -12555,8 +13610,12 @@
         document.getElementById('chitModalTitle').textContent = preset && preset.name ? `Add Scheme — ${preset.name}` : 'Add Chit Customer';
         document.getElementById('chitName').value = (preset && preset.name) ? preset.name : '';
         document.getElementById('chitPhone').value = (preset && preset.phone) ? preset.phone : '';
-        document.getElementById('chitTown').value = (preset && preset.town) ? preset.town : '';
-        document.getElementById('chitDept').value = (preset && preset.department) ? preset.department : '';
+        const pTown = (preset && preset.town) ? preset.town : '';
+        const pDept = (preset && preset.department) ? preset.department : '';
+        document.getElementById('chitTown').value = pTown;
+        document.getElementById('chitDept').value = pDept;
+        populateNormalizedTownDeptSelects(pTown, pDept);
+        setMoreFields(preset || null);
         document.getElementById('chitStartMonth').value = curMonth;
         document.getElementById('chitStartYear').value = curYear;
         document.getElementById('chitDur').value = '12';
@@ -12574,8 +13633,20 @@
       if (!name) return showToast('Enter customer name');
       const mobCheck = validateIndianMobile(document.getElementById('chitPhone').value);
       if (!mobCheck.ok) return showToast(mobCheck.error);
-      const town = normalizeUpper(document.getElementById('chitTown').value);
-      const department = normalizeUpper(document.getElementById('chitDept').value);
+      const townSel = document.getElementById('chitTownSelect')?.value || '';
+      const deptSel = document.getElementById('chitDeptSelect')?.value || '';
+      const rawTown = townSel === '__ADD_NEW__' ? document.getElementById('chitTown').value : (townSel || document.getElementById('chitTown').value);
+      const rawDept = deptSel === '__ADD_NEW__' ? document.getElementById('chitDept').value : (deptSel || document.getElementById('chitDept').value);
+      const town = normalizeUpper(String(rawTown || '').trim().replace(/\s+/g, ' '));
+      const department = normalizeUpper(String(rawDept || '').trim().replace(/\s+/g, ' '));
+
+      const joinDate = (document.getElementById('chitJoinDate')?.value || '').trim();
+      const occupation = document.getElementById('chitOccupation')?.value || 'Unspecified';
+      const referralSource = document.getElementById('chitRefSource')?.value || 'Unspecified';
+      const referralCustomer = referralSource === 'Existing Customer' ? normalizeUpper(document.getElementById('chitRefCust')?.value || '') : '';
+      const referralAgent = referralSource === 'Agent' ? normalizeUpper(document.getElementById('chitRefAgent')?.value || '') : '';
+      const creditLimit = Math.max(0, parseINRInput(document.getElementById('chitCreditLimit')?.value));
+      const familyGroup = normalizeUpper(document.getElementById('chitFamilyGroup')?.value || '');
 
       const existing = id ? state.chits.find(x => x.id === id) : null;
       const oldName = existing ? existing.name : '';
@@ -12589,7 +13660,14 @@
         startMonth: Number(document.getElementById('chitStartMonth').value),
         startYear: Number(document.getElementById('chitStartYear').value),
         dur: Number(document.getElementById('chitDur').value),
-        val: Number(document.getElementById('chitVal').value)
+        val: Number(document.getElementById('chitVal').value),
+        joinDate,
+        occupation,
+        referralSource,
+        referralCustomer,
+        referralAgent,
+        creditLimit,
+        familyGroup
       };
       if (id) {
         state.chits = state.chits.map(x => x.id === id ? obj : x);
@@ -12612,6 +13690,7 @@
           department: department || x.department || ''
         } : x);
       }
+      syncMasterListsFromData();
 
       saveState(); closeModal('chitModal'); renderAll(); showToast('Customer saved');
       autoSyncCustomerGiftInBackground(obj.name, obj.id);
@@ -12650,6 +13729,8 @@
     function openLoanModal(id = '') {
       document.getElementById('loanEditId').value = id;
       const delBtn = document.getElementById('loanDelBtn');
+      const dueEl = document.getElementById('loanDueDay');
+      const stEl = document.getElementById('loanStatus');
       if (id) {
         const l = state.loans.find(x => x.id === id);
         if (!l) return;
@@ -12661,6 +13742,8 @@
         setINRInputValue('loanPrincipal', l.principal);
         document.getElementById('loanRate').value = l.rate;
         document.getElementById('loanTenure').value = l.tenure || 10;
+        if (dueEl) dueEl.value = (Number(l.dueDateDay) >= 1 && Number(l.dueDateDay) <= 31) ? String(l.dueDateDay) : '';
+        if (stEl) stEl.value = l.status || (l.closed ? 'completed' : 'active');
         if (delBtn) delBtn.style.display = 'inline-flex';
       } else {
         document.getElementById('loanModalTitle').textContent = 'Add Loan';
@@ -12671,8 +13754,11 @@
         document.getElementById('loanPrincipal').value = '';
         document.getElementById('loanRate').value = '2';
         document.getElementById('loanTenure').value = '10';
+        if (dueEl) dueEl.value = '';
+        if (stEl) stEl.value = 'active';
         if (delBtn) delBtn.style.display = 'none';
       }
+      onLoanStatusSelectChange();
       openModal('loanModal');
     }
 
@@ -12684,15 +13770,21 @@
       if (!name || principal <= 0) return showToast('Enter valid name & principal');
       const mobCheck = validateIndianMobile(document.getElementById('loanPhone').value);
       if (!mobCheck.ok) return showToast(mobCheck.error);
+      const rawDue = Number(document.getElementById('loanDueDay')?.value);
+      const dueDateDay = (rawDue >= 1 && rawDue <= 31) ? Math.round(rawDue) : 0;
+      const statusVal = document.getElementById('loanStatus')?.value || 'active';
       const existing = id ? state.loans.find(x => x.id === id) : null;
       const obj = {
+        ...(existing || {}),
         id: id || ('l' + Date.now()), name,
         phone: mobCheck.phone,
         type: selectedLoanType,
         loanDate: document.getElementById('loanDate').value || todayISO(),
         principal, rate,
         tenure: selectedLoanType === 'fixed_emi' ? (Number(document.getElementById('loanTenure').value) || 10) : 0,
-        closed: existing ? existing.closed : false,
+        dueDateDay,
+        status: statusVal,
+        closed: statusVal === 'completed' ? true : (statusVal === 'defaulted' ? false : (existing ? existing.closed : false)),
         returns: existing ? (existing.returns || []) : []
       };
       if (id) state.loans = state.loans.map(x => x.id === id ? obj : x);
@@ -13486,6 +14578,7 @@
     function toggleCombineGifts() { combineGifts = !combineGifts; renderGifts(); }
 
     function toggleGiftDelivered(key) {
+      ensureV14State();
       if (!state.giftDelivered) state.giftDelivered = {};
       if (!state.giftDeliveredDates) state.giftDeliveredDates = {};
       if (!state.giftSyncMeta) state.giftSyncMeta = {};
@@ -13497,9 +14590,40 @@
       const nextDelivered = !state.giftDelivered[key];
       state.giftDelivered[key] = nextDelivered;
       if (nextDelivered) {
-        state.giftDeliveredDates[key] = todayISO();
+        const dt = todayISO();
+        state.giftDeliveredDates[key] = dt;
+        const rows = typeof getGiftRows === 'function' ? getGiftRows(true) : [];
+        const row = rows.find(r => r.key === key || (Array.isArray(r.chitIds) && r.chitIds.includes(key)) || normalizeUpper(r.name || '') === normalizeUpper(key));
+        const directChit = !row ? (state.chits || []).find(c => c.id === key) : null;
+        const pts = row ? (Number(row.pts) || 0) : (directChit ? (GIFT_POINTS[directChit.val] || 125) : 0);
+        const shouldDeduct = state.giftDeductDefault !== false && pts > 0;
+        const custId = row && Array.isArray(row.chitIds) && row.chitIds.length ? row.chitIds[0] : (directChit ? directChit.id : key);
+        const custName = row ? (row.name || key) : (directChit ? directChit.name : key);
+        state.giftFundLinks[key] = {
+          customerId: custId,
+          customerName: custName,
+          redemptionDate: dt,
+          deducted: shouldDeduct,
+          amount: pts
+        };
+        if (shouldDeduct) {
+          state.reserveLedger = state.reserveLedger.filter(tx => tx.refKey !== 'gift_' + key);
+          state.reserveLedger.unshift({
+            id: 'rl_gift_' + Date.now(),
+            date: dt,
+            monthKey: dt.slice(0, 7),
+            type: 'gift_spend',
+            note: `Gift Delivered: ${custName}`,
+            emergencyDelta: 0,
+            giftDelta: -Math.round(pts),
+            customerId: custId,
+            refKey: 'gift_' + key
+          });
+        }
       } else {
         delete state.giftDeliveredDates[key];
+        delete state.giftFundLinks[key];
+        state.reserveLedger = (state.reserveLedger || []).filter(tx => tx.refKey !== 'gift_' + key);
       }
       state.giftSyncMeta[key] = {
         ...existing,
@@ -13544,6 +14668,8 @@
         }
       } else if (name === 'denomination') {
         initDenominationView();
+      } else if (name === 'reserves') {
+        renderReserves();
       }
     }
 
@@ -13732,10 +14858,31 @@
     }
 
     function exportCSV() {
-      const lines = ['Type,Name,Group/Date,Amount,Rate/Scheme'];
-      state.chits.forEach(c => lines.push(`Chit,${c.name},${MONTHS[c.startMonth]} ${c.startYear},${c.val},${c.dur}M`));
-      state.loans.forEach(l => lines.push(`Loan,${l.name},${l.loanDate},${l.principal},${l.rate}%`));
-      state.myLoans.forEach(m => lines.push(`MyLoan,${m.name},${m.loanDate},${m.principal},${m.rate}%`));
+      ensureV14State();
+      const q = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const lines = ['Type,Name,Group/Date,Amount,Rate/Scheme,Extra1,Extra2,Extra3'];
+      state.chits.forEach(c => lines.push([
+        'Chit', c.name, `${MONTHS[c.startMonth]} ${c.startYear}`, c.val, `${c.dur}M`,
+        c.occupation || 'Unspecified', c.referralSource || 'Unspecified', c.familyGroup || ''
+      ].map(q).join(',')));
+      state.loans.forEach(l => lines.push([
+        'Loan', l.name, l.loanDate || '', l.principal, `${l.rate}%`,
+        l.dueDateDay ? `DueDay:${l.dueDateDay}` : 'DueDay:Unset',
+        l.status || (l.closed ? 'completed' : 'active'), ''
+      ].map(q).join(',')));
+      state.myLoans.forEach(m => lines.push([
+        'MyLoan', m.name, m.loanDate || '', m.principal, `${m.rate}%`, '', '', ''
+      ].map(q).join(',')));
+      const rb = computeReserveBalances();
+      lines.push(['ReserveBalance', 'Emergency Reserve', todayISO(), rb.emergency, `${state.reserveSettings.emergencyPct}%`, 'LoanInterestOnly', '', ''].map(q).join(','));
+      lines.push(['ReserveBalance', 'Gift Mart Fund', todayISO(), rb.gift, `${state.reserveSettings.giftMartPct}%`, 'LoanInterestOnly', '', ''].map(q).join(','));
+      Object.entries(state.reserveSnapshots || {}).forEach(([ym, s]) => {
+        if (!s) return;
+        lines.push(['ReserveSnapshot', ym, s.lockedAt || '', s.interestBase || 0, `E:${s.emergencyPct}%/G:${s.giftMartPct}%`, `Em:${s.emergencyAmt || 0}`, `Gm:${s.giftAmt || 0}`, s.locked ? 'LOCKED' : 'OPEN'].map(q).join(','));
+      });
+      (state.reserveLedger || []).forEach(tx => {
+        lines.push(['ReserveLedger', tx.type || '', tx.date || '', tx.emergencyDelta || 0, tx.giftDelta || 0, tx.note || '', tx.monthKey || '', tx.customerId || ''].map(q).join(','));
+      });
       const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -13775,6 +14922,7 @@
               try { localStorage.setItem(UPDATE_REPO_LS_KEY, normalizeGitHubRepoSlug(state.settings.updateRepo)); } catch (err) {}
             }
             ensureNotificationSettings();
+            ensureV14State();
             saveState();
             if (incomingTallies && typeof saveCashTallies === 'function') {
               saveCashTallies(incomingTallies);
@@ -13831,6 +14979,19 @@
         giftDelivered: {},
         giftDeliveredDates: {},
         giftSyncMeta: {},
+        reserveSettings: {
+          emergencyPct: 10,
+          giftMartPct: 5,
+          monthEndPrompt: true,
+          targetCollectionRate: 95,
+          nextMonthLendingTarget: 0
+        },
+        reserveSnapshots: {},
+        reserveLedger: [],
+        townDeptMaster: [],
+        deptMaster: [],
+        giftDeductDefault: true,
+        giftFundLinks: {},
         settings: {
           pin: '',
           giftUrl: preservedGiftUrl,
@@ -13840,6 +15001,7 @@
           notificationSnoozeMode: preservedNotifSnooze
         }
       };
+      deductFromGiftFundPref = true;
       giftLastSyncNote = '';
       saveState();
 
@@ -13856,7 +15018,7 @@
     const UPDATE_REPO_LS_KEY = 'pms_update_repo_v1';
     const UPDATE_DISMISSED_LS_KEY = 'pms_update_dismissed_tag_v1';
     const DEFAULT_UPDATE_REPO = 'pandyvlr-prog/pms_ledger_all';
-    const FALLBACK_APP_VERSION = '1.3';
+    const FALLBACK_APP_VERSION = '1.4';
     let _pendingAppUpdate = null;
     const _appUpdatePendingResolvers = {};
     let _appUpdateReqSeq = 0;
@@ -14134,6 +15296,13 @@
         liveBadge.style.background = liveOn ? '#D1FAE5' : '#FEF3C7';
         liveBadge.style.color = liveOn ? '#047857' : '#B45309';
       }
+      const subRes = document.getElementById('setMenuSubReserves');
+      if (subRes) {
+        const rs = getReserveSettings();
+        subRes.textContent = lang === 'ta'
+          ? `அவசரம்: ${rs.emergencyPct}% • கிப்ட்: ${rs.giftMartPct}% • கடன் வட்டி மட்டும்`
+          : `Emergency: ${rs.emergencyPct}% • Gift Mart: ${rs.giftMartPct}% • Loan Interest Only`;
+      }
       const subUpd = document.getElementById('setMenuSubUpdates');
       if (subUpd) {
         const ver = getInstalledAppVersion();
@@ -14152,6 +15321,7 @@
         notif: { id: 'setPanelNotif', title: 'Notifications' },
         pin: { id: 'setPanelPin', title: 'App PIN Lock' },
         gift: { id: 'setPanelGift', title: 'Gift Mart & Sync' },
+        reserves: { id: 'setPanelReserves', title: 'Reserve & Auto-Rules' },
         backup: { id: 'setPanelBackup', title: 'Backup & Restore' },
         updates: { id: 'setPanelUpdates', title: 'App Updates' }
       };
@@ -14171,13 +15341,29 @@
       if (titleEl) titleEl.textContent = panels[sec].title;
       const target = document.getElementById(panels[sec].id);
       if (target) target.classList.add('active');
+      if (sec === 'reserves') previewReserveSettings();
       refreshSettingsMenuSummaries();
     }
 
     function openModal(id) {
       if (id === 'settingsModal') {
+        const rs = getReserveSettings();
         document.getElementById('setPinInput').value = (state.settings && state.settings.pin) || '';
         document.getElementById('setGiftUrl').value = getGiftBaseUrl();
+        const emEl = document.getElementById('setResEmergencyPct');
+        const gmEl = document.getElementById('setResGiftPct');
+        const prEl = document.getElementById('setResMonthEndPrompt');
+        const trEl = document.getElementById('setStatTargetRate');
+        const ltEl = document.getElementById('setStatLendingTarget');
+        if (emEl) emEl.value = String(rs.emergencyPct);
+        if (gmEl) gmEl.value = String(rs.giftMartPct);
+        if (prEl) prEl.checked = rs.monthEndPrompt !== false;
+        if (trEl) trEl.value = String(rs.targetCollectionRate || 95);
+        if (ltEl) {
+          if (Number(rs.nextMonthLendingTarget) > 0) setINRInputValue(ltEl, Number(rs.nextMonthLendingTarget));
+          else ltEl.value = '';
+        }
+        previewReserveSettings();
         syncKeyVisible = false;
         renderSyncKeyUi();
         updateSyncSettingsStatus();
@@ -15722,6 +16908,703 @@
     if (state.settings && state.settings.pin && state.settings.pin.length === 4) {
       document.getElementById('pinOverlay').classList.add('open');
     }
+    /* ===================================================================== */
+    /* PMS LEDGER v1.4 — RESERVES, NORMALIZED HOOKS & STATISTICS ENGINE      */
+    /* ===================================================================== */
+    function onExpCategoryChange() {
+      const cat = document.getElementById('expCategory')?.value || 'other';
+      const wrap = document.getElementById('expDeductGiftWrap');
+      if (wrap) wrap.style.display = cat === 'gift_mart' ? 'flex' : 'none';
+    }
+
+    function onGiftDeductToggle(checked) {
+      ensureV14State();
+      state.giftDeductDefault = !!checked;
+      deductFromGiftFundPref = !!checked;
+      saveState();
+      showToast(checked ? 'Gift Mart Fund deduction ON' : 'Gift Mart Fund deduction OFF');
+    }
+
+    function populateNormalizedTownDeptSelects(selectedTown = '', selectedDept = '') {
+      syncMasterListsFromData();
+      const tNorm = normalizeUpper(String(selectedTown || '').trim().replace(/\s+/g, ' '));
+      const dNorm = normalizeUpper(String(selectedDept || '').trim().replace(/\s+/g, ' '));
+      const towns = Array.isArray(state.townDeptMaster) ? [...state.townDeptMaster] : [];
+      const depts = Array.isArray(state.deptMaster) ? [...state.deptMaster] : [];
+      if (tNorm && !towns.includes(tNorm)) towns.push(tNorm);
+      if (dNorm && !depts.includes(dNorm)) depts.push(dNorm);
+      towns.sort((a, b) => a.localeCompare(b));
+      depts.sort((a, b) => a.localeCompare(b));
+
+      const tSel = document.getElementById('chitTownSelect');
+      const tInp = document.getElementById('chitTown');
+      if (tSel) {
+        tSel.innerHTML = `<option value="">— Select Town / Village —</option>` +
+          towns.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('') +
+          `<option value="__ADD_NEW__">+ Add New Town/Dept</option>`;
+        tSel.value = tNorm || '';
+      }
+      if (tInp) tInp.style.display = 'none';
+
+      const dSel = document.getElementById('chitDeptSelect');
+      const dInp = document.getElementById('chitDept');
+      if (dSel) {
+        dSel.innerHTML = `<option value="">— Select Dept —</option>` +
+          depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('') +
+          `<option value="__ADD_NEW__">+ Add New Town/Dept</option>`;
+        dSel.value = dNorm || '';
+      }
+      if (dInp) dInp.style.display = 'none';
+    }
+
+    function onNormalizedSelectChange(selId, inpId) {
+      const sel = document.getElementById(selId);
+      const inp = document.getElementById(inpId);
+      if (!sel || !inp) return;
+      if (sel.value === '__ADD_NEW__') {
+        inp.value = '';
+        inp.style.display = 'block';
+        try { inp.focus(); } catch (e) {}
+      } else {
+        inp.value = sel.value || '';
+        inp.style.display = 'none';
+      }
+    }
+
+    function toggleCustMoreDetails(forceOpen) {
+      const panel = document.getElementById('custMorePanel');
+      const chev = document.getElementById('custMoreChevron');
+      if (!panel) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !panel.classList.contains('open');
+      panel.classList.toggle('open', shouldOpen);
+      if (chev) chev.textContent = shouldOpen ? '▴' : '▾';
+    }
+
+    function onRefSourceChange() {
+      const src = document.getElementById('chitRefSource')?.value || 'Unspecified';
+      const cw = document.getElementById('chitRefCustWrap');
+      const aw = document.getElementById('chitRefAgentWrap');
+      if (cw) cw.style.display = src === 'Existing Customer' ? 'flex' : 'none';
+      if (aw) aw.style.display = src === 'Agent' ? 'flex' : 'none';
+    }
+
+    function onLoanStatusSelectChange() {
+      const st = document.getElementById('loanStatus')?.value || 'active';
+      const tip = document.getElementById('loanDefaultWriteoffTip');
+      if (tip) tip.style.display = st === 'defaulted' ? 'block' : 'none';
+    }
+
+    function openWriteoffFromLoanModal() {
+      const id = document.getElementById('loanEditId')?.value || '';
+      const l = (state.loans || []).find(x => x.id === id);
+      const bal = l ? getLoanBalAsOf(l, curYear, curMonth) : 0;
+      const note = l ? `Bad Debt Write-off: ${l.name}` : 'Bad Debt Write-off';
+      closeModal('loanModal');
+      switchView('reserves');
+      setTimeout(() => {
+        const amtEl = document.getElementById('resWoAmount');
+        const noteEl = document.getElementById('resWoNote');
+        if (amtEl && bal > 0) setINRInputValue(amtEl, bal);
+        if (noteEl) noteEl.value = note;
+        try { amtEl && amtEl.focus(); } catch (e) {}
+      }, 60);
+    }
+
+    function previewReserveSettings() {
+      const em = Number(document.getElementById('setResEmergencyPct')?.value) || 0;
+      const gm = Number(document.getElementById('setResGiftPct')?.value) || 0;
+      const errEl = document.getElementById('setResValidationErr');
+      const box = document.getElementById('setResPreviewBox');
+      const total = em + gm;
+      const invalid = em < 0 || gm < 0 || total > 100;
+      if (errEl) errEl.classList.toggle('show', invalid);
+      if (box) {
+        if (invalid) {
+          box.style.background = '#FEF2F2';
+          box.style.borderColor = '#FCA5A5';
+          box.style.color = '#991B1B';
+          box.textContent = lang === 'ta'
+            ? `மொத்த ஒதுக்கீடு ${total.toFixed(1)}% — 100%-க்குள் வைக்கவும்`
+            : `Total allocation ${total.toFixed(1)}% exceeds 100%`;
+        } else {
+          const kept = Math.max(0, 100 - total);
+          box.style.background = '#ECFDF5';
+          box.style.borderColor = '#86EFAC';
+          box.style.color = '#065F46';
+          box.textContent = lang === 'ta'
+            ? `நிகர லாபம் இருப்பு (Net Profit Kept %): ${kept.toFixed(1).replace(/\.0$/, '')}% (கடன் வட்டி ₹300 → அவசரம் ₹${Math.round(3 * em)}, கிப்ட் ₹${Math.round(3 * gm)}, நிகரம் ₹${Math.round(3 * kept)})`
+            : `Net Profit Kept %: ${kept.toFixed(1).replace(/\.0$/, '')}% (On ₹300 loan int → Em ₹${Math.round(3 * em)}, Gift ₹${Math.round(3 * gm)}, Net ₹${Math.round(3 * kept)})`;
+        }
+      }
+      return !invalid;
+    }
+
+    function saveReserveSettings() {
+      ensureV14State();
+      const em = Number(document.getElementById('setResEmergencyPct')?.value);
+      const gm = Number(document.getElementById('setResGiftPct')?.value);
+      const promptOn = !!document.getElementById('setResMonthEndPrompt')?.checked;
+      const targetRate = Number(document.getElementById('setStatTargetRate')?.value);
+      const lendingTarget = Math.max(0, parseINRInput(document.getElementById('setStatLendingTarget')?.value));
+
+      const emPct = Number.isFinite(em) ? em : 0;
+      const gmPct = Number.isFinite(gm) ? gm : 0;
+      if (emPct < 0 || gmPct < 0 || (emPct + gmPct) > 100) {
+        previewReserveSettings();
+        showToast(lang === 'ta' ? 'மொத்த ஒதுக்கீடு 100%-ஐ தாண்டக்கூடாது' : 'Emergency % + Gift Mart % cannot exceed 100%');
+        return;
+      }
+      if (!Number.isFinite(targetRate) || targetRate < 50 || targetRate > 100) {
+        showToast(lang === 'ta' ? 'இலக்கு வசூல் விகிதம் 50% – 100%' : 'Target Collection Rate must be 50–100%');
+        return;
+      }
+
+      state.reserveSettings = {
+        emergencyPct: Math.round(emPct * 10) / 10,
+        giftMartPct: Math.round(gmPct * 10) / 10,
+        monthEndPrompt: promptOn,
+        targetCollectionRate: Math.round(targetRate),
+        nextMonthLendingTarget: Math.round(lendingTarget)
+      };
+      saveState();
+      previewReserveSettings();
+      refreshSettingsMenuSummaries();
+      renderAll();
+      showToast(lang === 'ta' ? 'ஒதுக்கீடு விதிகள் சேமிக்கப்பட்டது' : 'Reserve & target rules saved');
+    }
+
+    function updateResMonthOverridePreview() {
+      const base = getMonthLoanInterestOnly(curYear, curMonth);
+      const em = Number(document.getElementById('resOvEmPct')?.value) || 0;
+      const gm = Number(document.getElementById('resOvGmPct')?.value) || 0;
+      const errEl = document.getElementById('resOvErr');
+      const prevEl = document.getElementById('resOvPreview');
+      const btn = document.getElementById('resConfirmLockBtn');
+      const invalid = em < 0 || gm < 0 || (em + gm) > 100;
+      if (errEl) errEl.classList.toggle('show', invalid);
+      if (btn) btn.disabled = invalid || base <= 0;
+      if (prevEl) {
+        if (invalid) {
+          prevEl.innerHTML = `<span style="color:#991B1B;font-weight:800;">Total exceeds 100%</span>`;
+        } else {
+          const eAmt = Math.round((base * em) / 100);
+          const gAmt = Math.round((base * gm) / 100);
+          const net = base - eAmt - gAmt;
+          prevEl.innerHTML = `
+            <div class="res-row"><span>${lang === 'ta' ? 'அவசர நிதி' : 'Emergency Reserve'} (${em}%)</span><strong style="color:#0F172A;">${fmtINR(eAmt)}</strong></div>
+            <div class="res-row"><span>${lang === 'ta' ? 'கிப்ட் மார்ட் நிதி' : 'Gift Mart Fund'} (${gm}%)</span><strong style="color:#B45309;">${fmtINR(gAmt)}</strong></div>
+            <div class="res-row" style="border-top:1px dashed #CBD5E1;padding-top:4px;margin-top:2px;"><span><strong>${lang === 'ta' ? 'நிகர தக்கவைப்பு லாபம்' : 'Net Retained Profit'}</strong></span><strong style="color:#16A34A;">${fmtINR(net)}</strong></div>`;
+        }
+      }
+    }
+
+    function confirmMonthEndReserveAllocation() {
+      ensureV14State();
+      const ym = ymKey(curYear, curMonth);
+      if (state.reserveSnapshots[ym] && state.reserveSnapshots[ym].locked) {
+        showToast(lang === 'ta' ? 'இந்த மாதம் ஏற்கனவே உறுதி செய்யப்பட்டது' : 'This month is already locked');
+        return;
+      }
+      const interestBase = getMonthLoanInterestOnly(curYear, curMonth);
+      if (interestBase <= 0) {
+        showToast(lang === 'ta' ? 'இந்த மாத கடன் வட்டி வருமானம் இல்லை' : 'No loan interest recorded for this month');
+        return;
+      }
+      const emPct = Number(document.getElementById('resOvEmPct')?.value);
+      const gmPct = Number(document.getElementById('resOvGmPct')?.value);
+      const eP = Number.isFinite(emPct) ? emPct : Number(state.reserveSettings.emergencyPct) || 0;
+      const gP = Number.isFinite(gmPct) ? gmPct : Number(state.reserveSettings.giftMartPct) || 0;
+      if (eP < 0 || gP < 0 || (eP + gP) > 100) {
+        showToast(lang === 'ta' ? 'மொத்த ஒதுக்கீடு 100%-ஐ தாண்டக்கூடாது' : 'Total allocation cannot exceed 100%');
+        return;
+      }
+      const emergencyAmt = Math.round((interestBase * eP) / 100);
+      const giftAmt = Math.round((interestBase * gP) / 100);
+      const netRetained = interestBase - emergencyAmt - giftAmt;
+      const nowIso = todayISO();
+
+      state.reserveSnapshots[ym] = {
+        locked: true,
+        lockedAt: nowIso,
+        interestBase,
+        emergencyPct: Math.round(eP * 10) / 10,
+        giftMartPct: Math.round(gP * 10) / 10,
+        emergencyAmt,
+        giftAmt,
+        netRetained
+      };
+      state.reserveLedger.unshift({
+        id: 'rl_alloc_' + ym + '_' + Date.now(),
+        date: nowIso,
+        monthKey: ym,
+        type: 'allocation',
+        note: `${formatMonthYearLabel(curMonth, curYear, 'en')} Loan-Interest Allocation (${eP}% / ${gP}%)`,
+        emergencyDelta: emergencyAmt,
+        giftDelta: giftAmt,
+        interestBase
+      });
+      saveState();
+      renderAll();
+      showToast(lang === 'ta' ? 'மாத இறுதி நிதி ஒதுக்கீடு பூட்டப்பட்டது' : 'Month-end reserve allocation confirmed & locked');
+    }
+
+    function recordEmergencyWriteoff() {
+      ensureV14State();
+      const amt = Math.max(0, Math.round(parseINRInput(document.getElementById('resWoAmount')?.value)));
+      const note = (document.getElementById('resWoNote')?.value || '').trim();
+      if (amt <= 0) return showToast(lang === 'ta' ? 'சரியான தொகையை உள்ளிடவும்' : 'Enter valid write-off amount');
+      const rb = computeReserveBalances();
+      const dt = todayISO();
+      state.reserveLedger.unshift({
+        id: 'rl_wo_' + Date.now(),
+        date: dt,
+        monthKey: ymKey(curYear, curMonth),
+        type: 'writeoff',
+        note: note || 'Bad Debt Write-off (Emergency Reserve)',
+        emergencyDelta: -amt,
+        giftDelta: 0
+      });
+      saveState();
+      renderAll();
+      showToast(amt > rb.emergency
+        ? (lang === 'ta' ? 'வாராக்கடன் கழிக்கப்பட்டது (இருப்பு மைனஸ்)' : 'Write-off logged (Emergency Reserve now negative)')
+        : (lang === 'ta' ? 'வாராக்கடன் அவசர நிதியிலிருந்து கழிக்கப்பட்டது' : 'Bad debt written off from Emergency Reserve'));
+    }
+
+    function renderReserves() {
+      const box = document.getElementById('reservesBody');
+      if (!box) return;
+      ensureV14State();
+      const isTa = lang === 'ta';
+      const rb = computeReserveBalances();
+      const snap = getMonthReserveSnapshotOrPreview(curYear, curMonth);
+      const periodLbl = formatMonthYearLabel(curMonth, curYear, lang);
+
+      const allocBody = snap.isLocked ? `
+        <div class="res-lock-badge">🔒 ${isTa ? 'பூட்டப்பட்டது' : 'Locked Snapshot'} • ${esc(fmtDateDMY(snap.lockedAt || ''))}</div>
+        <div class="res-info-note" style="background:#ECFDF5;border-color:#86EFAC;color:#065F46;">
+          ${isTa
+            ? 'இந்த மாத ஒதுக்கீடு உறுதி செய்யப்பட்டு பூட்டப்பட்டுள்ளது. உலகளாவிய % மாற்றங்கள் இதைப் பாதிக்காது.'
+            : 'Confirmed and locked immutably. Later global % edits will never alter this month.'}
+        </div>
+        <div class="res-row"><span>${isTa ? 'கடன் வட்டி வருமானம் மட்டும்' : 'Loan Interest Base (ONLY)'}</span><strong>${fmtINR(snap.interestBase)}</strong></div>
+        <div class="res-row"><span>${isTa ? 'அவசர நிதி' : 'Emergency Reserve'} (${snap.emergencyPct}%)</span><strong style="color:#0F172A;">${fmtINR(snap.emergencyAmt)}</strong></div>
+        <div class="res-row"><span>${isTa ? 'கிப்ட் மார்ட் நிதி' : 'Gift Mart Fund'} (${snap.giftMartPct}%)</span><strong style="color:#B45309;">${fmtINR(snap.giftAmt)}</strong></div>
+        <div class="res-row" style="border-top:1px dashed #CBD5E1;padding-top:4px;"><span><strong>${isTa ? 'நிகர தக்கவைப்பு லாபம்' : 'Net Retained Profit'}</strong></span><strong style="color:#16A34A;">${fmtINR(snap.netRetained)}</strong></div>
+      ` : `
+        <div class="res-info-note">
+          ${isTa
+            ? 'மாதாந்திர கடன் வட்டி வருமானம் மட்டும் (சீட்டு தொகை & GT சேர்க்கப்படாது). இந்த மாதத்திற்கு மட்டும் % மாற்றலாம்.'
+            : 'Based strictly on Monthly Loan Interest Income ONLY (Chit deposits & GT excluded). Adjust % for this month only before locking.'}
+        </div>
+        <div class="res-row"><span>${isTa ? 'கடன் வட்டி வருமானம் மட்டும்' : 'Loan Interest Base (ONLY)'}</span><strong style="color:#1D4ED8;">${fmtINR(snap.interestBase)}</strong></div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label>${isTa ? 'அவசர நிதி %' : 'Emergency % (This Month)'}</label>
+            <input id="resOvEmPct" type="number" step="0.1" min="0" max="100" value="${snap.emergencyPct}" oninput="updateResMonthOverridePreview()" />
+          </div>
+          <div class="field">
+            <label>${isTa ? 'கிப்ட் மார்ட் %' : 'Gift Mart % (This Month)'}</label>
+            <input id="resOvGmPct" type="number" step="0.1" min="0" max="100" value="${snap.giftMartPct}" oninput="updateResMonthOverridePreview()" />
+          </div>
+        </div>
+        <div id="resOvErr" class="res-err-box">${isTa ? 'மொத்த ஒதுக்கீடு 100%-ஐ தாண்டக்கூடாது.' : 'Emergency % + Gift Mart % cannot exceed 100%.'}</div>
+        <div id="resOvPreview" style="display:flex;flex-direction:column;gap:4px;"></div>
+        <button type="button" id="resConfirmLockBtn" class="btn-sm btn-emerald" style="height:40px;width:100%;margin-top:4px;" ${snap.interestBase <= 0 ? 'disabled' : ''} onclick="confirmMonthEndReserveAllocation()">
+          ✅ ${isTa ? 'உறுதி செய்து மாற்று & பூட்டு' : 'Confirm & Transfer (Lock Month)'}
+        </button>
+      `;
+
+      const ledger = state.reserveLedger || [];
+      const ledgerHtml = ledger.length ? ledger.slice(0, 80).map(tx => {
+        const emD = Number(tx.emergencyDelta) || 0;
+        const gmD = Number(tx.giftDelta) || 0;
+        const typeBadge = tx.type === 'allocation' ? '🔒 Alloc' : (tx.type === 'writeoff' ? '⚠️ Write-off' : '🎁 Gift');
+        return `
+          <tr>
+            <td style="white-space:nowrap;">${esc(fmtDateDMY(tx.date))}</td>
+            <td><strong style="font-size:10px;">${typeBadge}</strong><div style="font-size:9.5px;color:#475569;">${esc(tx.note || '')}</div></td>
+            <td class="num-col" style="color:${emD < 0 ? '#DC2626' : (emD > 0 ? '#16A34A' : '#64748B')};font-weight:800;">${emD === 0 ? '—' : (emD > 0 ? '+' : '-') + fmtINR(Math.abs(emD))}</td>
+            <td class="num-col" style="color:${gmD < 0 ? '#DC2626' : (gmD > 0 ? '#B45309' : '#64748B')};font-weight:800;">${gmD === 0 ? '—' : (gmD > 0 ? '+' : '-') + fmtINR(Math.abs(gmD))}</td>
+          </tr>`;
+      }).join('') : `<tr><td colspan="4" class="empty-state">${isTa ? 'பரிவர்த்தனைகள் இல்லை' : 'No reserve transactions logged yet'}</td></tr>`;
+
+      box.innerHTML = `
+        <div class="res-kpi-grid">
+          <div class="res-kpi-card em">
+            <div class="res-kpi-lbl">🛡️ ${isTa ? 'அவசரக் கால நிதி' : 'Emergency Reserve'}</div>
+            <div class="res-kpi-val" style="color:${rb.emergency < 0 ? '#DC2626' : '#0F172A'};">${fmtINR(rb.emergency)}</div>
+            <div style="font-size:9.5px;color:#475569;font-weight:700;">${isTa ? 'கேஷ் பூல் உள்-ஒதுக்கீடு' : 'Earmarked inside Cash Pool'}</div>
+          </div>
+          <div class="res-kpi-card gm">
+            <div class="res-kpi-lbl">🎁 ${isTa ? 'கிப்ட் மார்ட் நிதி' : 'Gift Mart Fund'}</div>
+            <div class="res-kpi-val" style="color:${rb.gift < 0 ? '#DC2626' : '#92400E'};">${fmtINR(rb.gift)}</div>
+            <div style="font-size:9.5px;color:#78350F;font-weight:700;">${isTa ? 'கடன் வட்டி ஒதுக்கீடு' : 'Loan Interest earmarked'}</div>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <div class="res-card-head">
+            <span>📅 ${isTa ? 'மாத இறுதி ஒதுக்கீடு' : 'Month-End Allocation'} — ${esc(periodLbl)}</span>
+          </div>
+          ${allocBody}
+        </div>
+
+        <div class="res-card">
+          <div class="res-card-head"><span>⚠️ ${isTa ? 'வாராக்கடன் கழிப்பு (அவசர நிதி)' : 'Bad Debt Write-off (Emergency Reserve)'}</span></div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label>${isTa ? 'தொகை (₹)' : 'Write-off Amount (₹)'}</label>
+              <input id="resWoAmount" type="text" inputmode="numeric" data-inr-input="1" placeholder="e.g. 5,000" />
+            </div>
+            <div class="field">
+              <label>${isTa ? 'குறிப்பு' : 'Customer / Note'}</label>
+              <input id="resWoNote" placeholder="e.g. Defaulted Loan" />
+            </div>
+          </div>
+          <button type="button" class="btn-sm btn-rose" style="height:36px;width:100%;" onclick="recordEmergencyWriteoff()">${isTa ? 'அவசர நிதியிலிருந்து கழி' : 'Write Off from Emergency Reserve'}</button>
+        </div>
+
+        <div class="blue-ruled-wrap">
+          <div class="matrix-title-bar">${isTa ? 'நிதி பரிவர்த்தனை வரலாறு' : 'Reserve Transaction Log'}</div>
+          <div class="blue-ruled-scroll">
+            <table class="blue-ruled-table">
+              <thead><tr><th>DATE</th><th>DETAILS</th><th class="num-col">EMERG.</th><th class="num-col">GIFT</th></tr></thead>
+              <tbody>${ledgerHtml}</tbody>
+            </table>
+          </div>
+        </div>`;
+
+      if (!snap.isLocked) updateResMonthOverridePreview();
+    }
+
+    function setStatRange(mode) {
+      statRangeMode = ['month', '6m', 'year'].includes(mode) ? mode : 'month';
+      renderReports();
+    }
+
+    function toggleTownSort() {
+      townSortMode = townSortMode === 'col' ? 'overdue' : 'col';
+      renderReports();
+    }
+
+    function toggleShowEmptySchemeTiers(checked) {
+      showEmptySchemeTiers = !!checked;
+      renderReports();
+    }
+
+    function _getMonthPeriodList(y, m, mode) {
+      const out = [];
+      if (mode === '6m') {
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(y, m - i, 1);
+          out.push({ y: d.getFullYear(), m: d.getMonth() });
+        }
+      } else if (mode === 'year') {
+        for (let mm = 0; mm < 12; mm++) out.push({ y, m: mm });
+      } else {
+        out.push({ y, m });
+      }
+      return out;
+    }
+
+    function computeStatisticsSnapshot(y, m, rangeMode = 'month') {
+      ensureV14State();
+      const periods = _getMonthPeriodList(y, m, rangeMode);
+      const refYm = ymKey(y, m);
+      const rb = computeReserveBalances();
+      const rs = getReserveSettings();
+
+      // Helper for one month's due vs collected across Chits & non-defaulted Loans
+      const calcMonthMetrics = (py, pm) => {
+        const pym = ymKey(py, pm);
+        let due = 0, collected = 0, loanIntPaid = 0, myLoanIntPaid = 0, hasAnyRecord = false;
+        (state.chits || []).forEach(c => {
+          const mIdx = getChitMonthIndex(c, py, pm);
+          if (mIdx >= 1 && mIdx <= c.dur) {
+            const amt = getChitInstallment(c.dur, c.val, mIdx);
+            due += amt;
+            const p = state.chitPayments && state.chitPayments[`${c.id}_${pym}`];
+            if (p && p.paid) { collected += amt; hasAnyRecord = true; }
+          }
+        });
+        (state.loans || []).forEach(l => {
+          if (isLoanDefaulted(l)) return;
+          if (l.loanDate && l.loanDate.slice(0, 7) > pym) return;
+          const bal = getLoanInterestBalAsOf(l, py, pm);
+          const mInt = Math.round((bal * (Number(l.rate) || 0)) / 100);
+          const p = state.loanPayments && state.loanPayments[`${l.id}_${pym}`];
+          if (p && p.paid) {
+            const paidI = Number(p.interest) || 0;
+            due += Math.max(mInt, paidI);
+            collected += paidI;
+            loanIntPaid += paidI;
+            hasAnyRecord = true;
+          } else if (!l.closed && bal > 0) {
+            due += mInt;
+          }
+        });
+        (state.myLoans || []).forEach(ml => {
+          const mp = state.myLoanPayments && state.myLoanPayments[`${ml.id}_${pym}`];
+          if (mp && mp.paid) {
+            myLoanIntPaid += Number(mp.interest) || 0;
+            hasAnyRecord = true;
+          }
+        });
+        const rate = due > 0 ? Math.min(100, (collected / due) * 100) : 0;
+        return { due, collected, loanIntPaid, myLoanIntPaid, rate, hasAnyRecord };
+      };
+
+      let totalDue = 0, totalCol = 0, grossLoanInterest = 0, myLoanIntCost = 0;
+      let reserveDeducted = 0, giftDeducted = 0;
+      periods.forEach(p => {
+        const mm = calcMonthMetrics(p.y, p.m);
+        totalDue += mm.due;
+        totalCol += mm.collected;
+        grossLoanInterest += mm.loanIntPaid;
+        myLoanIntCost += mm.myLoanIntPaid;
+        const snap = getMonthReserveSnapshotOrPreview(p.y, p.m);
+        reserveDeducted += snap.emergencyAmt || 0;
+        giftDeducted += snap.giftAmt || 0;
+      });
+      const collectionRate = totalDue > 0 ? Math.min(100, (totalCol / totalDue) * 100) : 0;
+      const netSpread = grossLoanInterest - myLoanIntCost - reserveDeducted - giftDeducted;
+      const spreadPct = grossLoanInterest > 0 ? (netSpread / grossLoanInterest) * 100 : 0;
+
+      // Always compute 6-month trend ending at selected month
+      const trend6m = [];
+      let recordedMonthsCount = 0;
+      let total6mInterest = 0;
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date(y, m - i, 1);
+        const ty = d.getFullYear(), tm = d.getMonth();
+        const mm = calcMonthMetrics(ty, tm);
+        if (mm.hasAnyRecord) recordedMonthsCount++;
+        total6mInterest += mm.loanIntPaid;
+        trend6m.push({
+          shortLabel: MONTHS[tm],
+          loanInterest: Math.round(mm.loanIntPaid),
+          collectionRate: mm.rate
+        });
+      }
+
+      // Overdue & Aging strictly on non-defaulted active loans
+      let overdueAmt = 0, activeLoanPrincipal = 0, missingDueDateCount = 0;
+      let overdue45Count = 0, overdue45Amt = 0;
+      const aging = { d30: 0, d45: 0, d60: 0, d90: 0 };
+      (state.loans || []).forEach(l => {
+        if (!l || l.closed || isLoanDefaulted(l)) return;
+        const bal = getLoanBalAsOf(l, y, m);
+        if (bal <= 0) return;
+        activeLoanPrincipal += bal;
+        const days = getLoanOverdueDays(l, y, m);
+        if (days === -1) {
+          missingDueDateCount++;
+        } else if (days > 0) {
+          overdueAmt += bal;
+          if (days >= 30) aging.d30++;
+          if (days >= 45) { aging.d45++; overdue45Count++; overdue45Amt += bal; }
+          if (days >= 60) aging.d60++;
+          if (days >= 90) aging.d90++;
+        }
+      });
+      const overdueLoanPct = activeLoanPrincipal > 0 ? (overdueAmt / activeLoanPrincipal) * 100 : 0;
+
+      // Active customers, new this month, retention
+      const custMap = {};
+      (state.chits || []).forEach(c => {
+        const nm = normalizeUpper(c.name);
+        if (!nm) return;
+        if (!custMap[nm]) custMap[nm] = { name: nm, schemes: 0, active: false, joinedThisMonth: false, occ: c.occupation || 'Unspecified', town: c.town || c.department || 'UNASSIGNED', fam: normalizeUpper(c.familyGroup || ''), refSrc: c.referralSource || 'Unspecified', dueCnt: 0, paidCnt: 0, exp: 0 };
+        const rec = custMap[nm];
+        rec.schemes++;
+        const mIdx = getChitMonthIndex(c, y, m);
+        if (mIdx >= 1 && mIdx <= c.dur) {
+          rec.active = true;
+          rec.exp += Number(c.val) || 0;
+        }
+        const startYm = ymKey(c.startYear, c.startMonth);
+        if ((c.joinDate && c.joinDate.slice(0, 7) === refYm) || startYm === refYm) rec.joinedThisMonth = true;
+        if (c.occupation && c.occupation !== 'Unspecified') rec.occ = c.occupation;
+        if (c.familyGroup) rec.fam = normalizeUpper(c.familyGroup);
+        if (c.referralSource && c.referralSource !== 'Unspecified') rec.refSrc = c.referralSource;
+        const upTo = Math.min(c.dur, Math.max(0, mIdx));
+        for (let k = 1; k <= upTo; k++) {
+          const kd = new Date(c.startYear, c.startMonth + k - 1, 1);
+          const kym = ymKey(kd.getFullYear(), kd.getMonth());
+          rec.dueCnt++;
+          if (state.chitPayments && state.chitPayments[`${c.id}_${kym}`] && state.chitPayments[`${c.id}_${kym}`].paid) rec.paidCnt++;
+        }
+      });
+      (state.loans || []).forEach(l => {
+        const nm = normalizeUpper(l.name);
+        if (!nm) return;
+        if (!custMap[nm]) custMap[nm] = { name: nm, schemes: 0, active: false, joinedThisMonth: false, occ: 'Unspecified', town: 'UNASSIGNED', fam: '', refSrc: 'Unspecified', dueCnt: 0, paidCnt: 0, exp: 0 };
+        if (!l.closed && !isLoanDefaulted(l)) {
+          custMap[nm].active = true;
+          custMap[nm].exp += getLoanBalAsOf(l, y, m);
+        }
+        if (l.loanDate && l.loanDate.slice(0, 7) === refYm) custMap[nm].joinedThisMonth = true;
+      });
+      const allCusts = Object.values(custMap);
+      const activeCustomers = allCusts.filter(c => c.active).length;
+      const newThisMonth = allCusts.filter(c => c.joinedThisMonth).length;
+      const repeatCount = allCusts.filter(c => c.schemes >= 2).length;
+      const retentionPct = allCusts.length > 0 ? (repeatCount / allCusts.length) * 100 : 0;
+
+      // Town / Dept Ranking
+      const townBuckets = {};
+      (state.chits || []).forEach(c => {
+        const key = normalizeUpper(c.town || c.department || '') || 'UNASSIGNED';
+        if (!townBuckets[key]) townBuckets[key] = { name: key, exposure: 0, due: 0, col: 0 };
+        const mIdx = getChitMonthIndex(c, y, m);
+        if (mIdx >= 1 && mIdx <= c.dur) {
+          townBuckets[key].exposure += Number(c.val) || 0;
+          const amt = getChitInstallment(c.dur, c.val, mIdx);
+          townBuckets[key].due += amt;
+          if (state.chitPayments && state.chitPayments[`${c.id}_${refYm}`] && state.chitPayments[`${c.id}_${refYm}`].paid) townBuckets[key].col += amt;
+        }
+      });
+      const townRanking = Object.values(townBuckets).map(t => {
+        const collectionPct = t.due > 0 ? (t.col / t.due) * 100 : 0;
+        const overduePct = t.due > 0 ? Math.max(0, 100 - collectionPct) : 0;
+        return { name: t.name, exposure: t.exposure, collectionPct, overduePct };
+      });
+      const highRiskTowns = townRanking.filter(t => t.exposure > 0 && t.collectionPct < 88).map(t => t.name);
+
+      // Scheme Performance aligned strictly to 12M ₹25K/₹50K, 20M ₹1L–₹5L, & Monthly Interest Loans
+      const prodSpecs = [
+        { key: '12_25000', dur: 12, val: 25000, label: '12M ₹25,000' },
+        { key: '12_50000', dur: 12, val: 50000, label: '12M ₹50,000' },
+        { key: '20_100000', dur: 20, val: 100000, label: '20M ₹1,00,000' },
+        { key: '20_200000', dur: 20, val: 200000, label: '20M ₹2,00,000' },
+        { key: '20_300000', dur: 20, val: 300000, label: '20M ₹3,00,000' },
+        { key: '20_400000', dur: 20, val: 400000, label: '20M ₹4,00,000' },
+        { key: '20_500000', dur: 20, val: 500000, label: '20M ₹5,00,000' }
+      ];
+      const schemePerformance = prodSpecs.map(ps => {
+        let activeValue = 0, due = 0, paid = 0, overdueCount = 0;
+        (state.chits || []).filter(c => Number(c.dur) === ps.dur && Number(c.val) === ps.val).forEach(c => {
+          const mIdx = getChitMonthIndex(c, y, m);
+          if (mIdx >= 1 && mIdx <= c.dur) {
+            activeValue += Number(c.val) || 0;
+            due++;
+            const p = state.chitPayments && state.chitPayments[`${c.id}_${refYm}`];
+            if (p && p.paid) paid++;
+            else overdueCount++;
+          }
+        });
+        return { label: ps.label, activeValue, onTimePct: due > 0 ? (paid / due) * 100 : 0, overdueCount };
+      });
+      // Append Monthly Interest Loans row
+      let lnDue = 0, lnPaid = 0, lnOvd = 0;
+      (state.loans || []).forEach(l => {
+        if (l.closed || isLoanDefaulted(l)) return;
+        const bal = getLoanBalAsOf(l, y, m);
+        if (bal <= 0) return;
+        lnDue++;
+        const p = state.loanPayments && state.loanPayments[`${l.id}_${refYm}`];
+        if (p && p.paid) lnPaid++;
+        else lnOvd++;
+      });
+      schemePerformance.push({
+        label: lang === 'ta' ? 'மாதாந்திர வட்டி கடன்கள்' : 'Monthly Interest Loans',
+        activeValue: activeLoanPrincipal,
+        onTimePct: lnDue > 0 ? (lnPaid / lnDue) * 100 : 0,
+        overdueCount: lnOvd
+      });
+
+      // Occupation breakdown (Unspecified default for blanks)
+      const occMap = {};
+      allCusts.forEach(c => {
+        const k = c.occ || 'Unspecified';
+        if (!occMap[k]) occMap[k] = { label: k, count: 0, due: 0, paid: 0 };
+        occMap[k].count++;
+        occMap[k].due += c.dueCnt;
+        occMap[k].paid += c.paidCnt;
+      });
+      const occupationSummary = Object.values(occMap).map(o => ({
+        label: o.label,
+        count: o.count,
+        collectionPct: o.due > 0 ? (o.paid / o.due) * 100 : 0
+      })).sort((a, b) => b.count - a.count);
+
+      // Top Families
+      const famMap = {};
+      allCusts.forEach(c => {
+        if (!c.fam) return;
+        if (!famMap[c.fam]) famMap[c.fam] = { name: c.fam, members: 0, totalExposure: 0 };
+        famMap[c.fam].members++;
+        famMap[c.fam].totalExposure += c.exp;
+      });
+      const topFamilies = Object.values(famMap).sort((a, b) => b.totalExposure - a.totalExposure).slice(0, 6);
+
+      // Insights
+      const giftReferrals = allCusts.filter(c => c.refSrc === 'Gift Mart Gift').length;
+      const custReferrals = allCusts.filter(c => c.refSrc === 'Existing Customer').length;
+      const deliveredNames = new Set(Object.keys(state.giftDelivered || {}).filter(k => state.giftDelivered[k]).map(k => normalizeUpper(k)));
+      const postGiftRenewals = allCusts.filter(c => (deliveredNames.has(c.name) || (state.chits || []).some(x => normalizeUpper(x.name) === c.name && deliveredNames.has(x.id))) && c.schemes >= 2).length;
+      const topPayers = allCusts.filter(c => c.dueCnt >= 3 && (c.paidCnt / c.dueCnt) >= 0.95).map(c => c.name).sort();
+
+      let safetyStatus = 'SAFE';
+      let safetyMessage = '';
+      if (overdue45Amt <= 0) {
+        safetyStatus = 'SAFE';
+        safetyMessage = lang === 'ta'
+          ? `அவசர நிதி இருப்பு ${fmtINR(rb.emergency)}. 45+ நாள் தாமதக் கடன்கள் ஏதுமில்லை — பாதுகாப்பான நிலை.`
+          : `Emergency Reserve holds ${fmtINR(rb.emergency)} with zero 45+ day overdue exposure.`;
+      } else if (rb.emergency >= overdue45Amt) {
+        safetyStatus = 'SAFE';
+        safetyMessage = lang === 'ta'
+          ? `அவசர நிதி (${fmtINR(rb.emergency)}) 45+ நாள் தாமதத் தொகையை (${fmtINR(overdue45Amt)}) முழுமையாக மூடுகிறது.`
+          : `Emergency Reserve (${fmtINR(rb.emergency)}) fully covers 45+ day overdue exposure (${fmtINR(overdue45Amt)}).`;
+      } else if (rb.emergency >= overdue45Amt * 0.5) {
+        safetyStatus = 'CAUTION';
+        safetyMessage = lang === 'ta'
+          ? `அவசர நிதி (${fmtINR(rb.emergency)}) 45+ நாள் தாமதத் தொகையில் (${fmtINR(overdue45Amt)}) பாதியை மட்டுமே மூடுகிறது.`
+          : `Emergency Reserve (${fmtINR(rb.emergency)}) covers under 100% of 45+ day overdue exposure (${fmtINR(overdue45Amt)}).`;
+      } else {
+        safetyStatus = 'LOW RESERVE';
+        safetyMessage = lang === 'ta'
+          ? `எச்சரிக்கை: அவசர நிதி (${fmtINR(rb.emergency)}) 45+ நாள் தாமதத்தை (${fmtINR(overdue45Amt)}) விட மிகவும் குறைவாக உள்ளது.`
+          : `Warning: Emergency Reserve (${fmtINR(rb.emergency)}) covers less than 50% of 45+ day overdue exposure (${fmtINR(overdue45Amt)}).`;
+      }
+
+      return {
+        collectionRate,
+        overdueAmt,
+        overdueLoanPct,
+        aging,
+        missingDueDateCount,
+        grossLoanInterest,
+        myLoanIntCost,
+        reserveDeducted,
+        giftDeducted,
+        netSpread,
+        spreadPct,
+        activeCustomers,
+        newThisMonth,
+        retentionPct,
+        trend6m,
+        recordedMonthsCount,
+        total6mInterest,
+        townRanking,
+        schemePerformance,
+        occupationSummary,
+        topFamilies,
+        safetyStatus,
+        safetyMessage,
+        giftReferrals,
+        custReferrals,
+        postGiftRenewals,
+        highRiskTowns,
+        overdue45Count,
+        overdue45Amt,
+        topPayers,
+        activeLoanPrincipal
+      };
+    }
+
   </script>
 </body>
 </html>
