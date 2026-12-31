@@ -736,9 +736,14 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       align-items: center;
-      padding-right: 22px;
+      padding-right: 26px;
       padding-bottom: 2px;
-      scroll-padding-inline-end: 20px;
+      scroll-padding-inline-end: 24px;
+    }
+    .pill-row::after {
+      content: '';
+      flex: 0 0 18px;
+      height: 1px;
     }
 
     .pill-row::-webkit-scrollbar { display: none; }
@@ -849,17 +854,17 @@
     table.ruled-table.sticky-name-table thead th,
     table.ruled-table.sticky-name-table tbody td {
       white-space: nowrap;
-      padding: 9px 10px;
+      padding: 8px 8px;
     }
     table.ruled-table.sticky-name-table thead th:nth-child(1),
     table.ruled-table.sticky-name-table tbody td:nth-child(1) {
-      width: 42px;
-      min-width: 42px;
-      max-width: 42px;
+      width: 36px;
+      min-width: 36px;
+      max-width: 36px;
       box-sizing: border-box;
       text-align: center;
-      padding-left: 4px;
-      padding-right: 4px;
+      padding-left: 3px;
+      padding-right: 3px;
       position: sticky;
       left: 0;
     }
@@ -880,10 +885,10 @@
     }
     table.ruled-table.sticky-name-table thead th:nth-child(2) {
       position: sticky;
-      left: 42px;
+      left: 36px;
       z-index: 30;
-      min-width: 132px;
-      max-width: 158px;
+      min-width: 116px;
+      max-width: 138px;
       background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
       border-right: 2px solid #93C5FD;
       box-shadow: 3px 0 6px -2px rgba(15, 23, 42, 0.22);
@@ -894,11 +899,11 @@
     }
     table.ruled-table.sticky-name-table tbody td:nth-child(2) {
       position: sticky;
-      left: 42px;
+      left: 36px;
       z-index: 11;
-      min-width: 132px;
-      max-width: 158px;
-      padding-right: 12px;
+      min-width: 116px;
+      max-width: 138px;
+      padding-right: 10px;
       overflow: hidden;
       text-overflow: ellipsis;
       background: #FFFDF8 !important;
@@ -907,6 +912,16 @@
     }
     table.ruled-table.sticky-name-table tbody tr.row-paid td:nth-child(2) {
       background: #E8F5E9 !important;
+    }
+    table.ruled-table.sticky-name-table thead th:last-child,
+    table.ruled-table.sticky-name-table tbody td:last-child {
+      padding-right: 16px;
+    }
+    table.ruled-table.sticky-name-table thead th:nth-child(5),
+    table.ruled-table.sticky-name-table tbody td:nth-child(5) {
+      min-width: 58px;
+      padding-left: 8px;
+      padding-right: 8px;
     }
     table.ruled-table.sticky-name-table .num-col {
       text-align: right;
@@ -2900,6 +2915,37 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-x pan-y;
+      padding-right: 6px;
+      box-sizing: border-box;
+    }
+    table.blue-ruled-table.st-scheme-table {
+      font-size: 10.5px;
+    }
+    table.blue-ruled-table.st-scheme-table thead th {
+      font-size: 9px;
+      letter-spacing: 0.2px;
+      padding: 6px 5px;
+    }
+    table.blue-ruled-table.st-scheme-table tbody td {
+      padding: 6px 5px;
+    }
+    table.blue-ruled-table.st-scheme-table thead th:last-child,
+    table.blue-ruled-table.st-scheme-table tbody td:last-child {
+      padding-right: 10px;
+    }
+    table.blue-ruled-table.st-scheme-table tbody td:first-child {
+      white-space: normal;
+      line-height: 1.25;
+      min-width: 96px;
+    }
+    table.blue-ruled-table.st-scheme-table tfoot td {
+      padding: 6px 5px;
+      background: #FEF9E7;
+      border-top: 2px solid #D4AF37;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #0F172A;
+      white-space: nowrap;
     }
     table.blue-ruled-table {
       width: 100%;
@@ -12483,20 +12529,40 @@
             </tr>`;
         }).join('') : `<tr><td colspan="5" class="empty-state">${isTa ? 'தகவல் இல்லை' : 'No active town/dept exposure'}</td></tr>`;
 
-        const schemePerfRowsHtml = st.schemePerformance.map(sp => `
-          <tr>
-            <td style="font-weight:800;">${esc(sp.label)}</td>
-            <td class="num-col">${fmtINR(sp.activeValue)}</td>
-            <td class="center-col" style="font-weight:800;color:${sp.onTimePct >= 90 ? '#16A34A' : '#D97706'};">${sp.onTimePct.toFixed(0)}%</td>
-            <td class="center-col" style="color:${sp.overdueCount > 0 ? '#DC2626' : '#475569'};font-weight:800;">${sp.overdueCount}</td>
-          </tr>`).join('');
+        const visibleSchemeRows = st.schemePerformance.filter(sp => showEmptySchemeTiers || sp.activeValue > 0);
+        const hiddenEmptyTierCnt = st.schemePerformance.filter(sp => sp.activeValue <= 0).length;
+        const schemePerfRowsHtml = visibleSchemeRows.length ? visibleSchemeRows.map(sp => {
+          const isEmpty = sp.activeValue <= 0 || sp.onTimePct === null;
+          const onTimeCell = isEmpty
+            ? `<span style="color:#94A3B8;font-weight:700;">—</span>`
+            : `<span style="font-weight:800;color:${sp.onTimePct >= 90 ? '#16A34A' : (sp.onTimePct >= 75 ? '#D97706' : '#DC2626')};">${sp.onTimePct.toFixed(0)}%</span>`;
+          const ovdCell = isEmpty
+            ? `<span style="color:#94A3B8;font-weight:700;">—</span>`
+            : `<span style="color:${sp.overdueCount > 0 ? '#DC2626' : '#475569'};font-weight:800;">${sp.overdueCount}</span>`;
+          return `
+            <tr${isEmpty ? ' style="opacity:0.72;"' : ''}>
+              <td style="font-weight:800;">${esc(sp.label)}${sp.activeCount > 0 && !sp.isLoanRow ? ` <span style="font-size:9px;color:#64748B;font-weight:700;">(${sp.activeCount})</span>` : ''}</td>
+              <td class="num-col">${fmtINR(sp.activeValue)}</td>
+              <td class="center-col">${onTimeCell}</td>
+              <td class="center-col">${ovdCell}</td>
+            </tr>`;
+        }).join('') : `<tr><td colspan="4" class="empty-state">${isTa ? 'நடப்பு திட்டங்கள் இல்லை' : 'No active schemes for this month'}</td></tr>`;
+        const schemePerfFootHtml = `
+          <tfoot>
+            <tr>
+              <td>${isTa ? 'மொத்தம்' : 'TOTAL'} <span style="font-size:8.5px;color:#64748B;font-weight:700;">(Chit ${fmtINR(st.totalActiveChitValue)})</span></td>
+              <td class="num-col">${fmtINR(st.totalPortfolioValue)}</td>
+              <td class="center-col">—</td>
+              <td class="center-col">${st.schemePerformance.reduce((s, x) => s + (x.activeValue > 0 ? x.overdueCount : 0), 0)}</td>
+            </tr>
+          </tfoot>`;
 
-        const occRowsHtml = st.occupationSummary.map(o => `
+        const occRowsHtml = st.occupationSummary.length ? st.occupationSummary.map(o => `
           <tr>
             <td style="font-weight:800;">${esc(o.label)}</td>
             <td class="center-col">${o.count}</td>
-            <td class="center-col" style="font-weight:800;">${o.collectionPct.toFixed(0)}%</td>
-          </tr>`).join('');
+            <td class="center-col" style="font-weight:800;">${o.collectionPct === null ? '<span style="color:#94A3B8;font-weight:700;">—</span>' : `${o.collectionPct.toFixed(0)}%`}</td>
+          </tr>`).join('') : `<tr><td colspan="3" class="empty-state">—</td></tr>`;
 
         const famRowsHtml = st.topFamilies.length ? st.topFamilies.map(f => `
           <tr>
@@ -12579,18 +12645,29 @@
             </div>
 
             <div class="blue-ruled-wrap schemes-brown-gold">
-              <div class="matrix-title-bar">${isTa ? 'திட்ட செயல்பாடு' : 'Scheme Performance'}</div>
+              <div class="matrix-title-bar" style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                <span>${isTa ? 'திட்ட செயல்பாடு' : 'Scheme Performance'}</span>
+                ${hiddenEmptyTierCnt > 0 || showEmptySchemeTiers ? `
+                <label class="no-print" style="display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;color:#FFFDF8;cursor:pointer;text-transform:none;letter-spacing:0;">
+                  <input type="checkbox" ${showEmptySchemeTiers ? 'checked' : ''} onchange="toggleShowEmptySchemeTiers(this.checked)" style="margin:0;accent-color:#FACC15;" />
+                  ${isTa ? 'காலி வகைகள்' : 'Show empty tiers'}
+                </label>` : ''}
+              </div>
               <div class="blue-ruled-scroll">
-                <table class="blue-ruled-table">
+                <table class="blue-ruled-table st-scheme-table">
                   <thead><tr><th>PRODUCT</th><th class="num-col">ACTIVE ₹</th><th class="center-col">ON-TIME %</th><th class="center-col">OVERDUE</th></tr></thead>
                   <tbody>${schemePerfRowsHtml}</tbody>
+                  ${schemePerfFootHtml}
                 </table>
               </div>
             </div>
 
             <div class="form-grid-2">
               <div class="blue-ruled-wrap">
-                <div class="matrix-title-bar" style="font-size:10.5px;">${isTa ? 'தொழில் வகை' : 'Occupation'}</div>
+                <div class="matrix-title-bar" style="font-size:10.5px;line-height:1.2;">
+                  <div>${isTa ? 'தொழில் வகை' : 'Occupation'}</div>
+                  <div style="font-size:8.5px;font-weight:700;opacity:0.86;text-transform:none;letter-spacing:0;">${isTa ? 'தனிப்பட்ட வாடிக்கையாளர்கள்' : 'Unique customers'}</div>
+                </div>
                 <table class="blue-ruled-table" style="font-size:10px;">
                   <thead><tr><th>TYPE</th><th class="center-col">#</th><th class="center-col">COL %</th></tr></thead>
                   <tbody>${occRowsHtml}</tbody>
@@ -12687,7 +12764,7 @@
             </div>
             <div class="pp-section">
               <div class="pp-sec-title"><span>${isTa ? 'திட்ட செயல்பாடு' : 'Scheme Performance'}</span></div>
-              <table class="pp-table"><thead><tr><th>PRODUCT</th><th class="r">ACTIVE ₹</th><th class="c">ON-TIME %</th><th class="c">OVERDUE</th></tr></thead><tbody>${schemePerfRowsHtml}</tbody></table>
+              <table class="pp-table"><thead><tr><th>PRODUCT</th><th class="r">ACTIVE ₹</th><th class="c">ON-TIME %</th><th class="c">OVERDUE</th></tr></thead><tbody>${schemePerfRowsHtml}</tbody>${schemePerfFootHtml}</table>
             </div>
             <div class="pp-footer-rule"></div>
             <div class="pp-footer"><span>PMS Ledger v1.4 • ${esc(periodLbl)}</span><span>${esc(st.safetyStatus)} • ${isTa ? 'அவசர நிதி' : 'Emergency Res.'}: ${fmtINR(rb.emergency)}</span></div>
@@ -17761,13 +17838,27 @@
       });
       const overdueLoanPct = activeLoanPrincipal > 0 ? (overdueAmt / activeLoanPrincipal) * 100 : 0;
 
-      // Active customers, new this month, retention
+      // Active customers, new this month, retention (strictly deduplicated by Customer ID / Name / Phone)
       const custMap = {};
+      const phoneToKey = {};
+      const resolveCustKey = (obj) => {
+        const cid = String(obj.customerId || '').trim();
+        if (cid) return 'ID:' + cid.toUpperCase();
+        const nm = normalizeUpper(obj.name);
+        const ph = typeof normalizeMobile10 === 'function' ? normalizeMobile10(obj.phone || '') : String(obj.phone || '').replace(/\D/g, '').slice(-10);
+        if (ph && phoneToKey[ph] && custMap[phoneToKey[ph]] && custMap[phoneToKey[ph]].name === nm) {
+          return phoneToKey[ph];
+        }
+        const key = nm ? 'NM:' + nm : (ph ? 'PH:' + ph : '');
+        if (ph && key) phoneToKey[ph] = key;
+        return key;
+      };
       (state.chits || []).forEach(c => {
         const nm = normalizeUpper(c.name);
-        if (!nm) return;
-        if (!custMap[nm]) custMap[nm] = { name: nm, schemes: 0, active: false, joinedThisMonth: false, occ: c.occupation || 'Unspecified', town: c.town || c.department || 'UNASSIGNED', fam: normalizeUpper(c.familyGroup || ''), refSrc: c.referralSource || 'Unspecified', dueCnt: 0, paidCnt: 0, exp: 0 };
-        const rec = custMap[nm];
+        const key = resolveCustKey(c);
+        if (!key) return;
+        if (!custMap[key]) custMap[key] = { key, name: nm || key, schemes: 0, active: false, joinedThisMonth: false, occ: c.occupation || 'Unspecified', town: c.town || c.department || 'UNASSIGNED', fam: normalizeUpper(c.familyGroup || ''), refSrc: c.referralSource || 'Unspecified', dueCnt: 0, paidCnt: 0, exp: 0 };
+        const rec = custMap[key];
         rec.schemes++;
         const mIdx = getChitMonthIndex(c, y, m);
         if (mIdx >= 1 && mIdx <= c.dur) {
@@ -17789,13 +17880,15 @@
       });
       (state.loans || []).forEach(l => {
         const nm = normalizeUpper(l.name);
-        if (!nm) return;
-        if (!custMap[nm]) custMap[nm] = { name: nm, schemes: 0, active: false, joinedThisMonth: false, occ: 'Unspecified', town: 'UNASSIGNED', fam: '', refSrc: 'Unspecified', dueCnt: 0, paidCnt: 0, exp: 0 };
+        const key = resolveCustKey(l);
+        if (!key) return;
+        if (!custMap[key]) custMap[key] = { key, name: nm || key, schemes: 0, active: false, joinedThisMonth: false, occ: 'Unspecified', town: 'UNASSIGNED', fam: '', refSrc: 'Unspecified', dueCnt: 0, paidCnt: 0, exp: 0 };
+        if (l.occupation && l.occupation !== 'Unspecified' && custMap[key].occ === 'Unspecified') custMap[key].occ = l.occupation;
         if (!l.closed && !isLoanDefaulted(l)) {
-          custMap[nm].active = true;
-          custMap[nm].exp += getLoanBalAsOf(l, y, m);
+          custMap[key].active = true;
+          custMap[key].exp += getLoanBalAsOf(l, y, m);
         }
-        if (l.loanDate && l.loanDate.slice(0, 7) === refYm) custMap[nm].joinedThisMonth = true;
+        if (l.loanDate && l.loanDate.slice(0, 7) === refYm) custMap[key].joinedThisMonth = true;
       });
       const allCusts = Object.values(custMap);
       const activeCustomers = allCusts.filter(c => c.active).length;
@@ -17823,8 +17916,8 @@
       });
       const highRiskTowns = townRanking.filter(t => t.exposure > 0 && t.collectionPct < 88).map(t => t.name);
 
-      // Scheme Performance aligned strictly to 12M ₹25K/₹50K, 20M ₹1L–₹5L, & Monthly Interest Loans
-      const prodSpecs = [
+      // Scheme Performance — DYNAMICALLY include every active tier (never drop 12M ₹1L or custom tiers!)
+      const coreSpecs = [
         { key: '12_25000', dur: 12, val: 25000, label: '12M ₹25,000' },
         { key: '12_50000', dur: 12, val: 50000, label: '12M ₹50,000' },
         { key: '20_100000', dur: 20, val: 100000, label: '20M ₹1,00,000' },
@@ -17833,20 +17926,38 @@
         { key: '20_400000', dur: 20, val: 400000, label: '20M ₹4,00,000' },
         { key: '20_500000', dur: 20, val: 500000, label: '20M ₹5,00,000' }
       ];
-      const schemePerformance = prodSpecs.map(ps => {
-        let activeValue = 0, due = 0, paid = 0, overdueCount = 0;
-        (state.chits || []).filter(c => Number(c.dur) === ps.dur && Number(c.val) === ps.val).forEach(c => {
-          const mIdx = getChitMonthIndex(c, y, m);
-          if (mIdx >= 1 && mIdx <= c.dur) {
-            activeValue += Number(c.val) || 0;
-            due++;
-            const p = state.chitPayments && state.chitPayments[`${c.id}_${refYm}`];
-            if (p && p.paid) paid++;
-            else overdueCount++;
-          }
-        });
-        return { label: ps.label, activeValue, onTimePct: due > 0 ? (paid / due) * 100 : 0, overdueCount };
+      const tierBucketMap = new Map();
+      coreSpecs.forEach(ps => {
+        tierBucketMap.set(ps.key, { dur: ps.dur, val: ps.val, label: ps.label, activeValue: 0, due: 0, paid: 0, overdueCount: 0, isLoanRow: false });
       });
+      let totalActiveChitValue = 0;
+      (state.chits || []).forEach(c => {
+        const mIdx = getChitMonthIndex(c, y, m);
+        if (mIdx < 1 || mIdx > c.dur) return;
+        const dur = Number(c.dur) || 0;
+        const val = Number(c.val) || 0;
+        const key = `${dur}_${val}`;
+        if (!tierBucketMap.has(key)) {
+          tierBucketMap.set(key, { dur, val, label: `${dur}M ${fmtINR(val)}`, activeValue: 0, due: 0, paid: 0, overdueCount: 0, isLoanRow: false });
+        }
+        const b = tierBucketMap.get(key);
+        b.activeValue += val;
+        totalActiveChitValue += val;
+        b.due++;
+        const p = state.chitPayments && state.chitPayments[`${c.id}_${refYm}`];
+        if (p && p.paid) b.paid++;
+        else b.overdueCount++;
+      });
+      const schemePerformance = Array.from(tierBucketMap.values())
+        .sort((a, b) => (a.dur - b.dur) || (a.val - b.val))
+        .map(b => ({
+          label: b.label,
+          activeValue: b.activeValue,
+          activeCount: b.due,
+          onTimePct: b.due > 0 ? (b.paid / b.due) * 100 : null,
+          overdueCount: b.overdueCount,
+          isLoanRow: false
+        }));
       // Append Monthly Interest Loans row
       let lnDue = 0, lnPaid = 0, lnOvd = 0;
       (state.loans || []).forEach(l => {
@@ -17861,11 +17972,14 @@
       schemePerformance.push({
         label: lang === 'ta' ? 'மாதாந்திர வட்டி கடன்கள்' : 'Monthly Interest Loans',
         activeValue: activeLoanPrincipal,
-        onTimePct: lnDue > 0 ? (lnPaid / lnDue) * 100 : 0,
-        overdueCount: lnOvd
+        activeCount: lnDue,
+        onTimePct: lnDue > 0 ? (lnPaid / lnDue) * 100 : null,
+        overdueCount: lnOvd,
+        isLoanRow: true
       });
+      const totalPortfolioValue = totalActiveChitValue + activeLoanPrincipal;
 
-      // Occupation breakdown (Unspecified default for blanks)
+      // Occupation breakdown (unique deduplicated customers, Unspecified default for blanks)
       const occMap = {};
       allCusts.forEach(c => {
         const k = c.occ || 'Unspecified';
@@ -17877,7 +17991,7 @@
       const occupationSummary = Object.values(occMap).map(o => ({
         label: o.label,
         count: o.count,
-        collectionPct: o.due > 0 ? (o.paid / o.due) * 100 : 0
+        collectionPct: o.due > 0 ? (o.paid / o.due) * 100 : null
       })).sort((a, b) => b.count - a.count);
 
       // Top Families
@@ -17952,7 +18066,9 @@
         overdue45Count,
         overdue45Amt,
         topPayers,
-        activeLoanPrincipal
+        activeLoanPrincipal,
+        totalActiveChitValue,
+        totalPortfolioValue
       };
     }
 
