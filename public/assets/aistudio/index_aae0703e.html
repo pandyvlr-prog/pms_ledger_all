@@ -987,6 +987,33 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+    .col-date-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 7px;
+      min-height: 26px;
+      border-radius: 7px;
+      border: 1px dashed #6EE7B7;
+      background: #FFFFFF;
+      color: #065F46;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .col-date-btn:active {
+      background: #ECFDF5;
+      border-style: solid;
+      border-color: #059669;
+    }
+    .col-date-btn .col-date-ico {
+      font-size: 9px;
+      opacity: 0.75;
+    }
     .status-coral-btn {
       display: inline-flex;
       align-items: center;
@@ -6554,6 +6581,33 @@
     </div>
   </div>
 
+  <!-- MODAL: EDIT COLLECTION PAYMENT DATE -->
+  <div class="modal-backdrop" id="chitDateModal" onclick="if(event.target===this)closeModal('chitDateModal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="chitDateModalTitle">Edit Payment Date</h3>
+        <button type="button" class="modal-close" onclick="closeModal('chitDateModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="chitDateEditId" />
+        <div class="info-box" id="chitDateInfoBox" style="background:#ECFDF5;border-color:#A7F3D0;color:#065F46;"></div>
+        <div class="rem-quick-row">
+          <button type="button" class="rem-quick-chip" id="chitDateQuickToday" onclick="setQuickChitDate(0)">Today</button>
+          <button type="button" class="rem-quick-chip" id="chitDateQuickYest" onclick="setQuickChitDate(-1)">Yesterday</button>
+          <button type="button" class="rem-quick-chip" id="chitDateQuick2d" onclick="setQuickChitDate(-2)">2 Days Ago</button>
+        </div>
+        <div class="field">
+          <label id="chitDateInputLbl">Collection Date (வசூல் தேதி)</label>
+          <input id="chitEditDateInput" type="date" style="height:44px;font-size:15px;font-weight:800;" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+          <button type="button" class="btn-sm btn-outline" id="chitDateCancelBtn" style="height:40px;padding:0 16px;" onclick="closeModal('chitDateModal')">Cancel</button>
+          <button type="button" class="btn-sm btn-emerald" id="chitDateSaveBtn" style="height:40px;padding:0 20px;" onclick="saveChitPaymentDate()">💾 Save Date</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: ADD/EDIT CHIT CUSTOMER -->
   <div class="modal-backdrop" id="chitModal" onclick="if(event.target===this)closeModal('chitModal')">
     <div class="modal-sheet">
@@ -8788,6 +8842,9 @@
                <button type="button" class="status-coral-btn" onclick="toggleChitPaid('${r.c.id}', true)">PENDING</button>
              </div>`;
         const dateText = r.pay.paid && r.pay.date ? fmtDateDMY(r.pay.date) : '—';
+        const dateCellHtml = r.pay.paid
+          ? `<button type="button" class="col-date-btn" onclick="openChitDateModal('${r.c.id}')" title="Tap to edit date" aria-label="Edit payment date ${esc(dateText)}">${esc(dateText)} <span class="col-date-ico">✎</span></button>`
+          : `<span style="font-size:11px;font-weight:700;color:var(--slate-400);">—</span>`;
         return `
           <tr class="clickable-row ${r.pay.paid ? 'row-paid' : ''}" onclick="openChitModal('${r.c.id}')">
             <td style="font-weight:800;color:var(--slate-600);">${i + 1}</td>
@@ -8802,7 +8859,7 @@
             <td class="center-col" style="font-weight:800;color:var(--slate-700);">M${r.mIdx}/${r.c.dur}</td>
             <td class="num-col"><span class="cell-amt">${fmtINR(r.amt)}</span></td>
             <td class="center-col" onclick="event.stopPropagation()">${statusHtml}</td>
-            <td class="center-col" style="font-size:11px;font-weight:700;color:var(--slate-600);">${esc(dateText)}</td>
+            <td class="center-col" ${r.pay.paid ? 'onclick="event.stopPropagation()"' : ''} style="font-size:11px;font-weight:700;color:var(--slate-600);">${dateCellHtml}</td>
           </tr>`;
       }).join('') : `<tr><td colspan="8" class="empty-state">No matching chits for ${MONTHS[curMonth]} ${curYear}</td></tr>`;
     }
@@ -13450,6 +13507,83 @@
       const cur = state.chitPayments[k] || { paid: false, mode: 'Cash', date: '' };
       state.chitPayments[k] = { ...cur, mode: cur.mode === 'Cash' ? 'GPay' : 'Cash' };
       saveState(); renderAll();
+    }
+
+    function toISODateValue(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return todayISO();
+      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+      const slash = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+      if (slash) {
+        const dd = slash[1].padStart(2, '0');
+        const mm = slash[2].padStart(2, '0');
+        const yyyy = slash[3].length === 2 ? ('20' + slash[3]) : slash[3];
+        return `${yyyy}-${mm}-${dd}`;
+      }
+      return todayISO();
+    }
+
+    function openChitDateModal(id) {
+      const c = (state.chits || []).find(x => x.id === id);
+      if (!c) return;
+      const k = `${id}_${ymKey()}`;
+      const pay = state.chitPayments[k];
+      if (!pay || !pay.paid) return;
+      const isTa = lang === 'ta';
+      const mIdx = getChitMonthIndex(c, curYear, curMonth);
+      const amt = getChitInstallment(c.dur, c.val, mIdx);
+      const titleEl = document.getElementById('chitDateModalTitle');
+      if (titleEl) titleEl.textContent = isTa ? 'வசூல் தேதி மாற்றம்' : 'Edit Payment Date';
+      const lblEl = document.getElementById('chitDateInputLbl');
+      if (lblEl) lblEl.textContent = isTa ? 'வசூல் தேதி (தேதியை தேர்வு செய்க)' : 'Collection Date';
+      const tBtn = document.getElementById('chitDateQuickToday');
+      if (tBtn) tBtn.textContent = isTa ? 'இன்று' : 'Today';
+      const yBtn = document.getElementById('chitDateQuickYest');
+      if (yBtn) yBtn.textContent = isTa ? 'நேற்று' : 'Yesterday';
+      const d2Btn = document.getElementById('chitDateQuick2d');
+      if (d2Btn) d2Btn.textContent = isTa ? '2 நாள் முன்' : '2 Days Ago';
+      const cancelBtn = document.getElementById('chitDateCancelBtn');
+      if (cancelBtn) cancelBtn.textContent = isTa ? 'ரத்து' : 'Cancel';
+      const saveBtn = document.getElementById('chitDateSaveBtn');
+      if (saveBtn) saveBtn.textContent = isTa ? '💾 தேதியை சேமி' : '💾 Save Date';
+
+      document.getElementById('chitDateEditId').value = id;
+      document.getElementById('chitEditDateInput').value = toISODateValue(pay.date);
+      const infoEl = document.getElementById('chitDateInfoBox');
+      if (infoEl) {
+        infoEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <strong style="font-size:13px;">${esc(c.name)}</strong>
+            <div style="font-size:11px;opacity:0.85;margin-top:2px;">${MONTHS[curMonth]} ${curYear} • ${c.dur}M / ${fmtSchemeVal(c.val)} • ${esc(pay.mode || 'Cash')}</div>
+          </div>
+          <strong style="font-size:14px;white-space:nowrap;">${fmtINR(amt)}</strong>
+        </div>`;
+      }
+      openModal('chitDateModal');
+    }
+
+    function setQuickChitDate(daysOffset) {
+      const el = document.getElementById('chitEditDateInput');
+      if (el) el.value = addDaysISO(todayISO(), daysOffset);
+    }
+
+    function saveChitPaymentDate() {
+      const id = document.getElementById('chitDateEditId').value;
+      const rawIso = (document.getElementById('chitEditDateInput').value || '').trim();
+      const isTa = lang === 'ta';
+      if (!id || !/^\d{4}-\d{2}-\d{2}$/.test(rawIso)) {
+        return showToast(isTa ? 'சரியான தேதியை தேர்வு செய்யவும்' : 'Please select a valid date');
+      }
+      const k = `${id}_${ymKey()}`;
+      const cur = state.chitPayments[k];
+      if (!cur || !cur.paid) return closeModal('chitDateModal');
+      const dmy = fmtDateDMY(rawIso);
+      state.chitPayments[k] = { ...cur, date: dmy };
+      saveState();
+      closeModal('chitDateModal');
+      renderAll();
+      showToast(isTa ? `தேதி மாற்றப்பட்டது (${dmy})` : `Payment date updated (${dmy})`);
     }
 
     function populateChitValOptions(dur, selectedVal) {
