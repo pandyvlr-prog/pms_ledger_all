@@ -1014,6 +1014,41 @@
       font-size: 9px;
       opacity: 0.75;
     }
+    .col-date-btn.subtle {
+      padding: 2px 6px;
+      min-height: 22px;
+      font-size: 10px;
+      border-color: #CBD5E1;
+      color: var(--slate-700);
+      background: #F8FAFC;
+    }
+    .col-date-btn.subtle:active {
+      background: #EFF6FF;
+      border-style: solid;
+      border-color: #2563EB;
+      color: #1D4ED8;
+    }
+    .chit-form-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+    }
+    .chit-form-sec-title {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed #E2E8F0;
+      padding-bottom: 5px;
+    }
     .status-coral-btn {
       display: inline-flex;
       align-items: center;
@@ -6612,41 +6647,51 @@
   <div class="modal-backdrop" id="chitModal" onclick="if(event.target===this)closeModal('chitModal')">
     <div class="modal-sheet">
       <div class="modal-head"><h3 id="chitModalTitle">Add Chit Customer</h3><button class="modal-close" onclick="closeModal('chitModal')">✕</button></div>
-      <div class="modal-body">
+      <div class="modal-body" style="gap:10px;">
         <input type="hidden" id="chitEditId" />
-        <div class="field"><label>Customer Name *</label><input id="chitName" placeholder="e.g. ANITHA" oninput="prefillTownDeptForName(this.value)" /></div>
-        <div class="field"><label>Mobile Number (10-digit Indian 6–9)</label><input id="chitPhone" type="tel" maxlength="10" placeholder="9840011223" /></div>
-        <div class="form-grid-2">
+
+        <div class="chit-form-sec">
+          <div class="chit-form-sec-title"><span>1. Customer Details</span><span style="font-size:9.5px;color:var(--slate-500);">வாடிக்கையாளர்</span></div>
+          <div class="field"><label>Customer Name *</label><input id="chitName" placeholder="e.g. ANITHA" oninput="prefillTownDeptForName(this.value)" /></div>
+          <div class="form-grid-2">
+            <div class="field"><label>Mobile (10-digit)</label><input id="chitPhone" type="tel" maxlength="10" placeholder="9840011223" /></div>
+            <div class="field">
+              <label>Department (துறை)</label>
+              <select id="chitDeptSelect" onchange="onNormalizedSelectChange('chitDeptSelect','chitDept','dept')"></select>
+              <input id="chitDept" list="deptDatalist" placeholder="Type new dept..." autocomplete="off" style="display:none;margin-top:4px;" />
+              <datalist id="deptDatalist"></datalist>
+            </div>
+          </div>
           <div class="field">
-            <label>Town / Village (ஊர் பெயர்)</label>
+            <label>Town / Village (ஊர் பெயர் — Optional)</label>
             <select id="chitTownSelect" onchange="onNormalizedSelectChange('chitTownSelect','chitTown','town')"></select>
             <input id="chitTown" list="townDatalist" placeholder="Type new town..." autocomplete="off" style="display:none;margin-top:4px;" />
             <datalist id="townDatalist"></datalist>
           </div>
-          <div class="field">
-            <label>Department (டிபார்ட்மெண்ட்)</label>
-            <select id="chitDeptSelect" onchange="onNormalizedSelectChange('chitDeptSelect','chitDept','dept')"></select>
-            <input id="chitDept" list="deptDatalist" placeholder="Type new dept..." autocomplete="off" style="display:none;margin-top:4px;" />
-            <datalist id="deptDatalist"></datalist>
-          </div>
         </div>
-        <div class="form-grid-2">
-          <div class="field"><label>Start Group Month</label><select id="chitStartMonth"></select></div>
-          <div class="field"><label>Start Group Year</label><select id="chitStartYear"></select></div>
-        </div>
-        <div class="form-grid-2">
-          <div class="field">
-            <label>Duration</label>
-            <select id="chitDur" onchange="onChitDurChange()">
-              <option value="12">12 Months (12M)</option>
-              <option value="20">20 Months (20M)</option>
-            </select>
+
+        <div class="chit-form-sec">
+          <div class="chit-form-sec-title"><span>2. Chit Scheme</span><span style="font-size:9.5px;color:var(--slate-500);">சீட்டு விவரம்</span></div>
+          <div class="form-grid-2">
+            <div class="field"><label>Start Group Month</label><select id="chitStartMonth"></select></div>
+            <div class="field"><label>Start Group Year</label><select id="chitStartYear"></select></div>
           </div>
-          <div class="field">
-            <label>Scheme Value</label>
-            <select id="chitVal" onchange="updateChitFormPreview()"></select>
+          <div class="form-grid-2">
+            <div class="field">
+              <label>Duration</label>
+              <select id="chitDur" onchange="onChitDurChange()">
+                <option value="12">12 Months (12M)</option>
+                <option value="20">20 Months (20M)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Scheme Value</label>
+              <select id="chitVal" onchange="updateChitFormPreview()"></select>
+            </div>
           </div>
+          <div class="info-box" id="chitPreviewBox" style="background:var(--primary-light);border-color:var(--primary-border);margin-top:2px;"></div>
         </div>
+
         <button type="button" class="cust-more-toggle" onclick="toggleCustMoreDetails()">
           <span data-i18n="moreCustDetailsLbl">More Details (கூடுதல் விவரங்கள் — Optional)</span>
           <span id="custMoreChevron">▾</span>
@@ -6690,11 +6735,13 @@
             <div class="field"><label>Family Group Tag</label><input id="chitFamilyGroup" list="familyGroupDatalist" placeholder="e.g. ANITHA FAMILY" autocomplete="off" /><datalist id="familyGroupDatalist"></datalist></div>
           </div>
         </div>
-        <div class="info-box" id="chitPreviewBox" style="background:var(--primary-light);border-color:var(--primary-border);"></div>
+
         <div id="chitHistoryBox" style="display:none;" class="info-box"></div>
-        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
-          <button class="btn-sm btn-rose" id="chitDelBtn" style="display:none;height:36px;" onclick="deleteChit()">Delete</button>
-          <button class="btn-sm btn-primary" style="height:36px;padding:0 18px;" onclick="saveChit()">Save Customer</button>
+
+        <div style="display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:4px;padding-top:4px;border-top:1px solid #E2E8F0;">
+          <button class="btn-sm btn-rose" id="chitDelBtn" style="display:none;height:40px;margin-right:auto;" onclick="deleteChit()">Delete</button>
+          <button type="button" class="btn-sm btn-outline" style="height:40px;padding:0 14px;" onclick="closeModal('chitModal')">Cancel</button>
+          <button class="btn-sm btn-primary" style="height:40px;padding:0 20px;" onclick="saveChit()">Save Customer</button>
         </div>
       </div>
     </div>
@@ -8851,13 +8898,13 @@
             <td>
               <div class="cell-stack">
                 <button type="button" class="cust-name-btn" onclick="event.stopPropagation();openChitModal('${r.c.id}')">${esc(r.c.name)}</button>
-                ${r.c.town ? `<div class="cell-sub">${esc(r.c.town)}</div>` : ''}
+                ${r.c.department ? `<div class="cell-sub">${esc(r.c.department)}</div>` : ''}
               </div>
             </td>
             <td><span class="group-badge">${esc(r.grp)}</span></td>
             <td style="font-weight:800;color:#1D4ED8;">${r.c.dur}M / ${fmtSchemeVal(r.c.val)}</td>
             <td class="center-col" style="font-weight:800;color:var(--slate-700);">M${r.mIdx}/${r.c.dur}</td>
-            <td class="num-col"><span class="cell-amt">${fmtINR(r.amt)}</span></td>
+            <td class="num-col"><span class="cell-amt" style="color:${r.pay.paid ? '#16A34A' : '#DC2626'};">${fmtINR(r.amt)}</span></td>
             <td class="center-col" onclick="event.stopPropagation()">${statusHtml}</td>
             <td class="center-col" ${r.pay.paid ? 'onclick="event.stopPropagation()"' : ''} style="font-size:11px;font-weight:700;color:var(--slate-600);">${dateCellHtml}</td>
           </tr>`;
@@ -8956,6 +9003,9 @@
           ? `<span style="font-weight:900;color:#059669;">${fmtINR(partialThisMonth)}</span>${totalRetAmt > monthRetAmt ? `<div class="cell-sub">Tot ${fmtINR(totalRetAmt)}</div>` : ''}`
           : (totalRetAmt > 0 ? `<span style="font-weight:700;color:var(--slate-600);">${fmtINR(totalRetAmt)}</span><div class="cell-sub">Prior</div>` : `<span style="color:var(--slate-400);">—</span>`);
         const dateText = r.pay.paid && r.pay.date ? fmtDateDMY(r.pay.date) : '—';
+        const loanDateCellHtml = r.pay.paid
+          ? `<button type="button" class="col-date-btn" onclick="openDateEditModal({kind:'loan',id:'${r.l.id}',ym:'${ym}'})" title="Tap to edit date">${esc(dateText)} <span class="col-date-ico">✎</span></button>`
+          : `<span style="font-size:11px;font-weight:700;color:var(--slate-400);">—</span>`;
         return `
           <tr class="clickable-row ${r.pay.paid ? 'row-paid' : ''}" onclick="openLoanDetailModal('${r.l.id}')">
             <td style="font-weight:800;color:var(--slate-600);">${i + 1}</td>
@@ -8970,10 +9020,10 @@
               ${r.bal < r.l.principal ? `<div class="cell-sub">Orig ${fmtINR(r.l.principal)}</div>` : ''}
             </td>
             <td class="center-col" style="font-weight:800;color:#1D4ED8;">${r.l.rate}%</td>
-            <td class="num-col"><span class="cell-amt" style="color:var(--primary);">${fmtINR(dispDue)}</span></td>
+            <td class="num-col"><span class="cell-amt" style="color:${r.pay.paid ? '#16A34A' : '#DC2626'};">${fmtINR(dispDue)}</span></td>
             <td class="num-col">${partialHtml}</td>
             <td class="center-col" onclick="event.stopPropagation()">${statusHtml}</td>
-            <td class="center-col" style="font-size:11px;font-weight:700;color:var(--slate-600);">${esc(dateText)}</td>
+            <td class="center-col" ${r.pay.paid ? 'onclick="event.stopPropagation()"' : ''} style="font-size:11px;font-weight:700;color:var(--slate-600);">${loanDateCellHtml}</td>
           </tr>`;
       }).join('') : `<tr><td colspan="8" class="empty-state">No active loans for this month</td></tr>`;
     }
@@ -9055,6 +9105,9 @@
           ? `<span style="font-weight:900;color:#059669;">${fmtINR(monthRetAmt)}</span>${totalRetAmt > monthRetAmt ? `<div class="cell-sub">Tot ${fmtINR(totalRetAmt)}</div>` : ''}`
           : (totalRetAmt > 0 ? `<span style="font-weight:700;color:var(--slate-600);">${fmtINR(totalRetAmt)}</span><div class="cell-sub">Prior</div>` : `<span style="color:var(--slate-400);">—</span>`);
         const dateText = r.pay.paid && r.pay.date ? fmtDateDMY(r.pay.date) : '—';
+        const mlDateCellHtml = r.pay.paid
+          ? `<button type="button" class="col-date-btn" onclick="openDateEditModal({kind:'myloan',id:'${r.ml.id}',ym:'${ym}'})" title="Tap to edit date">${esc(dateText)} <span class="col-date-ico">✎</span></button>`
+          : `<span style="font-size:11px;font-weight:700;color:var(--slate-400);">—</span>`;
         return `
           <tr class="clickable-row ${r.pay.paid ? 'row-paid' : ''}" onclick="openMyLoanDetailModal('${r.ml.id}')">
             <td style="font-weight:800;color:var(--slate-600);">${i + 1}</td>
@@ -9069,10 +9122,10 @@
               ${r.bal < r.ml.principal ? `<div class="cell-sub">Orig ${fmtINR(r.ml.principal)}</div>` : ''}
             </td>
             <td class="center-col" style="font-weight:800;color:var(--bronze);">${r.ml.rate}%</td>
-            <td class="num-col"><span class="cell-amt" style="color:var(--bronze);">${fmtINR(r.pay.paid ? r.pay.amount : r.mInt)}</span></td>
+            <td class="num-col"><span class="cell-amt" style="color:${r.pay.paid ? '#16A34A' : '#DC2626'};">${fmtINR(r.pay.paid ? r.pay.amount : r.mInt)}</span></td>
             <td class="num-col">${partialHtml}</td>
             <td class="center-col" onclick="event.stopPropagation()">${statusHtml}</td>
-            <td class="center-col" style="font-size:11px;font-weight:700;color:var(--slate-600);">${esc(dateText)}</td>
+            <td class="center-col" ${r.pay.paid ? 'onclick="event.stopPropagation()"' : ''} style="font-size:11px;font-weight:700;color:var(--slate-600);">${mlDateCellHtml}</td>
           </tr>`;
       }).join('') : `<tr><td colspan="8" class="empty-state">No active borrowed loans</td></tr>`;
     }
@@ -9092,7 +9145,7 @@
           <td><span class="scheme-badge">${esc(g.scheme)}</span></td>
           <td style="text-align:center;font-weight:800;color:var(--primary);">M${g.takenMonth || '-'}</td>
           <td class="amt-cell" style="color:var(--emerald);">${fmtINR(g.payout)}</td>
-          <td>${esc(fmtDateDMY(g.date))}</td>
+          <td onclick="event.stopPropagation()"><button type="button" class="col-date-btn subtle" onclick="openDateEditModal({kind:'gt',id:'${g.id}'})" title="Tap to edit date">${esc(fmtDateDMY(g.date))} <span class="col-date-ico">✎</span></button></td>
         </tr>
       `).join('') : `<tr><td colspan="7" class="empty-state">No Chits Taken recorded in ${MONTHS[curMonth]} ${curYear}</td></tr>`;
     }
@@ -9557,7 +9610,7 @@
                       <td>${esc(g.scheme)}</td>
                       <td style="text-align:center;color:#1D4ED8;font-weight:800;">M${g.takenMonth || '-'}</td>
                       <td style="text-align:right;color:#059669;font-weight:900;">${fmtINR(g.payout)}</td>
-                      <td>${esc(fmtDateDMY(g.date))}</td>
+                      <td onclick="event.stopPropagation()"><button type="button" class="col-date-btn subtle" onclick="openDateEditModal({kind:'gt',id:'${g.id}'})" title="Tap to edit date">${esc(fmtDateDMY(g.date))} <span class="col-date-ico">✎</span></button></td>
                     </tr>`).join('')}
                 </tbody>
               </table>
@@ -10576,7 +10629,7 @@
         <div class="exp-mini-item">
           <div style="min-width:0;">
             <div style="font-weight:800;color:var(--slate-900);">${esc(e.title)}</div>
-            <div style="font-size:10px;color:var(--slate-500);font-weight:700;">${esc(getExpenseCategoryLabel(e.category))} · ${esc(fmtDateDMY(e.date))} · ${esc(e.mode || 'Cash')}</div>
+            <div style="font-size:10px;color:var(--slate-500);font-weight:700;display:flex;align-items:center;gap:4px;flex-wrap:wrap;"><span>${esc(getExpenseCategoryLabel(e.category))} ·</span> <button type="button" class="col-date-btn subtle" onclick="openDateEditModal({kind:'expense',id:'${e.id}'})" title="Tap to edit date">${esc(fmtDateDMY(e.date))} <span class="col-date-ico">✎</span></button> <span>· ${esc(e.mode || 'Cash')}</span></div>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
             <strong style="color:#EF4444;font-variant-numeric:tabular-nums;">-${fmtINR(e.amount)}</strong>
@@ -13524,19 +13577,120 @@
       return todayISO();
     }
 
-    function openChitDateModal(id) {
-      const c = (state.chits || []).find(x => x.id === id);
-      if (!c) return;
-      const k = `${id}_${ymKey()}`;
-      const pay = state.chitPayments[k];
-      if (!pay || !pay.paid) return;
+    let _dateEditCtx = null;
+
+    function openChitDateModal(id, ym = ymKey()) {
+      openDateEditModal({ kind: 'chit', id, ym });
+    }
+
+    function openDateEditModal(ctx) {
+      if (!ctx || !ctx.kind || !ctx.id) return;
       const isTa = lang === 'ta';
-      const mIdx = getChitMonthIndex(c, curYear, curMonth);
-      const amt = getChitInstallment(c.dur, c.val, mIdx);
+      let currentDate = todayISO();
+      let infoTitle = '';
+      let infoSub = '';
+      let infoAmt = '';
+      let modalTitle = isTa ? 'தேதி மாற்றம்' : 'Edit Date';
+      let inputLbl = isTa ? 'தேதியை தேர்வு செய்க' : 'Date';
+      const targetYm = ctx.ym || ymKey();
+
+      if (ctx.kind === 'chit') {
+        const c = (state.chits || []).find(x => x.id === ctx.id);
+        const pay = state.chitPayments && state.chitPayments[`${ctx.id}_${targetYm}`];
+        if (!c || !pay || !pay.paid) return;
+        const [py, pm] = targetYm.split('-').map(Number);
+        const mIdx = getChitMonthIndex(c, py || curYear, (pm || 1) - 1);
+        currentDate = pay.date || todayISO();
+        infoTitle = c.name;
+        infoSub = `${fmtYmLabel(targetYm)} • ${c.dur}M / ${fmtSchemeVal(c.val)} • ${pay.mode || 'Cash'}`;
+        infoAmt = fmtINR(getChitInstallment(c.dur, c.val, mIdx));
+        modalTitle = isTa ? 'வசூல் தேதி மாற்றம்' : 'Edit Payment Date';
+        inputLbl = isTa ? 'வசூல் தேதி' : 'Collection Date';
+      } else if (ctx.kind === 'loan') {
+        const l = (state.loans || []).find(x => x.id === ctx.id);
+        const pay = state.loanPayments && state.loanPayments[`${ctx.id}_${targetYm}`];
+        if (!l || !pay || !pay.paid) return;
+        currentDate = pay.date || todayISO();
+        infoTitle = l.name;
+        infoSub = `${fmtYmLabel(targetYm)} • Loan Interest • ${pay.mode || 'GPay'}`;
+        infoAmt = fmtINR((Number(pay.interest) || 0) + (Number(pay.principal) || 0));
+        modalTitle = isTa ? 'கடன் வசூல் தேதி மாற்றம்' : 'Edit Loan Payment Date';
+        inputLbl = isTa ? 'கடன் வசூல் தேதி' : 'Loan Payment Date';
+      } else if (ctx.kind === 'loan_return') {
+        const l = (state.loans || []).find(x => x.id === ctx.id);
+        const ret = l && (l.returns || []).find(r => r.id === ctx.rId);
+        if (!l || !ret) return;
+        currentDate = ret.date || todayISO();
+        infoTitle = l.name;
+        infoSub = `Principal Return • ${ret.mode || 'Cash'}`;
+        infoAmt = fmtINR(ret.amount || 0);
+        modalTitle = isTa ? 'அசல் வரவு தேதி மாற்றம்' : 'Edit Principal Return Date';
+        inputLbl = isTa ? 'வரவு தேதி' : 'Return Date';
+      } else if (ctx.kind === 'loan_given') {
+        const l = (state.loans || []).find(x => x.id === ctx.id);
+        if (!l) return;
+        currentDate = l.loanDate || todayISO();
+        infoTitle = l.name;
+        infoSub = isTa ? 'கடன் வழங்கிய தேதி' : 'Loan Given Date';
+        infoAmt = fmtINR(l.principal || 0);
+        modalTitle = isTa ? 'கடன் தேதி மாற்றம்' : 'Edit Loan Given Date';
+        inputLbl = isTa ? 'வழங்கிய தேதி' : 'Given Date';
+      } else if (ctx.kind === 'myloan') {
+        const ml = (state.myLoans || []).find(x => x.id === ctx.id);
+        const pay = state.myLoanPayments && state.myLoanPayments[`${ctx.id}_${targetYm}`];
+        if (!ml || !pay || !pay.paid) return;
+        currentDate = pay.date || todayISO();
+        infoTitle = ml.name;
+        infoSub = `${fmtYmLabel(targetYm)} • My Loan Interest • ${pay.mode || 'GPay'}`;
+        infoAmt = fmtINR(pay.amount || 0);
+        modalTitle = isTa ? 'என் கடன் வட்டி தேதி' : 'Edit My Loan Date';
+        inputLbl = isTa ? 'செலுத்திய தேதி' : 'Paid Date';
+      } else if (ctx.kind === 'myloan_return') {
+        const ml = (state.myLoans || []).find(x => x.id === ctx.id);
+        const ret = ml && (ml.returns || []).find(r => r.id === ctx.rId);
+        if (!ml || !ret) return;
+        currentDate = ret.date || todayISO();
+        infoTitle = ml.name;
+        infoSub = `Principal Paid • ${ret.mode || 'GPay'}`;
+        infoAmt = fmtINR(ret.amount || 0);
+        modalTitle = isTa ? 'அசல் செலுத்திய தேதி' : 'Edit Principal Paid Date';
+        inputLbl = isTa ? 'செலுத்திய தேதி' : 'Paid Date';
+      } else if (ctx.kind === 'myloan_given') {
+        const ml = (state.myLoans || []).find(x => x.id === ctx.id);
+        if (!ml) return;
+        currentDate = ml.loanDate || todayISO();
+        infoTitle = ml.name;
+        infoSub = isTa ? 'கடன் வாங்கிய தேதி' : 'My Loan Taken Date';
+        infoAmt = fmtINR(ml.principal || 0);
+        modalTitle = isTa ? 'கடன் வாங்கிய தேதி மாற்றம்' : 'Edit Loan Taken Date';
+        inputLbl = isTa ? 'வாங்கிய தேதி' : 'Taken Date';
+      } else if (ctx.kind === 'gt') {
+        const g = (state.gtRecords || []).find(x => x.id === ctx.id);
+        if (!g) return;
+        currentDate = g.date || todayISO();
+        infoTitle = g.name;
+        infoSub = `Chit Taken • ${g.scheme || ''} • ${g.group || ''}`;
+        infoAmt = fmtINR(g.payout || 0);
+        modalTitle = isTa ? 'சீட்டு எடுத்த தேதி' : 'Edit Chit Taken Date';
+        inputLbl = isTa ? 'பணம் வழங்கிய தேதி' : 'Payout Date';
+      } else if (ctx.kind === 'expense') {
+        const ex = (state.expenses || []).find(x => x.id === ctx.id);
+        if (!ex) return;
+        currentDate = ex.date || todayISO();
+        infoTitle = ex.title || 'Expense';
+        infoSub = `${getExpenseCategoryLabel(ex.category)} • ${ex.mode || 'Cash'}`;
+        infoAmt = fmtINR(ex.amount || 0);
+        modalTitle = isTa ? 'செலவு தேதி மாற்றம்' : 'Edit Expense Date';
+        inputLbl = isTa ? 'செலவு தேதி' : 'Expense Date';
+      } else {
+        return;
+      }
+
+      _dateEditCtx = { ...ctx, ym: targetYm };
       const titleEl = document.getElementById('chitDateModalTitle');
-      if (titleEl) titleEl.textContent = isTa ? 'வசூல் தேதி மாற்றம்' : 'Edit Payment Date';
+      if (titleEl) titleEl.textContent = modalTitle;
       const lblEl = document.getElementById('chitDateInputLbl');
-      if (lblEl) lblEl.textContent = isTa ? 'வசூல் தேதி (தேதியை தேர்வு செய்க)' : 'Collection Date';
+      if (lblEl) lblEl.textContent = inputLbl;
       const tBtn = document.getElementById('chitDateQuickToday');
       if (tBtn) tBtn.textContent = isTa ? 'இன்று' : 'Today';
       const yBtn = document.getElementById('chitDateQuickYest');
@@ -13548,16 +13702,16 @@
       const saveBtn = document.getElementById('chitDateSaveBtn');
       if (saveBtn) saveBtn.textContent = isTa ? '💾 தேதியை சேமி' : '💾 Save Date';
 
-      document.getElementById('chitDateEditId').value = id;
-      document.getElementById('chitEditDateInput').value = toISODateValue(pay.date);
+      document.getElementById('chitDateEditId').value = ctx.id;
+      document.getElementById('chitEditDateInput').value = toISODateValue(currentDate);
       const infoEl = document.getElementById('chitDateInfoBox');
       if (infoEl) {
         infoEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div>
-            <strong style="font-size:13px;">${esc(c.name)}</strong>
-            <div style="font-size:11px;opacity:0.85;margin-top:2px;">${MONTHS[curMonth]} ${curYear} • ${c.dur}M / ${fmtSchemeVal(c.val)} • ${esc(pay.mode || 'Cash')}</div>
+            <strong style="font-size:13px;">${esc(infoTitle)}</strong>
+            <div style="font-size:11px;opacity:0.85;margin-top:2px;">${esc(infoSub)}</div>
           </div>
-          <strong style="font-size:14px;white-space:nowrap;">${fmtINR(amt)}</strong>
+          <strong style="font-size:14px;white-space:nowrap;">${esc(infoAmt)}</strong>
         </div>`;
       }
       openModal('chitDateModal');
@@ -13569,21 +13723,78 @@
     }
 
     function saveChitPaymentDate() {
-      const id = document.getElementById('chitDateEditId').value;
       const rawIso = (document.getElementById('chitEditDateInput').value || '').trim();
       const isTa = lang === 'ta';
-      if (!id || !/^\d{4}-\d{2}-\d{2}$/.test(rawIso)) {
+      const ctx = _dateEditCtx || { kind: 'chit', id: document.getElementById('chitDateEditId').value, ym: ymKey() };
+      if (!ctx.id || !/^\d{4}-\d{2}-\d{2}$/.test(rawIso)) {
         return showToast(isTa ? 'சரியான தேதியை தேர்வு செய்யவும்' : 'Please select a valid date');
       }
-      const k = `${id}_${ymKey()}`;
-      const cur = state.chitPayments[k];
-      if (!cur || !cur.paid) return closeModal('chitDateModal');
       const dmy = fmtDateDMY(rawIso);
-      state.chitPayments[k] = { ...cur, date: dmy };
+      const targetYm = ctx.ym || ymKey();
+
+      if (ctx.kind === 'chit') {
+        const k = `${ctx.id}_${targetYm}`;
+        const cur = state.chitPayments[k];
+        if (!cur || !cur.paid) return closeModal('chitDateModal');
+        state.chitPayments[k] = { ...cur, date: dmy };
+      } else if (ctx.kind === 'loan') {
+        const k = `${ctx.id}_${targetYm}`;
+        const cur = state.loanPayments[k];
+        if (!cur || !cur.paid) return closeModal('chitDateModal');
+        state.loanPayments[k] = { ...cur, date: dmy };
+      } else if (ctx.kind === 'loan_return') {
+        const l = (state.loans || []).find(x => x.id === ctx.id);
+        const ret = l && (l.returns || []).find(r => r.id === ctx.rId);
+        if (!ret) return closeModal('chitDateModal');
+        ret.date = rawIso;
+      } else if (ctx.kind === 'loan_given') {
+        const l = (state.loans || []).find(x => x.id === ctx.id);
+        if (!l) return closeModal('chitDateModal');
+        l.loanDate = rawIso;
+      } else if (ctx.kind === 'myloan') {
+        const k = `${ctx.id}_${targetYm}`;
+        const cur = state.myLoanPayments[k];
+        if (!cur || !cur.paid) return closeModal('chitDateModal');
+        state.myLoanPayments[k] = { ...cur, date: dmy };
+      } else if (ctx.kind === 'myloan_return') {
+        const ml = (state.myLoans || []).find(x => x.id === ctx.id);
+        const ret = ml && (ml.returns || []).find(r => r.id === ctx.rId);
+        if (!ret) return closeModal('chitDateModal');
+        ret.date = rawIso;
+      } else if (ctx.kind === 'myloan_given') {
+        const ml = (state.myLoans || []).find(x => x.id === ctx.id);
+        if (!ml) return closeModal('chitDateModal');
+        ml.loanDate = rawIso;
+      } else if (ctx.kind === 'gt') {
+        const g = (state.gtRecords || []).find(x => x.id === ctx.id);
+        if (!g) return closeModal('chitDateModal');
+        g.date = rawIso;
+      } else if (ctx.kind === 'expense') {
+        const ex = (state.expenses || []).find(x => x.id === ctx.id);
+        if (!ex) return closeModal('chitDateModal');
+        ex.date = rawIso;
+        (state.reserveLedger || []).forEach(tx => {
+          if (tx.refKey === ex.id) { tx.date = rawIso; tx.monthKey = rawIso.slice(0, 7); }
+        });
+      }
+
       saveState();
       closeModal('chitDateModal');
       renderAll();
-      showToast(isTa ? `தேதி மாற்றப்பட்டது (${dmy})` : `Payment date updated (${dmy})`);
+
+      // Seamlessly refresh whichever detail modal is currently open underneath
+      if ((ctx.kind === 'loan' || ctx.kind === 'loan_return' || ctx.kind === 'loan_given') &&
+          document.getElementById('loanDetailModal')?.classList.contains('open')) {
+        openLoanDetailModal(ctx.id);
+      } else if ((ctx.kind === 'myloan' || ctx.kind === 'myloan_return' || ctx.kind === 'myloan_given') &&
+                 document.getElementById('myLoanDetailModal')?.classList.contains('open')) {
+        openMyLoanDetailModal(ctx.id);
+      } else if (ctx.kind === 'chit' && document.getElementById('chitModal')?.classList.contains('open')) {
+        openChitModal(ctx.id);
+      } else if (ctx.kind === 'expense' && document.getElementById('expenseModal')?.classList.contains('open')) {
+        renderExpenseModalList();
+      }
+      showToast(isTa ? `தேதி மாற்றப்பட்டது (${dmy})` : `Date updated (${dmy})`);
     }
 
     function populateChitValOptions(dur, selectedVal) {
@@ -13717,7 +13928,7 @@
             <td style="font-weight:800;">${esc(fmtYmLabel(p.ymStr))}</td>
             <td style="text-align:right;font-weight:900;">${fmtINR(p.amt)}</td>
             <td style="text-align:center;">${esc(p.mode)}</td>
-            <td>${esc(fmtDateDMY(p.date))}</td>
+            <td><button type="button" class="col-date-btn subtle" onclick="openDateEditModal({kind:'chit',id:'${c.id}',ym:'${p.ymStr}'})" title="Tap to edit date">${esc(fmtDateDMY(p.date))} <span class="col-date-ico">✎</span></button></td>
           </tr>`).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--slate-500);padding:10px;">No payments recorded yet</td></tr>`;
         histBox.innerHTML = `
           <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:4px;">
@@ -14008,11 +14219,15 @@
         const delClick = r.isMonthlyPrincipal
           ? `clearLoanMonthlyPrincipal('${entity.id}', '${r.ym}')`
           : `${isMyLoan ? 'deleteMyLoanReturn' : 'deleteLoanReturn'}('${entity.id}', '${r.id}')`;
+        const editDateAction = r.isMonthlyPrincipal
+          ? `openDateEditModal({kind:'${isMyLoan ? 'myloan' : 'loan'}',id:'${entity.id}',ym:'${r.ym}'})`
+          : `openDateEditModal({kind:'${isMyLoan ? 'myloan_return' : 'loan_return'}',id:'${entity.id}',rId:'${r.id}'})`;
         events.push({
           kind: 'principal',
           kindOrder: 0,
           sortDate: String(r.sortDate || toISODateSafe(r.date, ymKey())),
           dateDisplay: fmtDateDMY(r.date),
+          editDateAction,
           badgeLabel: isMyLoan ? 'Prin Paid' : 'Principal',
           detailTxt,
           amount: amt,
@@ -14030,11 +14245,13 @@
         const sortDate = toISODateSafe(v.date, ym);
         const dateDisplay = v.date ? fmtDateDMY(v.date) : fmtYmLabel(ym);
         const delClick = `clearMonthlyInterestLedgerEntry('${entity.id}', '${ym}', ${isMyLoan ? 'true' : 'false'})`;
+        const editDateAction = `openDateEditModal({kind:'${isMyLoan ? 'myloan' : 'loan'}',id:'${entity.id}',ym:'${ym}'})`;
         events.push({
           kind: 'interest',
           kindOrder: 1,
           sortDate,
           dateDisplay,
+          editDateAction,
           badgeLabel: 'Interest',
           detailTxt: `${fmtYmLabel(ym)} · ${modeTxt}`,
           amount: intAmt,
@@ -14060,7 +14277,7 @@
         const amtPrefix = isPrin ? '+' : '';
         return `
           <tr class="${isPrin ? '' : 'mint-row'}">
-            <td>${esc(ev.dateDisplay || '—')}</td>
+            <td><button type="button" class="col-date-btn subtle" onclick="${ev.editDateAction}" title="Tap to edit date">${esc(ev.dateDisplay || '—')} <span class="col-date-ico">✎</span></button></td>
             <td>
               <span class="ledger-type-pill ${isPrin ? 'prin' : 'intr'}">${esc(ev.badgeLabel)}</span>
               <div style="font-size:10px;color:var(--slate-600);font-weight:700;white-space:normal;line-height:1.2;">${esc(ev.detailTxt)}</div>
@@ -14075,7 +14292,7 @@
 
       const openingRow = `
         <tr class="opening-loan-row">
-          <td>${esc(fmtDateDMY(loanDate)) || '—'}</td>
+          <td><button type="button" class="col-date-btn subtle" onclick="openDateEditModal({kind:'${isMyLoan ? 'myloan_given' : 'loan_given'}',id:'${entity.id}'})" title="Tap to edit date">${esc(fmtDateDMY(loanDate)) || '—'} <span class="col-date-ico">✎</span></button></td>
           <td>
             <span class="ledger-type-pill open">${isMyLoan ? 'Loan Taken' : 'Loan Given'}</span>
             <div style="font-size:10px;color:#92400E;font-weight:700;">Opening Principal</div>
@@ -14206,7 +14423,7 @@
           <span>Original: <strong>${fmtINR(l.principal)}</strong></span>
           <span>Balance: <strong style="color:#1D4ED8;">${fmtINR(bal)}</strong></span>
           <span>Rate: <strong>${l.rate}%</strong> (${fmtINR(mInt)}/m)</span>
-          <span>Given Date: <strong>${esc(fmtDateDMY(l.loanDate)) || '—'}</strong></span>
+          <span>Given Date: <button type="button" class="col-date-btn subtle" onclick="openDateEditModal({kind:'loan_given',id:'${l.id}'})" title="Tap to edit date">${esc(fmtDateDMY(l.loanDate)) || '—'} <span class="col-date-ico">✎</span></button></span>
         </div>
         <div class="loan-return-card">
           <div class="loan-return-card-title">Part Principal Return (பகுதி அசல் வரவு)</div>
@@ -14376,7 +14593,7 @@
           <span>Borrowed: <strong>${fmtINR(ml.principal)}</strong></span>
           <span>Balance: <strong style="color:var(--bronze-dark);">${fmtINR(bal)}</strong></span>
           <span>Rate: <strong>${ml.rate}%</strong> (${fmtINR(mInt)}/m)</span>
-          <span>Taken Date: <strong>${esc(fmtDateDMY(ml.loanDate)) || '—'}</strong></span>
+          <span>Taken Date: <button type="button" class="col-date-btn subtle" onclick="openDateEditModal({kind:'myloan_given',id:'${ml.id}'})" title="Tap to edit date">${esc(fmtDateDMY(ml.loanDate)) || '—'} <span class="col-date-ico">✎</span></button></span>
           ${ml.notes ? `<span style="width:100%;color:var(--slate-600);font-size:11px;">Notes: ${esc(ml.notes)}</span>` : ''}
         </div>
         <div class="loan-return-card">
