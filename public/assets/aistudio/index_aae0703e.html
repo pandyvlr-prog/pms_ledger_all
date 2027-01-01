@@ -7925,8 +7925,10 @@
       }
     };
 
-    let curMonth = 11; // DEC
-    let curYear = 2026;
+    const _initNow = new Date();
+    let curMonth = _initNow.getMonth(); // Current device month (0-11)
+    let curYear = _initNow.getFullYear(); // Current device year
+    let _lastAutoMonthKey = `${curYear}-${String(curMonth).padStart(2, '0')}`;
     let lang = 'en';
     let colFilter = 'all';
     let colGroupFilter = 'ALL';
@@ -8343,13 +8345,41 @@
       return Math.max(0, bal);
     }
 
+    function getYearSelectOptions(selectedY) {
+      const nowY = new Date().getFullYear();
+      const targetY = Number(selectedY) || nowY;
+      const minY = Math.min(2024, nowY - 2, targetY);
+      const maxY = Math.max(nowY + 3, targetY + 1);
+      let opts = '';
+      for (let y = minY; y <= maxY; y++) {
+        opts += `<option value="${y}" ${y === targetY ? 'selected' : ''}>${y}</option>`;
+      }
+      return opts;
+    }
+
     function populateMonthSelects() {
       const mIds = ['homeSelMonth','colSelMonth','loanSelMonth','myLoanSelMonth','gtSelMonth','repSelMonth','resSelMonth'];
       const yIds = ['homeSelYear','colSelYear','loanSelYear','myLoanSelYear','gtSelYear','repSelYear','resSelYear'];
       const mOpts = MONTHS.map((m, i) => `<option value="${i}" ${i === curMonth ? 'selected' : ''}>${m}</option>`).join('');
-      const yOpts = [2024, 2025, 2026, 2027, 2028].map(y => `<option value="${y}" ${y === curYear ? 'selected' : ''}>${y}</option>`).join('');
+      const yOpts = getYearSelectOptions(curYear);
       mIds.forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = mOpts; });
       yIds.forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = yOpts; });
+    }
+
+    function syncCurrentMonthIfRolledOver() {
+      const now = new Date();
+      const realKey = `${now.getFullYear()}-${String(now.getMonth()).padStart(2, '0')}`;
+      if (realKey !== _lastAutoMonthKey) {
+        const curKey = `${curYear}-${String(curMonth).padStart(2, '0')}`;
+        const wasOnPrevRealMonth = curKey === _lastAutoMonthKey;
+        _lastAutoMonthKey = realKey;
+        if (wasOnPrevRealMonth) {
+          curMonth = now.getMonth();
+          curYear = now.getFullYear();
+          populateMonthSelects();
+          renderAll();
+        }
+      }
     }
 
     function onMonthYearChange(src) {
@@ -9378,7 +9408,7 @@
       document.getElementById('remCustomerName').value = name;
       document.getElementById('remModalTitle').textContent = `⏰ Reminder — ${name}`;
       document.getElementById('remTargetMonth').innerHTML = MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
-      document.getElementById('remTargetYear').innerHTML = [2025, 2026, 2027, 2028, 2029].map(y => `<option value="${y}">${y}</option>`).join('');
+      document.getElementById('remTargetYear').innerHTML = getYearSelectOptions(curYear);
       document.getElementById('remTargetMonth').value = curMonth;
       document.getElementById('remTargetYear').value = curYear;
       document.getElementById('remChitNote').value = '';
@@ -13945,7 +13975,7 @@
     function openChitModal(id = '', preset = null) {
       populateTownDeptDatalists();
       document.getElementById('chitStartMonth').innerHTML = MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
-      document.getElementById('chitStartYear').innerHTML = [2024, 2025, 2026, 2027, 2028].map(y => `<option value="${y}">${y}</option>`).join('');
+      document.getElementById('chitStartYear').innerHTML = getYearSelectOptions(curYear);
       document.getElementById('chitEditId').value = id;
       const delBtn = document.getElementById('chitDelBtn');
       const histBox = document.getElementById('chitHistoryBox');
@@ -17332,6 +17362,10 @@
       giftManagerConnected = false;
       renderConnectionPills();
       updateSyncSettingsStatus();
+    });
+    window.addEventListener('focus', syncCurrentMonthIfRolledOver);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') syncCurrentMonthIfRolledOver();
     });
     if (state.settings && state.settings.pin && state.settings.pin.length === 4) {
       document.getElementById('pinOverlay').classList.add('open');
