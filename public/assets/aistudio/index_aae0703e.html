@@ -18656,6 +18656,28 @@
       return [h0,h1,h2,h3,h4,h5,h6,h7].map(x => x.toString(16).padStart(8,'0')).join('');
     }
 
+    // Recursively strip undefined properties & sanitize non-finite numbers so Firestore never rejects writes
+    function _pmsSanitizeFirestoreValue(val) {
+      if (val === undefined) return null;
+      if (val === null) return null;
+      const t = typeof val;
+      if (t === 'number') return Number.isFinite(val) ? val : 0;
+      if (t === 'string' || t === 'boolean') return val;
+      if (Array.isArray(val)) return val.map(item => _pmsSanitizeFirestoreValue(item));
+      if (t === 'object') {
+        // Preserve Firestore Timestamp / FieldValue instances as-is
+        const proto = Object.getPrototypeOf(val);
+        if (proto && proto !== Object.prototype) return val;
+        const out = {};
+        Object.keys(val).forEach(k => {
+          const v = val[k];
+          if (v !== undefined) out[k] = _pmsSanitizeFirestoreValue(v);
+        });
+        return out;
+      }
+      return String(val);
+    }
+
     function pmsSchemeId(dur, val) {
       return `${Number(dur) === 20 ? '20m' : '12m'}_${Number(val) || 0}`;
     }
@@ -19115,14 +19137,16 @@
       const cardRef = ready.db.collection('customer_cards').doc(payload.customerId);
       const localMeta = getPmsLinkMetaMap()[payload.name] || {};
 
-      const masterDoc = {
+      const safeChits = _pmsSanitizeFirestoreValue(payload.chits || []);
+      const masterDoc = _pmsSanitizeFirestoreValue({
         customerId: payload.customerId,
+        customerName: payload.name,
         name: payload.name,
-        phone: payload.phone,
-        giftMartUrl: payload.giftMartUrl,
-        chits: payload.chits,
-        updatedAt: fv.serverTimestamp()
-      };
+        phone: payload.phone || '',
+        giftMartUrl: payload.giftMartUrl || null,
+        chits: safeChits
+      });
+      masterDoc.updatedAt = fv.serverTimestamp();
       if (opts.linkToken !== undefined) {
         masterDoc.linkToken = opts.linkToken;
         masterDoc.linkExpiresAt = opts.linkExpiresAtMs ? tsNow.fromMillis(opts.linkExpiresAtMs) : null;
@@ -19138,15 +19162,16 @@
       const batch = ready.db.batch();
       batch.set(cardRef, masterDoc, { merge: true });
 
-      const publicCardSnapshot = {
+      const publicCardSnapshot = _pmsSanitizeFirestoreValue({
         customerId: payload.customerId,
+        customerName: payload.name,
         name: payload.name,
-        phone: payload.phone,
+        phone: payload.phone || '',
         giftMartUrl: payload.giftMartUrl || null,
-        chits: payload.chits,
-        cards: payload.chits,
-        updatedAt: tsNow.fromMillis(Date.now())
-      };
+        chits: safeChits,
+        cards: safeChits
+      });
+      publicCardSnapshot.updatedAt = tsNow.fromMillis(Date.now());
 
       const activeLinkToken = opts.linkToken !== undefined ? opts.linkToken : (localMeta.linkToken || '');
       const activeLinkExp = opts.linkExpiresAtMs !== undefined ? opts.linkExpiresAtMs : (Number(localMeta.linkExpiresAtMs) || 0);
@@ -19159,20 +19184,22 @@
       }
       if (activeLinkToken && activeLinkExp > Date.now()) {
         const expTs = tsNow.fromMillis(activeLinkExp);
-        batch.set(ready.db.collection('card_links').doc(activeLinkToken), {
+        const linkDoc = _pmsSanitizeFirestoreValue({
           active: true,
           revoked: false,
           customerId: payload.customerId,
+          customerName: payload.name,
           name: payload.name,
-          phone: payload.phone,
+          phone: payload.phone || '',
           giftMartUrl: payload.giftMartUrl || null,
           linkToken: activeLinkToken,
-          linkExpiresAt: expTs,
-          expiresAt: expTs,
-          cardData: publicCardSnapshot,
-          createdAt: opts.isNewLink ? fv.serverTimestamp() : (localMeta.linkCreatedAtMs ? tsNow.fromMillis(localMeta.linkCreatedAtMs) : fv.serverTimestamp()),
-          updatedAt: fv.serverTimestamp()
-        }, { merge: true });
+          cardData: publicCardSnapshot
+        });
+        linkDoc.linkExpiresAt = expTs;
+        linkDoc.expiresAt = expTs;
+        linkDoc.createdAt = opts.isNewLink ? fv.serverTimestamp() : (localMeta.linkCreatedAtMs ? tsNow.fromMillis(localMeta.linkCreatedAtMs) : fv.serverTimestamp());
+        linkDoc.updatedAt = fv.serverTimestamp();
+        batch.set(ready.db.collection('card_links').doc(activeLinkToken), linkDoc, { merge: true });
       }
 
       const activeDevToken = opts.activeDeviceToken !== undefined ? opts.activeDeviceToken : (localMeta.activeDeviceToken || null);
@@ -19185,18 +19212,20 @@
         }, { merge: true });
       }
       if (activeDevToken) {
-        batch.set(ready.db.collection('device_links').doc(activeDevToken), {
+        const devDoc = _pmsSanitizeFirestoreValue({
           active: true,
           revoked: false,
           customerId: payload.customerId,
+          customerName: payload.name,
           name: payload.name,
-          phone: payload.phone,
+          phone: payload.phone || '',
           giftMartUrl: payload.giftMartUrl || null,
-          chits: payload.chits,
-          cards: payload.chits,
-          cardData: publicCardSnapshot,
-          updatedAt: fv.serverTimestamp()
-        }, { merge: true });
+          chits: safeChits,
+          cards: safeChits,
+          cardData: publicCardSnapshot
+        });
+        devDoc.updatedAt = fv.serverTimestamp();
+        batch.set(ready.db.collection('device_links').doc(activeDevToken), devDoc, { merge: true });
       }
 
       await batch.commit();
@@ -19514,60 +19543,88 @@
               }
 
               const payload = buildPmsCustomerCardPayload(custName);
-              const custId = (payload && payload.customerId) || linkData.customerId || getOrCreatePmsCustomerId(custName);
-              const custPhone = (payload && payload.phone) || normalizeMobile10(linkData.phone) || reqPhone;
+              const custId = String((payload && payload.customerId) || linkData.customerId || getOrCreatePmsCustomerId(custName));
+              const custPhone = String((payload && payload.phone) || normalizeMobile10(linkData.phone) || reqPhone);
               const custGiftUrl = (payload && payload.giftMartUrl) || linkData.giftMartUrl || null;
-              const custChits = (payload && Array.isArray(payload.chits))
+              const rawChits = (payload && Array.isArray(payload.chits))
                 ? payload.chits
                 : ((linkData.cardData && Array.isArray(linkData.cardData.chits)) ? linkData.cardData.chits : []);
+              const custChits = _pmsSanitizeFirestoreValue(rawChits);
 
               const otpCode = pmsRandomOtp6();
               const otpExpiresAtMs = Date.now() + 5 * 60 * 1000; // 5-minute validity
-              const derivedToken = await pmsSha256Hex(`${linkToken}:${otpCode}`);
+              const derivedToken = String(await pmsSha256Hex(`${linkToken}:${otpCode}`)).toLowerCase();
+              if (!/^[0-9a-f]{64}$/.test(derivedToken)) {
+                throw new Error('Invalid derived SHA-256 token format (expected 64 lowercase hex chars)');
+              }
 
-              const publicCardSnapshot = {
+              const sanitizedCardData = _pmsSanitizeFirestoreValue({
                 customerId: custId,
+                customerName: custName,
                 name: custName,
                 phone: custPhone,
                 giftMartUrl: custGiftUrl,
                 chits: custChits,
-                cards: custChits,
-                updatedAt: tsNow.fromMillis(Date.now())
-              };
+                cards: custChits
+              });
+              sanitizedCardData.updatedAt = tsNow.fromMillis(Date.now());
 
-              const batch = _pmsFbDb.batch();
-              // Write derived device passbook doc (revoked: false, active: true)
-              batch.set(_pmsFbDb.collection('device_links').doc(derivedToken), {
+              const deviceLinkPayload = _pmsSanitizeFirestoreValue({
                 active: true,
                 revoked: false,
+                linkToken,
                 customerId: custId,
+                customerName: custName,
                 name: custName,
                 phone: custPhone,
                 giftMartUrl: custGiftUrl,
                 chits: custChits,
                 cards: custChits,
-                cardData: publicCardSnapshot,
-                linkToken,
-                pairedAt: fv.serverTimestamp(),
-                updatedAt: fv.serverTimestamp()
-              }, { merge: true });
+                cardData: sanitizedCardData
+              });
+              deviceLinkPayload.createdAt = fv.serverTimestamp();
+              deviceLinkPayload.pairedAt = fv.serverTimestamp();
+              deviceLinkPayload.updatedAt = fv.serverTimestamp();
 
-              // Write Admin-only OTP state on customer_cards/{customerId}
-              batch.set(_pmsFbDb.collection('customer_cards').doc(custId), {
+              // 1. Explicitly await device_links/{derivedToken} write FIRST so OTP is never shown unactivated
+              try {
+                await _pmsFbDb.collection('device_links').doc(derivedToken).set(deviceLinkPayload, { merge: true });
+                console.info('[PMS Ledger] device_links written OK:', derivedToken.slice(0, 12) + '… (len=' + derivedToken.length + ')', 'customer:', custName);
+              } catch (devErr) {
+                console.error('[PMS Ledger] device_links write failed:', devErr);
+                const errLabel = (devErr && (devErr.code || devErr.message)) || 'unknown error';
+                showToast(`device_links write failed: ${errLabel}`);
+                try {
+                  await doc.ref.set({
+                    status: 'device_link_failed',
+                    errorCode: String(errLabel).slice(0, 80),
+                    processedAt: fv.serverTimestamp()
+                  }, { merge: true });
+                } catch (e2) {
+                  console.error('[PMS Ledger] Could not update otp_request failure status:', e2);
+                }
+                continue;
+              }
+
+              // 2. Now commit Admin-only OTP state on customer_cards & mark otp_requests issued
+              const batch = _pmsFbDb.batch();
+              const cardOtpDoc = _pmsSanitizeFirestoreValue({
                 customerId: custId,
+                customerName: custName,
                 name: custName,
                 phone: custPhone,
                 giftMartUrl: custGiftUrl,
                 chits: custChits,
                 otpCode,
-                otpExpiresAt: tsNow.fromMillis(otpExpiresAtMs),
                 otpStatus: 'pending',
                 activeDeviceToken: derivedToken,
-                lastOtpLinkToken: linkToken,
-                updatedAt: fv.serverTimestamp()
-              }, { merge: true });
+                lastOtpLinkToken: linkToken
+              });
+              cardOtpDoc.otpExpiresAt = tsNow.fromMillis(otpExpiresAtMs);
+              cardOtpDoc.updatedAt = fv.serverTimestamp();
+              batch.set(_pmsFbDb.collection('customer_cards').doc(custId), cardOtpDoc, { merge: true });
 
-              // Mark trigger doc processed (never store plaintext otpCode or derivedToken here)
+              // Never store plaintext otpCode or derivedToken on otp_requests
               batch.set(doc.ref, {
                 status: 'issued',
                 issuedAt: fv.serverTimestamp(),
@@ -19589,16 +19646,16 @@
               renderCustomers();
               refreshCustomerDetailIfOpen();
               showToast(`Verify code ready for ${custName}: ${otpCode}`);
-              console.info('[PMS Card] OTP issued & device_links created for', custName, 'derivedToken:', derivedToken.slice(0, 8) + '…');
+              console.info('[PMS Ledger] OTP issued & device_links activated for', custName);
             } catch (e) {
-              console.error('[PMS Card] Failed processing otp_request:', linkToken, e && e.code, e && e.message, e);
-              showToast(`OTP processing error: ${(e && e.code) || 'check console'}`);
+              console.error('[PMS Ledger] Failed processing otp_request:', linkToken, e && e.code, e && e.message, e);
+              showToast(`OTP processing error: ${(e && (e.code || e.message)) || 'check console'}`);
             } finally {
               _pmsHandlingOtpReqIds.delete(linkToken);
             }
           }
         }, err => {
-          console.error('[PMS Card] otp_requests listener error:', err && err.code, err && err.message, err);
+          console.error('[PMS Ledger] otp_requests listener error:', err && err.code, err && err.message, err);
           if (err && (err.code === 'permission-denied' || err.code === 'failed-precondition')) {
             showToast(`OTP request listener error: ${err.code}`);
           }
