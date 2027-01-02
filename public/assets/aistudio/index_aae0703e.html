@@ -5800,6 +5800,262 @@
       .st-screen-only, .no-print { display: none !important; }
       .st-print-only { display: block !important; background: #FFFFFF !important; color: #0F172A !important; }
     }
+
+    /* PMS CARD CLOUD SYNC & PAIRING (LIGHT RULED-LEDGER THEME) */
+    .pms-sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      margin: -2px 0 8px;
+      background: #FFFDF8;
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--slate-700);
+    }
+    .pms-cloud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .pms-cloud-pill.synced { background: #ECFDF5; border-color: #86EFAC; color: #166534; }
+    .pms-cloud-pill.pending { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+    .pms-cloud-pill.error { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; }
+    .pms-cloud-pill.offline { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
+    .pms-home-otp-strip {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .pms-home-otp-strip.active { display: flex; }
+    .pms-otp-alert-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      background: #FFFBEB;
+      border: 1.5px solid #D97706;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.12);
+    }
+    .pms-otp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      margin-left: 4px;
+      border-radius: 6px;
+      background: #FEF3C7;
+      border: 1.2px solid #D97706;
+      color: #0F172A;
+      font-size: 11px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.4px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .pms-otp-code-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #0F172A;
+    }
+    .pms-otp-timer {
+      font-size: 10px;
+      font-weight: 800;
+      color: #B45309;
+      background: #FFFFFF;
+      border: 1px solid #F59E0B;
+      border-radius: 4px;
+      padding: 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pms-card-box {
+      background: #FFFFFF;
+      border: 1.5px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pms-card-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pms-card-status-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #CBD5E1;
+      font-variant-numeric: tabular-nums;
+    }
+    .pms-card-status-tag.paired { background: #ECFDF5; color: #166534; border-color: #86EFAC; }
+    .pms-card-status-tag.link { background: #EFF6FF; color: #1D4ED8; border-color: #93C5FD; }
+    .pms-card-status-tag.otp { background: #FEF3C7; color: #92400E; border-color: #F59E0B; }
+    .pms-pair-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pms-pair-btn {
+      flex: 1 1 130px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid #1D4ED8;
+      background: #1D4ED8;
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pms-pair-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .pms-gift-share-btn {
+      flex: 1 1 120px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid #16A34A;
+      background: #ECFDF5;
+      color: #166534;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pms-reset-btn {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid #FCA5A5;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pms-reset-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .pms-cloud-section {
+      background: #FFFDF8;
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pms-cloud-sec-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pms-cloud-prog-track {
+      width: 100%;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: none;
+    }
+    .pms-cloud-prog-track.active { display: block; }
+    .pms-cloud-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: #1D4ED8;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .pms-scheme-ed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: #FFFFFF;
+    }
+    .pms-scheme-ed-table th {
+      position: sticky;
+      top: 0;
+      background: #1D4ED8;
+      color: #FFFFFF;
+      padding: 7px 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-align: left;
+      z-index: 2;
+    }
+    .pms-scheme-ed-table td {
+      padding: 5px 6px;
+      border-bottom: 1px solid #E2E8F0;
+      border-right: 1px solid #F1F5F9;
+      vertical-align: middle;
+    }
+    .pms-scheme-ed-table input {
+      width: 100%;
+      height: 32px;
+      padding: 0 7px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0F172A;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      background: #FFFDF8;
+    }
+    .pms-scheme-ed-table input:focus {
+      outline: none;
+      border-color: #1D4ED8;
+      background: #FFFFFF;
+    }
+    .pms-end-date-box {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pms-end-date-box.show { display: flex; }
   </style>
 </head>
 <body>
@@ -5866,6 +6122,12 @@
           </div>
           <button class="month-nav-btn" onclick="changeMonth(1)">›</button>
         </div>
+
+        <div class="pms-sync-bar no-print" id="homeCloudSyncBar" style="display:none;">
+          <span style="font-size:10.5px;color:#475569;">PMS Card Cloud</span>
+          <button type="button" class="pms-cloud-pill offline" id="homeCloudSyncPill" onclick="openPmsCardCloudSettings()">● Offline</button>
+        </div>
+        <div class="pms-home-otp-strip no-print" id="homePmsCardOtpStrip"></div>
 
         <section class="hero-card">
           <div class="hero-top-row">
@@ -6719,8 +6981,8 @@
         <div class="chit-form-sec">
           <div class="chit-form-sec-title"><span>2. Chit Scheme</span><span style="font-size:9.5px;color:var(--slate-500);">சீட்டு விவரம்</span></div>
           <div class="form-grid-2">
-            <div class="field"><label>Start Group Month</label><select id="chitStartMonth"></select></div>
-            <div class="field"><label>Start Group Year</label><select id="chitStartYear"></select></div>
+            <div class="field"><label>Start Group Month</label><select id="chitStartMonth" onchange="onChitStartChange()"></select></div>
+            <div class="field"><label>Start Group Year</label><select id="chitStartYear" onchange="onChitStartChange()"></select></div>
           </div>
           <div class="form-grid-2">
             <div class="field">
@@ -6733,6 +6995,16 @@
             <div class="field">
               <label>Scheme Value</label>
               <select id="chitVal" onchange="updateChitFormPreview()"></select>
+            </div>
+          </div>
+          <div class="pms-end-date-box" id="chitEndDateWrap">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <strong style="font-size:11px;color:#1E3A8A;">20-Month End Date (for PMS Card)</strong>
+              <button type="button" class="btn-sm btn-outline" style="height:24px;padding:0 8px;font-size:10px;background:#FFFFFF;" onclick="autoFillChitEndDate()">Auto-Calc</button>
+            </div>
+            <div class="form-grid-2">
+              <div class="field"><label>End Month</label><select id="chitEndMonth" onchange="updateChitFormPreview()"></select></div>
+              <div class="field"><label>End Year</label><select id="chitEndYear" onchange="updateChitFormPreview()"></select></div>
             </div>
           </div>
           <div class="info-box" id="chitPreviewBox" style="background:var(--primary-light);border-color:var(--primary-border);margin-top:2px;"></div>
@@ -7074,6 +7346,15 @@
             <span class="settings-menu-chev">›</span>
           </button>
 
+          <button type="button" class="settings-menu-row" onclick="openSettingsSection('pmscard')">
+            <span class="settings-menu-ico" style="background:#EFF6FF;color:#1D4ED8;">💳</span>
+            <span class="settings-menu-info">
+              <span class="settings-menu-title">PMS Card Cloud Sync (Firestore)</span>
+              <span class="settings-menu-sub" id="setMenuSubPmsCard">Not configured • Separate Spark DB</span>
+            </span>
+            <span class="settings-menu-chev">›</span>
+          </button>
+
           <button type="button" class="settings-menu-row" onclick="openSettingsSection('reserves')">
             <span class="settings-menu-ico" style="background:#EFF6FF;color:#1D4ED8;">🛡️</span>
             <span class="settings-menu-info">
@@ -7263,14 +7544,100 @@
         <div id="setPanelBackup" class="settings-sub-panel">
           <div class="settings-card-box">
             <div style="font-size:12px;color:var(--slate-600);line-height:1.45;">
-              Save a complete backup of your customers, chits, loans, Gift Mart records, and reports before changing phones or resetting data.
+              Save a complete backup of your customers, chits, loans, Gift Mart records, and reports before changing phones, migrating to Cloud Sync, or resetting data.
             </div>
-            <button class="btn-sm btn-emerald" style="height:42px;width:100%;" onclick="exportJSON()">⬇️ Download JSON Backup</button>
+            <button class="btn-sm btn-emerald" style="height:42px;width:100%;" onclick="exportJSON()">⬇️ Export Backup (JSON)</button>
             <button class="btn-sm btn-primary" style="height:40px;width:100%;" onclick="exportCSV()">📊 Export CSV Summary</button>
             <label class="btn-sm btn-outline" style="height:42px;width:100%;cursor:pointer;background:#FFFFFF;">
               📂 Restore JSON Backup
               <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
             </label>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 4B: PMS CARD CLOUD SYNC (DEDICATED SPARK FREE FIRESTORE) -->
+        <div id="setPanelPmsCard" class="settings-sub-panel">
+          <div class="pms-cloud-section" style="border-color:#86EFAC;background:#ECFDF5;">
+            <div class="pms-cloud-sec-title" style="color:#166534;">
+              <span>1. Safety Backup First</span>
+              <span style="font-size:10px;font-weight:700;">Local data untouched</span>
+            </div>
+            <div style="font-size:11px;color:#166534;line-height:1.4;">
+              Always download a JSON copy before uploading. This sync NEVER touches or merges your existing PMS Gift Manager / Gift Mart database.
+            </div>
+            <button type="button" class="btn-sm btn-emerald" style="height:38px;width:100%;" onclick="exportJSON()">⬇️ Export Backup (JSON)</button>
+          </div>
+
+          <div class="pms-cloud-section">
+            <div class="pms-cloud-sec-title">
+              <span>2. Firebase Spark Web Config</span>
+              <span class="pms-cloud-pill offline" id="pmsCfgStatePill">Not Saved</span>
+            </div>
+            <div class="field">
+              <label>Paste Firebase Config (JSON or JS snippet)</label>
+              <textarea id="pmsFbConfigInput" rows="4" spellcheck="false" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' style="width:100%;padding:8px;border:1px solid #CBD5E1;border-radius:8px;font-size:11px;font-family:ui-monospace,monospace;background:#FFFFFF;color:#0F172A;resize:vertical;"></textarea>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-sm btn-primary" style="flex:1;height:36px;" onclick="savePmsFirebaseConfig()">Save Config</button>
+              <button type="button" class="btn-sm btn-outline" style="height:36px;padding:0 12px;" onclick="clearPmsFirebaseConfig()">Clear</button>
+            </div>
+            <div id="pmsFbConfigSummary" style="font-size:10.5px;color:var(--slate-600);font-weight:700;"></div>
+          </div>
+
+          <div class="pms-cloud-section">
+            <div class="pms-cloud-sec-title">
+              <span>3. Admin Email/Password Sign-In</span>
+              <span class="pms-cloud-pill offline" id="pmsAuthStatePill">Signed Out</span>
+            </div>
+            <div id="pmsAuthLoginForm" style="display:flex;flex-direction:column;gap:6px;">
+              <div class="field">
+                <label>Admin Email</label>
+                <input id="pmsAdminEmail" type="email" autocomplete="email" placeholder="admin@example.com" />
+              </div>
+              <div class="field">
+                <label>Password</label>
+                <input id="pmsAdminPass" type="password" autocomplete="current-password" placeholder="Enter Firebase Admin password" />
+              </div>
+              <button type="button" class="btn-sm btn-primary" id="pmsSignInBtn" style="height:38px;width:100%;" onclick="pmsAdminSignIn()">Sign In as Admin</button>
+            </div>
+            <div id="pmsAuthSignedInRow" style="display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:8px;background:#ECFDF5;border:1px solid #86EFAC;">
+              <div style="min-width:0;">
+                <div style="font-size:10px;font-weight:800;color:#166534;">AUTHENTICATED ADMIN</div>
+                <div id="pmsAuthEmailText" style="font-size:12px;font-weight:900;color:#0F172A;overflow:hidden;text-overflow:ellipsis;">—</div>
+              </div>
+              <button type="button" class="btn-sm btn-outline" style="height:32px;padding:0 10px;background:#FFFFFF;" onclick="pmsAdminSignOut()">Sign Out</button>
+            </div>
+            <div id="pmsAuthStatusMsg" style="font-size:10.5px;color:var(--slate-600);font-weight:600;"></div>
+          </div>
+
+          <div class="pms-cloud-section">
+            <div class="pms-cloud-sec-title">
+              <span>4. Public Schemes (12M &amp; 20M)</span>
+              <span style="font-size:10px;color:#1D4ED8;font-weight:800;">12 tiers</span>
+            </div>
+            <div style="font-size:11px;color:var(--slate-600);line-height:1.35;">
+              Pre-seeded from PMS Ledger built-in formulas (12M: ₹25K–₹5L, 20M: ₹1L–₹5L). Review or edit any month before uploading to Firestore.
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-sm btn-outline" style="flex:1;height:36px;background:#FFFFFF;border-color:#93C5FD;color:#1D4ED8;" onclick="openPmsSchemeEditor()">✏️ Review / Edit Tables</button>
+              <button type="button" class="btn-sm btn-primary" id="pmsUploadSchemesBtn" style="flex:1;height:36px;" onclick="uploadAllPublicSchemes()">☁️ Upload Schemes</button>
+            </div>
+          </div>
+
+          <div class="pms-cloud-section">
+            <div class="pms-cloud-sec-title">
+              <span>5. Sync &amp; Dual-Save Queue</span>
+              <span class="pms-cloud-pill offline" id="pmsQueueStatePill">Queue: 0</span>
+            </div>
+            <div id="pmsSyncStatsText" style="font-size:11px;color:var(--slate-700);font-weight:700;">
+              Dual-Save saves to localStorage first, then auto-queues Firestore updates when offline or signed out.
+            </div>
+            <div class="pms-cloud-prog-track" id="pmsBatchProgTrack">
+              <div class="pms-cloud-prog-fill" id="pmsBatchProgFill"></div>
+            </div>
+            <div id="pmsBatchProgText" style="font-size:10.5px;font-weight:800;color:#1D4ED8;display:none;"></div>
+            <button type="button" class="btn-sm btn-primary" id="pmsSyncAllLocalBtn" style="height:40px;width:100%;" onclick="syncAllLocalDataToCloud()">☁️ Sync All Local Data to Cloud</button>
+            <button type="button" class="btn-sm btn-outline" id="pmsFlushQueueBtn" style="height:34px;width:100%;background:#FFFFFF;" onclick="flushPmsSyncQueue({ manual: true })">↻ Retry Queued Updates</button>
           </div>
         </div>
 
@@ -7714,6 +8081,41 @@
       <div class="pms-dialog-actions">
         <button type="button" class="pms-dialog-cancel" onclick="closePmsActionConfirm()">Cancel</button>
         <button type="button" class="pms-dialog-danger-btn" id="pmsActionConfirmBtn" onclick="executePmsActionConfirm()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PMS CARD PUBLIC SCHEME TABLE EDITOR (12M & 20M) -->
+  <div class="modal-backdrop" id="pmsSchemeEditorModal" onclick="if(event.target===this)closeModal('pmsSchemeEditorModal')">
+    <div class="modal-sheet" style="max-height:90vh;">
+      <div class="modal-head">
+        <h3>📋 Scheme Payout Tables (public_schemes)</h3>
+        <button class="modal-close" onclick="closeModal('pmsSchemeEditorModal')">✕</button>
+      </div>
+      <div class="modal-body" style="gap:8px;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <select id="pmsSchemeEdSelect" onchange="renderPmsSchemeEditorTable()" style="flex:1;height:38px;border:1px solid #CBD5E1;border-radius:8px;padding:0 10px;font-weight:800;background:#FFFFFF;color:#0F172A;"></select>
+          <button type="button" class="btn-sm btn-outline" style="height:38px;padding:0 10px;background:#FFFFFF;" onclick="resetCurrentSchemeDraft()">↺ Reset</button>
+        </div>
+        <div style="font-size:10.5px;color:var(--slate-600);font-weight:600;">
+          Amounts in ₹ (en-IN). Changes apply to the Firestore <strong>public_schemes</strong> document when uploaded; local ledger formulas stay safe.
+        </div>
+        <div class="blue-ruled-wrap" style="max-height:360px;overflow-y:auto;">
+          <table class="pms-scheme-ed-table">
+            <thead>
+              <tr>
+                <th style="width:58px;text-align:center;">MONTH</th>
+                <th style="text-align:right;">SUB AMOUNT (₹)</th>
+                <th style="text-align:right;">PAYOUT AMOUNT (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="pmsSchemeEdBody"></tbody>
+          </table>
+        </div>
+        <div class="form-grid-2">
+          <button type="button" class="btn-sm btn-outline" style="height:40px;background:#FFFFFF;" onclick="saveCurrentSchemeDraft()">Save Draft</button>
+          <button type="button" class="btn-sm btn-primary" style="height:40px;" onclick="uploadAllPublicSchemes(true)">☁️ Upload All 12</button>
+        </div>
       </div>
     </div>
   </div>
@@ -8723,6 +9125,7 @@
     }
 
     function renderHome() {
+      if (typeof renderPmsCardHomeIndicators === 'function') renderPmsCardHomeIndicators();
       const ym = ymKey();
       let cash = 0, gpay = 0, chitCol = 0, chitExp = 0, chitPendCnt = 0, chitPendAmt = 0, activeChitCnt = 0;
 
@@ -9386,8 +9789,11 @@
           <tr class="clickable-row" onclick="openCustomerDetailModal(${jsName})">
             <td class="sticky-col-1" style="font-weight:800;color:var(--slate-600);">${idx + 1}</td>
             <td class="sticky-col-2">
-              <button type="button" class="cust-name-btn" onclick="event.stopPropagation();openCustomerDetailModal(${jsName})">${esc(p.name)}</button>
-              <div class="cell-sub">${esc(miniCount)}</div>
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:3px;">
+                <button type="button" class="cust-name-btn" onclick="event.stopPropagation();openCustomerDetailModal(${jsName})">${esc(p.name)}</button>
+                ${typeof getPmsOtpBadgeHtml === 'function' ? getPmsOtpBadgeHtml(p.name) : ''}
+              </div>
+              <div class="cell-sub">${esc(miniCount)}${typeof getPmsPairMiniTagHtml === 'function' ? getPmsPairMiniTagHtml(p.name) : ''}</div>
             </td>
             <td style="font-size:11px;font-weight:700;color:var(--slate-700);">${esc(tdText)}</td>
             <td style="font-size:11.5px;font-weight:700;">${cleanPhone ? esc(cleanPhone) : '<span style="color:var(--slate-400);">—</span>'}</td>
@@ -9771,6 +10177,8 @@
             ${waHref ? `<a class="cust-prof-btn" href="${waHref}" target="_blank" rel="noopener">💬 WhatsApp</a>` : ''}
           </div>
         </div>
+
+        ${typeof renderPmsCardCustomerPanelHtml === 'function' ? renderPmsCardCustomerPanelHtml(prof, giftMatch) : ''}
 
         <div class="cust-sec-block">
           <div class="sec-caps-title"><span>Current / Active Schemes</span><span>${prof.activeSchemes.length} · Tap row to edit</span></div>
@@ -13659,7 +14067,10 @@
       if (checked) playPaymentReceivedSound();
       saveState(); renderAll();
       const chit = state.chits.find(x => x.id === id);
-      if (chit) autoSyncCustomerGiftInBackground(chit.name, chit.id);
+      if (chit) {
+        autoSyncCustomerGiftInBackground(chit.name, chit.id);
+        if (typeof queuePmsCardSyncByName === 'function') queuePmsCardSyncByName(chit.name, 'payment');
+      }
     }
 
     function toggleChitMode(id) {
@@ -13667,6 +14078,8 @@
       const cur = state.chitPayments[k] || { paid: false, mode: 'Cash', date: '' };
       state.chitPayments[k] = { ...cur, mode: cur.mode === 'Cash' ? 'GPay' : 'Cash' };
       saveState(); renderAll();
+      const chit = state.chits.find(x => x.id === id);
+      if (chit && typeof queuePmsCardSyncByName === 'function') queuePmsCardSyncByName(chit.name, 'payment_mode');
     }
 
     function toISODateValue(raw) {
@@ -13888,6 +14301,8 @@
       saveState();
       closeModal('chitDateModal');
       renderAll();
+      if (ctx.kind === 'chit' && typeof queuePmsCardSyncByChitId === 'function') queuePmsCardSyncByChitId(ctx.id, 'payment_date');
+      if (ctx.kind === 'gt' && typeof queuePmsCardSyncByGtId === 'function') queuePmsCardSyncByGtId(ctx.id, 'gt_date');
 
       // Seamlessly refresh whichever detail modal is currently open underneath
       if ((ctx.kind === 'loan' || ctx.kind === 'loan_return' || ctx.kind === 'loan_given') &&
@@ -13922,16 +14337,25 @@
       const dur = Number(document.getElementById('chitDur').value);
       const curVal = Number(document.getElementById('chitVal').value);
       populateChitValOptions(dur, curVal);
+      if (typeof syncChitEndDateVisibility === 'function') syncChitEndDateVisibility(true);
       updateChitFormPreview();
     }
 
     function updateChitFormPreview() {
       const dur = Number(document.getElementById('chitDur').value);
       const val = Number(document.getElementById('chitVal').value);
+      const sm = Number(document.getElementById('chitStartMonth')?.value || 0);
+      const sy = Number(document.getElementById('chitStartYear')?.value || curYear);
+      const endCalc = typeof computeChitEndMonthYear === 'function' ? computeChitEndMonthYear(sm, sy, dur) : { endMonthIndex: (sm + dur - 1) % 12, endYear: sy + Math.floor((sm + dur - 1) / 12) };
+      const emEl = document.getElementById('chitEndMonth');
+      const eyEl = document.getElementById('chitEndYear');
+      const em = (dur === 20 && emEl && emEl.value !== '') ? Number(emEl.value) : endCalc.endMonthIndex;
+      const ey = (dur === 20 && eyEl && eyEl.value !== '') ? Number(eyEl.value) : endCalc.endYear;
       const m1Amt = getChitInstallment(dur, val, 1);
       const mLastAmt = getChitInstallment(dur, val, dur);
       const pts = (CHIT_CHARTS[dur] && CHIT_CHARTS[dur][val] && CHIT_CHARTS[dur][val].pts) || GIFT_POINTS[val] || 125;
       document.getElementById('chitPreviewBox').innerHTML = `
+        <div>Period: <strong>${MONTHS[sm]} ${sy} → ${MONTHS[em]} ${ey}</strong> (${dur}M)</div>
         <div>Month-1 Installment: <strong style="color:var(--primary);">${fmtINR(m1Amt)}</strong> | Month-${dur}: <strong>${fmtINR(mLastAmt)}</strong></div>
         <div>Gift Mart Points: <strong style="color:var(--emerald);">${pts.toLocaleString('en-IN')} pts</strong></div>`;
     }
@@ -13976,6 +14400,10 @@
       populateTownDeptDatalists();
       document.getElementById('chitStartMonth').innerHTML = MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
       document.getElementById('chitStartYear').innerHTML = getYearSelectOptions(curYear);
+      const emSel = document.getElementById('chitEndMonth');
+      const eySel = document.getElementById('chitEndYear');
+      if (emSel) emSel.innerHTML = MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
+      if (eySel) eySel.innerHTML = getYearSelectOptions(curYear + 2);
       document.getElementById('chitEditId').value = id;
       const delBtn = document.getElementById('chitDelBtn');
       const histBox = document.getElementById('chitHistoryBox');
@@ -14016,6 +14444,7 @@
         document.getElementById('chitStartYear').value = c.startYear;
         document.getElementById('chitDur').value = c.dur;
         populateChitValOptions(c.dur, c.val);
+        if (typeof populateChitEndDateInputs === 'function') populateChitEndDateInputs(c.startMonth, c.startYear, c.dur, c.endMonth, c.endYear);
         delBtn.style.display = 'inline-flex';
         const paidMonths = Object.entries(state.chitPayments)
           .filter(([k, v]) => k.startsWith(c.id + '_') && v && v.paid)
@@ -14072,6 +14501,7 @@
         document.getElementById('chitStartYear').value = curYear;
         document.getElementById('chitDur').value = '12';
         populateChitValOptions(12, 50000);
+        if (typeof populateChitEndDateInputs === 'function') populateChitEndDateInputs(curMonth, curYear, 12, '', '');
         delBtn.style.display = 'none';
         histBox.style.display = 'none';
       }
@@ -14100,6 +14530,17 @@
       const creditLimit = Math.max(0, parseINRInput(document.getElementById('chitCreditLimit')?.value));
       const familyGroup = normalizeUpper(document.getElementById('chitFamilyGroup')?.value || '');
 
+      const startMonthVal = Number(document.getElementById('chitStartMonth').value);
+      const startYearVal = Number(document.getElementById('chitStartYear').value);
+      const durVal = Number(document.getElementById('chitDur').value);
+      const endCalcSave = typeof computeChitEndMonthYear === 'function'
+        ? computeChitEndMonthYear(startMonthVal, startYearVal, durVal)
+        : { endMonthIndex: (startMonthVal + durVal - 1) % 12, endYear: startYearVal + Math.floor((startMonthVal + durVal - 1) / 12) };
+      const emInp = document.getElementById('chitEndMonth');
+      const eyInp = document.getElementById('chitEndYear');
+      const endMonthVal = (durVal === 20 && emInp && emInp.value !== '') ? Number(emInp.value) : endCalcSave.endMonthIndex;
+      const endYearVal = (durVal === 20 && eyInp && eyInp.value !== '') ? Number(eyInp.value) : endCalcSave.endYear;
+
       const existing = id ? state.chits.find(x => x.id === id) : null;
       const oldName = existing ? existing.name : '';
       const obj = {
@@ -14109,9 +14550,11 @@
         phone: mobCheck.phone,
         town,
         department,
-        startMonth: Number(document.getElementById('chitStartMonth').value),
-        startYear: Number(document.getElementById('chitStartYear').value),
-        dur: Number(document.getElementById('chitDur').value),
+        startMonth: startMonthVal,
+        startYear: startYearVal,
+        endMonth: MONTHS[endMonthVal] || MONTHS[endCalcSave.endMonthIndex],
+        endYear: String(endYearVal),
+        dur: durVal,
         val: Number(document.getElementById('chitVal').value),
         joinDate,
         occupation,
@@ -14146,9 +14589,11 @@
 
       saveState(); closeModal('chitModal'); renderAll(); showToast('Customer saved');
       autoSyncCustomerGiftInBackground(obj.name, obj.id);
+      if (typeof queuePmsCardSyncByName === 'function') queuePmsCardSyncByName(obj.name, id ? 'chit_edit' : 'chit_add');
       if (oldName && oldName !== obj.name) {
         const remainingOld = state.chits.find(x => x.name === oldName);
         if (remainingOld) autoSyncCustomerGiftInBackground(oldName, remainingOld.id);
+        if (typeof queuePmsCardSyncByName === 'function') queuePmsCardSyncByName(oldName, 'chit_rename');
       }
     }
 
@@ -14167,6 +14612,7 @@
       saveState(); closeModal('chitModal'); renderAll(); showToast('Chit scheme deleted');
       const remaining = state.chits.find(x => x.name === existing.name);
       if (remaining) autoSyncCustomerGiftInBackground(existing.name, remaining.id);
+      if (typeof queuePmsCardSyncByName === 'function') queuePmsCardSyncByName(existing.name, 'chit_delete');
     }
 
     // INTERACTIONS: LOANS
@@ -15021,6 +15467,7 @@
         state.gtRecords.unshift(rec);
       }
       saveState(); closeModal('gtModal'); renderAll();
+      if (typeof queuePmsCardSyncByName === 'function') queuePmsCardSyncByName(rec.name, 'gt_save');
       showToast(editId ? 'Chit payout updated' : 'Chit payout recorded');
     }
 
@@ -15030,7 +15477,9 @@
       if (!existing) return;
       if (!confirm(`Delete Chit Taken payout for ${existing.name} (${existing.scheme} • M${existing.takenMonth} • ${fmtINR(existing.payout)})?`)) return;
       state.gtRecords = state.gtRecords.filter(g => g.id !== editId);
-      saveState(); closeModal('gtModal'); renderAll(); showToast('Chit Taken record deleted');
+      saveState(); closeModal('gtModal'); renderAll();
+      if (typeof queuePmsCardSyncByName === 'function') queuePmsCardSyncByName(existing.name, 'gt_delete');
+      showToast('Chit Taken record deleted');
     }
 
     function toggleCombineGifts() { combineGifts = !combineGifts; renderGifts(); }
@@ -15769,6 +16218,7 @@
           ? `⚡ Live Auto-Update Active • ${verTag}`
           : `${verTag} • Tap to check live update`;
       }
+      if (typeof refreshPmsCardSettingsUI === 'function') refreshPmsCardSettingsUI();
     }
 
     function openSettingsSection(sec) {
@@ -15779,6 +16229,7 @@
         notif: { id: 'setPanelNotif', title: 'Notifications' },
         pin: { id: 'setPanelPin', title: 'App PIN Lock' },
         gift: { id: 'setPanelGift', title: 'Gift Mart & Sync' },
+        pmscard: { id: 'setPanelPmsCard', title: 'PMS Card Cloud Sync' },
         reserves: { id: 'setPanelReserves', title: 'Reserve & Auto-Rules' },
         backup: { id: 'setPanelBackup', title: 'Backup & Restore' },
         updates: { id: 'setPanelUpdates', title: 'App Updates' }
@@ -15800,6 +16251,7 @@
       const target = document.getElementById(panels[sec].id);
       if (target) target.classList.add('active');
       if (sec === 'reserves') previewReserveSettings();
+      if (sec === 'pmscard' && typeof refreshPmsCardSettingsUI === 'function') refreshPmsCardSettingsUI();
       refreshSettingsMenuSummaries();
     }
 
@@ -17343,33 +17795,6 @@
       showToast('Cash Denomination Slip PNG downloaded');
     }
 
-    // INIT
-    attachINRInputFormatters();
-    loadState();
-    populateMonthSelects();
-    renderAll();
-    mediaVaultEnsureReady();
-    renderConnectionPills();
-    checkGiftManagerConnection({ silent: true });
-    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && location.protocol === 'https:') {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-    if (!isLiveAutoUpdateActive()) {
-      setTimeout(() => checkAppUpdate({ silent: true }), 2500);
-    }
-    window.addEventListener('online', () => checkGiftManagerConnection({ silent: true }));
-    window.addEventListener('offline', () => {
-      giftManagerConnected = false;
-      renderConnectionPills();
-      updateSyncSettingsStatus();
-    });
-    window.addEventListener('focus', syncCurrentMonthIfRolledOver);
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') syncCurrentMonthIfRolledOver();
-    });
-    if (state.settings && state.settings.pin && state.settings.pin.length === 4) {
-      document.getElementById('pinOverlay').classList.add('open');
-    }
     /* ===================================================================== */
     /* PMS LEDGER v1.4 — RESERVES, NORMALIZED HOOKS & STATISTICS ENGINE      */
     /* ===================================================================== */
@@ -18104,6 +18529,1064 @@
         totalActiveChitValue,
         totalPortfolioValue
       };
+    }
+
+    /* ===================================================================== */
+    /* PMS CARD CLOUD SYNC, DUAL-SAVE QUEUE, SCHEME EDITOR & OTP PAIRING     */
+    /* Dedicated Firebase Spark (Free) DB — Gift Mart remains untouched      */
+    /* ===================================================================== */
+    const PMS_CARD_FB_CFG_KEY = 'pms_card_firebase_config_v1';
+    const PMS_CARD_QUEUE_KEY = 'pms_card_sync_queue_v1';
+    const PMS_CARD_CUST_IDS_KEY = 'pms_card_customer_ids_v1';
+    const PMS_CARD_SCHEME_DRAFTS_KEY = 'pms_card_scheme_drafts_v1';
+    const PMS_CARD_LINK_META_KEY = 'pms_card_link_meta_v1';
+    const PMS_CARD_BASE_URL = 'https://pmscard.vercel.app';
+    const PMS_FB_APP_NAME = 'pms_card_sync_app';
+    const PMS_FB_SDK_VER = '10.12.2';
+    const PMS_SUPPORTED_SCHEMES = [
+      { dur: 12, val: 25000 }, { dur: 12, val: 50000 }, { dur: 12, val: 100000 },
+      { dur: 12, val: 200000 }, { dur: 12, val: 300000 }, { dur: 12, val: 400000 }, { dur: 12, val: 500000 },
+      { dur: 20, val: 100000 }, { dur: 20, val: 200000 }, { dur: 20, val: 300000 },
+      { dur: 20, val: 400000 }, { dur: 20, val: 500000 }
+    ];
+
+    let _pmsFbApp = null;
+    let _pmsFbAuth = null;
+    let _pmsFbDb = null;
+    let _pmsFbUser = null;
+    let _pmsFbSdkPromise = null;
+    let _pmsOtpUnsubCards = null;
+    let _pmsOtpUnsubReqs = null;
+    let _pmsPendingOtpMap = {}; // { [UPPER_NAME]: { customerId, name, otpCode, otpExpiresAtMs, otpStatus } }
+    let _pmsOtpTimerHandle = null;
+    let _pmsQueueFlushing = false;
+
+    function _pmsLsRead(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return fallback;
+    }
+    function _pmsLsWrite(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function pmsRandomHex(byteLen = 24) {
+      const arr = new Uint8Array(byteLen);
+      if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+        crypto.getRandomValues(arr);
+      } else {
+        for (let i = 0; i < byteLen; i++) arr[i] = Math.floor(Math.random() * 256);
+      }
+      return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function pmsRandomOtp6() {
+      if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+        const buf = new Uint32Array(1);
+        crypto.getRandomValues(buf);
+        return String(100000 + (buf[0] % 900000));
+      }
+      return String(100000 + Math.floor(Math.random() * 900000));
+    }
+
+    function pmsSchemeId(dur, val) {
+      return `${Number(dur) === 20 ? '20m' : '12m'}_${Number(val) || 0}`;
+    }
+
+    function fmtDateDDMMYY(raw) {
+      const dmy = fmtDateDMY(raw);
+      const m = String(dmy || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (m) return `${m[1]}-${m[2]}-${m[3].slice(-2)}`;
+      const m2 = String(dmy || '').match(/^(\d{2})\/(\d{2})\/(\d{2})$/);
+      if (m2) return `${m2[1]}-${m2[2]}-${m2[3]}`;
+      const d = new Date();
+      return `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getFullYear()).slice(-2)}`;
+    }
+
+    function computeChitEndMonthYear(startMonth, startYear, dur) {
+      const sm = Number(startMonth) || 0;
+      const sy = Number(startYear) || curYear;
+      const d = Math.max(1, Number(dur) || 12);
+      const total = sm + d - 1;
+      const endMonthIndex = ((total % 12) + 12) % 12;
+      const endYear = sy + Math.floor(total / 12);
+      return { endMonthIndex, endMonth: MONTHS[endMonthIndex], endYear };
+    }
+
+    function parseMonthIndexFromAny(val, fallbackIdx = 0) {
+      if (typeof val === 'number' && val >= 0 && val <= 11) return val;
+      const s = String(val || '').trim().toUpperCase().slice(0, 3);
+      const idx = MONTHS.indexOf(s);
+      return idx >= 0 ? idx : fallbackIdx;
+    }
+
+    function syncChitEndDateVisibility(recalc = false) {
+      const wrap = document.getElementById('chitEndDateWrap');
+      const dur = Number(document.getElementById('chitDur')?.value || 12);
+      if (wrap) wrap.classList.toggle('show', dur === 20);
+      if (recalc) autoFillChitEndDate();
+    }
+
+    function autoFillChitEndDate() {
+      const sm = Number(document.getElementById('chitStartMonth')?.value || 0);
+      const sy = Number(document.getElementById('chitStartYear')?.value || curYear);
+      const dur = Number(document.getElementById('chitDur')?.value || 12);
+      const end = computeChitEndMonthYear(sm, sy, dur);
+      const emSel = document.getElementById('chitEndMonth');
+      const eySel = document.getElementById('chitEndYear');
+      if (eySel && !Array.from(eySel.options || []).some(o => Number(o.value) === end.endYear)) {
+        eySel.innerHTML = getYearSelectOptions(end.endYear);
+      }
+      if (emSel) emSel.value = String(end.endMonthIndex);
+      if (eySel) eySel.value = String(end.endYear);
+      updateChitFormPreview();
+    }
+
+    function onChitStartChange() {
+      autoFillChitEndDate();
+    }
+
+    function populateChitEndDateInputs(startMonth, startYear, dur, savedEndMonth, savedEndYear) {
+      const calc = computeChitEndMonthYear(startMonth, startYear, dur);
+      const emIdx = (savedEndMonth !== undefined && savedEndMonth !== '') ? parseMonthIndexFromAny(savedEndMonth, calc.endMonthIndex) : calc.endMonthIndex;
+      const eyNum = Number(savedEndYear) || calc.endYear;
+      const emSel = document.getElementById('chitEndMonth');
+      const eySel = document.getElementById('chitEndYear');
+      if (eySel) eySel.innerHTML = getYearSelectOptions(eyNum);
+      if (emSel) emSel.value = String(emIdx);
+      if (eySel) eySel.value = String(eyNum);
+      syncChitEndDateVisibility(false);
+    }
+
+    // Stable customerId map (stored separately so legacy localStorage data is never mutated)
+    function getOrCreatePmsCustomerId(name) {
+      const key = normalizeUpper(name);
+      if (!key) return '';
+      const map = _pmsLsRead(PMS_CARD_CUST_IDS_KEY, {});
+      if (map[key]) return map[key];
+      const slug = key.replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 18) || 'CUST';
+      const id = `CUST_${slug}_${pmsRandomHex(4).toUpperCase()}`;
+      map[key] = id;
+      _pmsLsWrite(PMS_CARD_CUST_IDS_KEY, map);
+      return id;
+    }
+
+    function getPmsLinkMetaMap() {
+      return _pmsLsRead(PMS_CARD_LINK_META_KEY, {});
+    }
+    function setPmsLinkMeta(name, patch) {
+      const key = normalizeUpper(name);
+      if (!key) return;
+      const all = getPmsLinkMetaMap();
+      all[key] = { ...(all[key] || {}), ...patch };
+      _pmsLsWrite(PMS_CARD_LINK_META_KEY, all);
+    }
+
+    function getPmsSyncQueue() {
+      const q = _pmsLsRead(PMS_CARD_QUEUE_KEY, []);
+      return Array.isArray(q) ? q : [];
+    }
+    function setPmsSyncQueue(q) {
+      _pmsLsWrite(PMS_CARD_QUEUE_KEY, Array.isArray(q) ? q : []);
+      refreshPmsCardSettingsUI();
+      renderPmsCardHomeIndicators();
+    }
+
+    function parseFirebaseConfigInput(raw) {
+      const text = String(raw || '').trim();
+      if (!text) return null;
+      let obj = null;
+      try {
+        obj = JSON.parse(text);
+      } catch (e) {
+        const brace = text.match(/\{[\s\S]*\}/);
+        if (brace) {
+          const jsonish = brace[0]
+            .replace(/\/\/[^\n]*/g, '')
+            .replace(/([{,]\s*)([A-Za-z0-9_]+)\s*:/g, '$1"$2":')
+            .replace(/'([^']*)'/g, '"$1"')
+            .replace(/,\s*([}\]])/g, '$1');
+          try { obj = JSON.parse(jsonish); } catch (e2) {}
+        }
+      }
+      if (!obj || typeof obj !== 'object') return null;
+      if (!obj.apiKey || !obj.projectId || !obj.authDomain) return null;
+      return {
+        apiKey: String(obj.apiKey).trim(),
+        authDomain: String(obj.authDomain).trim(),
+        projectId: String(obj.projectId).trim(),
+        storageBucket: String(obj.storageBucket || '').trim(),
+        messagingSenderId: String(obj.messagingSenderId || '').trim(),
+        appId: String(obj.appId || '').trim()
+      };
+    }
+
+    function getSavedPmsFirebaseConfig() {
+      return _pmsLsRead(PMS_CARD_FB_CFG_KEY, null);
+    }
+
+    function buildPmsCustomerCardPayload(name) {
+      const normName = normalizeUpper(name);
+      const chits = (state.chits || []).filter(c => normalizeUpper(c.name) === normName);
+      if (!chits.length) return null;
+      const customerId = getOrCreatePmsCustomerId(normName);
+      const phoneRaw = (chits.find(c => normalizeMobile10(c.phone).length === 10) || chits[0]).phone || '';
+      const phone = normalizeMobile10(phoneRaw);
+
+      // Read-only lookup of existing Gift Mart URL (never modifies Gift Mart)
+      let giftMartUrl = null;
+      const meta = state.giftSyncMeta || {};
+      const byName = meta[normName] || meta[chits[0].id];
+      if (byName && byName.giftMartUrl) giftMartUrl = byName.giftMartUrl;
+      if (!giftMartUrl) {
+        const wc = chits.find(c => c.giftMartUrl);
+        if (wc) giftMartUrl = wc.giftMartUrl;
+      }
+
+      const mappedChits = chits.map(c => {
+        const dur = Number(c.dur) === 20 ? 20 : 12;
+        const totalAmount = Number(c.val) || 0;
+        const startMonthIdx = Number(c.startMonth) || 0;
+        const startYearNum = Number(c.startYear) || curYear;
+        const endCalc = computeChitEndMonthYear(startMonthIdx, startYearNum, dur);
+        const endMonth = c.endMonth ? String(c.endMonth).toUpperCase().slice(0, 3) : endCalc.endMonth;
+        const endYear = c.endYear ? String(c.endYear) : String(endCalc.endYear);
+
+        const gt = (state.gtRecords || []).find(g => g.chitId === c.id);
+        const isTaken = !!gt;
+        const takenMonth = gt ? (Number(gt.takenMonth) || null) : null;
+        const takenAmount = gt ? (Number(gt.payout) || 0) : null;
+
+        const payments = [];
+        Object.entries(state.chitPayments || {}).forEach(([k, v]) => {
+          if (!k.startsWith(c.id + '_') || !v || !v.paid) return;
+          const ymStr = k.slice(c.id.length + 1);
+          const [py, pm] = ymStr.split('-').map(Number);
+          if (!py || !pm) return;
+          const monthNo = getChitMonthIndex(c, py, pm - 1);
+          if (monthNo < 1 || monthNo > dur) return;
+          const isTakenMonth = isTaken && takenMonth === monthNo;
+          payments.push({
+            monthNo,
+            date: fmtDateDDMMYY(v.date || `${py}-${String(pm).padStart(2, '0')}-01`),
+            amountPaid: Number(getChitInstallment(dur, totalAmount, monthNo)) || 0,
+            status: isTakenMonth ? 'taken' : 'paid'
+          });
+        });
+        payments.sort((a, b) => a.monthNo - b.monthNo);
+
+        return {
+          chitId: c.id,
+          schemeId: pmsSchemeId(dur, totalAmount),
+          durationMonths: dur,
+          totalAmount,
+          startMonth: MONTHS[startMonthIdx] || 'JAN',
+          startYear: String(startYearNum),
+          endMonth,
+          endYear,
+          isTaken,
+          takenMonth,
+          takenAmount,
+          payments
+        };
+      });
+
+      const localMeta = getPmsLinkMetaMap()[normName] || {};
+      return {
+        customerId,
+        name: normName,
+        phone,
+        linkToken: localMeta.linkToken || '',
+        linkExpiresAtMs: Number(localMeta.linkExpiresAtMs) || 0,
+        activeDeviceToken: localMeta.activeDeviceToken || null,
+        giftMartUrl: giftMartUrl || null,
+        chits: mappedChits
+      };
+    }
+
+    function buildDefaultSchemeDocs() {
+      const drafts = _pmsLsRead(PMS_CARD_SCHEME_DRAFTS_KEY, {});
+      return PMS_SUPPORTED_SCHEMES.map(({ dur, val }) => {
+        const schemeId = pmsSchemeId(dur, val);
+        if (drafts[schemeId] && Array.isArray(drafts[schemeId].rows) && drafts[schemeId].rows.length === dur) {
+          return drafts[schemeId];
+        }
+        const chart = CHIT_CHARTS[dur] && CHIT_CHARTS[dur][val];
+        const rows = [];
+        for (let m = 1; m <= dur; m++) {
+          rows.push({
+            month: m,
+            subAmount: chart ? Number(chart.inst[m - 1] || 0) : 0,
+            payoutAmount: chart ? Number(chart.payout[m - 1] || 0) : 0
+          });
+        }
+        return {
+          schemeId,
+          title: `${dur}M ${fmtINR(val)}`,
+          durationMonths: dur,
+          totalAmount: val,
+          rows,
+          isActive: true
+        };
+      });
+    }
+
+    function openPmsSchemeEditor() {
+      const sel = document.getElementById('pmsSchemeEdSelect');
+      if (!sel) return;
+      const docs = buildDefaultSchemeDocs();
+      sel.innerHTML = docs.map(d => `<option value="${d.schemeId}">${esc(d.title)}</option>`).join('');
+      renderPmsSchemeEditorTable();
+      openModal('pmsSchemeEditorModal');
+    }
+
+    function renderPmsSchemeEditorTable() {
+      const sel = document.getElementById('pmsSchemeEdSelect');
+      const body = document.getElementById('pmsSchemeEdBody');
+      if (!sel || !body) return;
+      const doc = buildDefaultSchemeDocs().find(d => d.schemeId === sel.value);
+      if (!doc) return;
+      body.innerHTML = doc.rows.map(r => `
+        <tr>
+          <td style="text-align:center;font-weight:900;color:#1E3A8A;">M${r.month}</td>
+          <td><input type="number" min="0" step="100" data-sch-row="${r.month}" data-sch-col="subAmount" value="${r.subAmount}" /></td>
+          <td><input type="number" min="0" step="100" data-sch-row="${r.month}" data-sch-col="payoutAmount" value="${r.payoutAmount}" /></td>
+        </tr>`).join('');
+    }
+
+    function saveCurrentSchemeDraft() {
+      const sel = document.getElementById('pmsSchemeEdSelect');
+      if (!sel) return;
+      const schemeId = sel.value;
+      const baseDoc = buildDefaultSchemeDocs().find(d => d.schemeId === schemeId);
+      if (!baseDoc) return;
+      const rows = baseDoc.rows.map(r => {
+        const subEl = document.querySelector(`input[data-sch-row="${r.month}"][data-sch-col="subAmount"]`);
+        const payEl = document.querySelector(`input[data-sch-row="${r.month}"][data-sch-col="payoutAmount"]`);
+        return {
+          month: r.month,
+          subAmount: Math.max(0, Number(subEl ? subEl.value : r.subAmount) || 0),
+          payoutAmount: Math.max(0, Number(payEl ? payEl.value : r.payoutAmount) || 0)
+        };
+      });
+      const drafts = _pmsLsRead(PMS_CARD_SCHEME_DRAFTS_KEY, {});
+      drafts[schemeId] = { ...baseDoc, rows };
+      _pmsLsWrite(PMS_CARD_SCHEME_DRAFTS_KEY, drafts);
+      showToast(`Saved draft for ${baseDoc.title}`);
+    }
+
+    function resetCurrentSchemeDraft() {
+      const sel = document.getElementById('pmsSchemeEdSelect');
+      if (!sel) return;
+      const drafts = _pmsLsRead(PMS_CARD_SCHEME_DRAFTS_KEY, {});
+      delete drafts[sel.value];
+      _pmsLsWrite(PMS_CARD_SCHEME_DRAFTS_KEY, drafts);
+      renderPmsSchemeEditorTable();
+      showToast('Reset tier to built-in formula');
+    }
+
+    // Dynamic Firebase Web SDK v10 compat loader (zero impact when offline/unconfigured)
+    function _loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) return resolve();
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('Failed to load ' + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function ensurePmsFirebaseReady() {
+      const cfg = getSavedPmsFirebaseConfig();
+      if (!cfg) return { ok: false, error: 'Firebase Web Config not saved' };
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        return { ok: false, error: 'Offline' };
+      }
+      try {
+        if (!_pmsFbSdkPromise) {
+          _pmsFbSdkPromise = (async () => {
+            await _loadScriptOnce(`https://www.gstatic.com/firebasejs/${PMS_FB_SDK_VER}/firebase-app-compat.js`);
+            await _loadScriptOnce(`https://www.gstatic.com/firebasejs/${PMS_FB_SDK_VER}/firebase-auth-compat.js`);
+            await _loadScriptOnce(`https://www.gstatic.com/firebasejs/${PMS_FB_SDK_VER}/firebase-firestore-compat.js`);
+          })();
+        }
+        await _pmsFbSdkPromise;
+        if (!window.firebase) throw new Error('Firebase SDK unavailable');
+        if (!_pmsFbApp) {
+          const existing = (window.firebase.apps || []).find(a => a.name === PMS_FB_APP_NAME);
+          _pmsFbApp = existing || window.firebase.initializeApp(cfg, PMS_FB_APP_NAME);
+          _pmsFbAuth = _pmsFbApp.auth();
+          _pmsFbDb = _pmsFbApp.firestore();
+          _pmsFbAuth.onAuthStateChanged(user => {
+            _pmsFbUser = user || null;
+            if (_pmsFbUser) {
+              startPmsOtpListeners();
+              flushPmsSyncQueue({ manual: false });
+            } else {
+              stopPmsOtpListeners();
+            }
+            refreshPmsCardSettingsUI();
+            renderPmsCardHomeIndicators();
+            refreshCustomerDetailIfOpen();
+          });
+        }
+        return { ok: true, app: _pmsFbApp, auth: _pmsFbAuth, db: _pmsFbDb };
+      } catch (e) {
+        _pmsFbSdkPromise = null;
+        return { ok: false, error: e && e.message ? e.message : 'Firebase init error' };
+      }
+    }
+
+    function savePmsFirebaseConfig() {
+      const raw = document.getElementById('pmsFbConfigInput')?.value || '';
+      const parsed = parseFirebaseConfigInput(raw);
+      if (!parsed) {
+        showToast('Invalid Firebase config (needs apiKey, authDomain, projectId)');
+        return;
+      }
+      _pmsLsWrite(PMS_CARD_FB_CFG_KEY, parsed);
+      _pmsFbApp = null; _pmsFbAuth = null; _pmsFbDb = null;
+      refreshPmsCardSettingsUI();
+      showToast(`Config saved for ${parsed.projectId}`);
+      ensurePmsFirebaseReady().then(() => refreshPmsCardSettingsUI());
+    }
+
+    function clearPmsFirebaseConfig() {
+      if (!confirm('Clear saved PMS Card Firebase config from this device?\n\nLocal ledger data and Gift Mart stay completely untouched.')) return;
+      stopPmsOtpListeners();
+      try { if (_pmsFbAuth) _pmsFbAuth.signOut(); } catch (e) {}
+      try { localStorage.removeItem(PMS_CARD_FB_CFG_KEY); } catch (e) {}
+      _pmsFbApp = null; _pmsFbAuth = null; _pmsFbDb = null; _pmsFbUser = null;
+      const inp = document.getElementById('pmsFbConfigInput');
+      if (inp) inp.value = '';
+      refreshPmsCardSettingsUI();
+      renderPmsCardHomeIndicators();
+      showToast('Firebase config cleared');
+    }
+
+    async function pmsAdminSignIn() {
+      const email = (document.getElementById('pmsAdminEmail')?.value || '').trim();
+      const pass = document.getElementById('pmsAdminPass')?.value || '';
+      const msgEl = document.getElementById('pmsAuthStatusMsg');
+      const btn = document.getElementById('pmsSignInBtn');
+      if (!email || !pass) return showToast('Enter Admin email and password');
+      if (btn) { btn.disabled = true; btn.textContent = 'Signing in...'; }
+      const ready = await ensurePmsFirebaseReady();
+      if (!ready.ok) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Sign In as Admin'; }
+        if (msgEl) msgEl.textContent = ready.error;
+        return showToast(ready.error);
+      }
+      try {
+        await ready.auth.signInWithEmailAndPassword(email, pass);
+        const passEl = document.getElementById('pmsAdminPass');
+        if (passEl) passEl.value = '';
+        if (msgEl) msgEl.textContent = 'Signed in. Live OTP listener active.';
+        showToast('PMS Card Admin signed in');
+      } catch (e) {
+        const err = (e && e.message) ? e.message : 'Sign-in failed';
+        if (msgEl) msgEl.textContent = err;
+        showToast('Sign-in failed');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Sign In as Admin'; }
+      }
+    }
+
+    async function pmsAdminSignOut() {
+      stopPmsOtpListeners();
+      try { if (_pmsFbAuth) await _pmsFbAuth.signOut(); } catch (e) {}
+      _pmsFbUser = null;
+      refreshPmsCardSettingsUI();
+      renderPmsCardHomeIndicators();
+      showToast('Signed out of Cloud Sync');
+    }
+
+    async function uploadAllPublicSchemes(fromEditor = false) {
+      if (fromEditor) saveCurrentSchemeDraft();
+      const ready = await ensurePmsFirebaseReady();
+      if (!ready.ok || !_pmsFbUser) {
+        showToast('Sign in as Admin in Cloud Sync first');
+        return;
+      }
+      const btn = document.getElementById('pmsUploadSchemesBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Uploading...'; }
+      try {
+        const docs = buildDefaultSchemeDocs();
+        const batch = ready.db.batch();
+        docs.forEach(d => {
+          batch.set(ready.db.collection('public_schemes').doc(d.schemeId), {
+            ...d,
+            updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+        });
+        await batch.commit();
+        showToast('Uploaded all 12 public schemes');
+        if (fromEditor) closeModal('pmsSchemeEditorModal');
+      } catch (e) {
+        showToast('Scheme upload failed: ' + (e && e.message ? e.message : 'error'));
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '☁️ Upload Schemes'; }
+      }
+    }
+
+    async function _pushCustomerCardToFirestore(name, opts = {}) {
+      const ready = await ensurePmsFirebaseReady();
+      if (!ready.ok || !_pmsFbUser) return { ok: false, error: 'Not signed in or offline' };
+      const payload = buildPmsCustomerCardPayload(name);
+      if (!payload) return { ok: true, skipped: true };
+
+      const fv = window.firebase.firestore.FieldValue;
+      const tsNow = window.firebase.firestore.Timestamp;
+      const cardRef = ready.db.collection('customer_cards').doc(payload.customerId);
+      const localMeta = getPmsLinkMetaMap()[payload.name] || {};
+
+      const masterDoc = {
+        customerId: payload.customerId,
+        name: payload.name,
+        phone: payload.phone,
+        giftMartUrl: payload.giftMartUrl,
+        chits: payload.chits,
+        updatedAt: fv.serverTimestamp()
+      };
+      if (opts.linkToken !== undefined) {
+        masterDoc.linkToken = opts.linkToken;
+        masterDoc.linkExpiresAt = opts.linkExpiresAtMs ? tsNow.fromMillis(opts.linkExpiresAtMs) : null;
+      } else if (!localMeta.linkToken) {
+        masterDoc.linkToken = '';
+      }
+      if (opts.activeDeviceToken !== undefined) masterDoc.activeDeviceToken = opts.activeDeviceToken;
+      if (opts.otpCode !== undefined) masterDoc.otpCode = opts.otpCode;
+      if (opts.otpExpiresAtMs !== undefined) masterDoc.otpExpiresAt = opts.otpExpiresAtMs ? tsNow.fromMillis(opts.otpExpiresAtMs) : null;
+      if (opts.otpStatus !== undefined) masterDoc.otpStatus = opts.otpStatus;
+
+      const batch = ready.db.batch();
+      batch.set(cardRef, masterDoc, { merge: true });
+
+      const publicCardSnapshot = {
+        customerId: payload.customerId,
+        name: payload.name,
+        giftMartUrl: payload.giftMartUrl,
+        chits: payload.chits,
+        updatedAt: fv.serverTimestamp()
+      };
+
+      const activeLinkToken = opts.linkToken !== undefined ? opts.linkToken : (localMeta.linkToken || '');
+      const activeLinkExp = opts.linkExpiresAtMs !== undefined ? opts.linkExpiresAtMs : (Number(localMeta.linkExpiresAtMs) || 0);
+      if (opts.deactivateOldLinkToken && opts.deactivateOldLinkToken !== activeLinkToken) {
+        batch.set(ready.db.collection('card_links').doc(opts.deactivateOldLinkToken), { active: false }, { merge: true });
+      }
+      if (activeLinkToken && activeLinkExp > Date.now()) {
+        batch.set(ready.db.collection('card_links').doc(activeLinkToken), {
+          active: true,
+          customerId: payload.customerId,
+          linkExpiresAt: tsNow.fromMillis(activeLinkExp),
+          cardData: publicCardSnapshot
+        }, { merge: true });
+      }
+
+      const activeDevToken = opts.activeDeviceToken !== undefined ? opts.activeDeviceToken : (localMeta.activeDeviceToken || null);
+      if (opts.deactivateOldDeviceToken) {
+        batch.set(ready.db.collection('device_links').doc(opts.deactivateOldDeviceToken), { active: false }, { merge: true });
+      }
+      if (activeDevToken) {
+        batch.set(ready.db.collection('device_links').doc(activeDevToken), {
+          active: true,
+          customerId: payload.customerId,
+          cardData: publicCardSnapshot
+        }, { merge: true });
+      }
+
+      await batch.commit();
+      return { ok: true, customerId: payload.customerId };
+    }
+
+    function queuePmsCardSyncByName(name, reason = 'edit') {
+      const normName = normalizeUpper(name);
+      if (!normName) return;
+      const cfg = getSavedPmsFirebaseConfig();
+      if (!cfg) return; // Keep completely silent when Cloud Sync is not configured
+      const q = getPmsSyncQueue().filter(item => item.name !== normName);
+      q.push({ name: normName, customerId: getOrCreatePmsCustomerId(normName), reason, queuedAt: Date.now() });
+      setPmsSyncQueue(q);
+      if (_pmsFbUser && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+        flushPmsSyncQueue({ manual: false });
+      }
+    }
+
+    function queuePmsCardSyncByChitId(chitId, reason = 'chit') {
+      const c = (state.chits || []).find(x => x.id === chitId);
+      if (c) queuePmsCardSyncByName(c.name, reason);
+    }
+
+    function queuePmsCardSyncByGtId(gtId, reason = 'gt') {
+      const g = (state.gtRecords || []).find(x => x.id === gtId);
+      if (g) queuePmsCardSyncByName(g.name, reason);
+    }
+
+    async function flushPmsSyncQueue(opts = {}) {
+      if (_pmsQueueFlushing) return;
+      const q = getPmsSyncQueue();
+      if (!q.length) {
+        if (opts.manual) showToast('Cloud queue is empty');
+        return;
+      }
+      if (!_pmsFbUser || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+        if (opts.manual) showToast('Offline or signed out — updates remain queued');
+        return;
+      }
+      _pmsQueueFlushing = true;
+      const remaining = [];
+      let synced = 0;
+      for (const item of q) {
+        try {
+          const res = await _pushCustomerCardToFirestore(item.name);
+          if (res.ok) synced++;
+          else remaining.push(item);
+        } catch (e) {
+          remaining.push(item);
+        }
+      }
+      _pmsQueueFlushing = false;
+      setPmsSyncQueue(remaining);
+      if (opts.manual) {
+        showToast(remaining.length ? `Synced ${synced}, ${remaining.length} pending` : `Synced ${synced} queued update(s)`);
+      }
+    }
+
+    async function syncAllLocalDataToCloud() {
+      const ready = await ensurePmsFirebaseReady();
+      if (!ready.ok || !_pmsFbUser) {
+        showToast('Save Firebase config & sign in as Admin first');
+        return;
+      }
+      const names = Array.from(new Set((state.chits || []).map(c => normalizeUpper(c.name)).filter(Boolean))).sort();
+      if (!names.length) return showToast('No local chit customers to sync');
+      if (!confirm(`Upload ${names.length} customer(s) and their chits to Firestore?\n\nYour localStorage data and Gift Mart stay completely untouched.`)) return;
+
+      const btn = document.getElementById('pmsSyncAllLocalBtn');
+      const track = document.getElementById('pmsBatchProgTrack');
+      const fill = document.getElementById('pmsBatchProgFill');
+      const txt = document.getElementById('pmsBatchProgText');
+      if (btn) btn.disabled = true;
+      if (track) track.classList.add('active');
+      if (txt) txt.style.display = 'block';
+
+      let ok = 0, fail = 0;
+      for (let i = 0; i < names.length; i++) {
+        try {
+          const res = await _pushCustomerCardToFirestore(names[i]);
+          if (res.ok) ok++; else fail++;
+        } catch (e) { fail++; }
+        const pct = Math.round(((i + 1) / names.length) * 100);
+        if (fill) fill.style.width = `${pct}%`;
+        if (txt) txt.textContent = `Uploading ${i + 1} / ${names.length} customers...`;
+      }
+
+      if (btn) btn.disabled = false;
+      if (txt) txt.textContent = fail ? `Done: ${ok} uploaded, ${fail} failed.` : `All ${ok} customers synced safely to Cloud!`;
+      if (fail === 0) setPmsSyncQueue([]);
+      showToast(fail ? `Synced ${ok}/${names.length} (${fail} failed)` : `Synced all ${ok} customers!`);
+      refreshPmsCardSettingsUI();
+    }
+
+    async function sendPmsCardLinkWhatsApp(name) {
+      const normName = normalizeUpper(name);
+      const chits = (state.chits || []).filter(c => normalizeUpper(c.name) === normName);
+      if (!chits.length) return showToast('Customer has no chit schemes');
+      const phone = normalizeMobile10((chits.find(c => normalizeMobile10(c.phone).length === 10) || chits[0]).phone);
+      if (phone.length !== 10) return showToast('Add a valid 10-digit mobile number first');
+
+      const prevMeta = getPmsLinkMetaMap()[normName] || {};
+      const linkToken = pmsRandomHex(24);
+      const linkExpiresAtMs = Date.now() + 60 * 60 * 1000; // 1 hour validity
+      const cardUrl = `${PMS_CARD_BASE_URL}/c/${linkToken}`;
+      const message = `Vanakkam ${normName}, unga PMS Card digital passbook paakka intha link-a click pannunga (1 hour validity): ${cardUrl}`;
+
+      setPmsLinkMeta(normName, { linkToken, linkExpiresAtMs });
+      if (_pmsFbUser) {
+        try {
+          await _pushCustomerCardToFirestore(normName, {
+            linkToken,
+            linkExpiresAtMs,
+            deactivateOldLinkToken: prevMeta.linkToken || ''
+          });
+        } catch (e) {
+          queuePmsCardSyncByName(normName, 'pair_link');
+          showToast('Saved link locally — queued cloud sync');
+        }
+      } else {
+        queuePmsCardSyncByName(normName, 'pair_link');
+      }
+
+      copyTextToClipboard(cardUrl);
+      openExternalUrlSafe(`https://wa.me/91${phone}?text=${encodeURIComponent(message)}`);
+      refreshCustomerDetailIfOpen();
+      renderCustomers();
+      showToast('PMS Card 1-hour link ready on WhatsApp!');
+    }
+
+    async function resetPmsCardDevice(name) {
+      const normName = normalizeUpper(name);
+      if (!normName) return;
+      if (!confirm(`Reset paired device for ${normName}?\n\nThis logs out their current phone and lets you send a fresh 1-hour pairing link.`)) return;
+
+      const prevMeta = getPmsLinkMetaMap()[normName] || {};
+      setPmsLinkMeta(normName, {
+        activeDeviceToken: null,
+        linkToken: '',
+        linkExpiresAtMs: 0
+      });
+      delete _pmsPendingOtpMap[normName];
+
+      if (_pmsFbUser) {
+        try {
+          await _pushCustomerCardToFirestore(normName, {
+            activeDeviceToken: null,
+            linkToken: '',
+            linkExpiresAtMs: 0,
+            otpCode: null,
+            otpExpiresAtMs: 0,
+            otpStatus: 'none',
+            deactivateOldDeviceToken: prevMeta.activeDeviceToken || '',
+            deactivateOldLinkToken: prevMeta.linkToken || ''
+          });
+        } catch (e) {
+          queuePmsCardSyncByName(normName, 'reset_device');
+        }
+      } else {
+        queuePmsCardSyncByName(normName, 'reset_device');
+      }
+
+      renderPmsCardHomeIndicators();
+      renderCustomers();
+      refreshCustomerDetailIfOpen();
+      showToast('Device reset! You can now send a fresh 1-hour link.');
+    }
+
+    // Real-time 6-digit OTP badge & 5-minute countdown listener
+    function stopPmsOtpListeners() {
+      if (_pmsOtpUnsubCards) { try { _pmsOtpUnsubCards(); } catch (e) {} _pmsOtpUnsubCards = null; }
+      if (_pmsOtpUnsubReqs) { try { _pmsOtpUnsubReqs(); } catch (e) {} _pmsOtpUnsubReqs = null; }
+      if (_pmsOtpTimerHandle) { clearInterval(_pmsOtpTimerHandle); _pmsOtpTimerHandle = null; }
+    }
+
+    function startPmsOtpListeners() {
+      stopPmsOtpListeners();
+      if (!_pmsFbDb || !_pmsFbUser) return;
+
+      // 1. Watch customer_cards where otpStatus == 'pending'
+      _pmsOtpUnsubCards = _pmsFbDb.collection('customer_cards')
+        .where('otpStatus', '==', 'pending')
+        .onSnapshot(snap => {
+          const next = {};
+          const now = Date.now();
+          snap.forEach(doc => {
+            const d = doc.data() || {};
+            const expMs = d.otpExpiresAt && typeof d.otpExpiresAt.toMillis === 'function' ? d.otpExpiresAt.toMillis() : 0;
+            const normName = normalizeUpper(d.name || '');
+            if (normName && d.otpCode && expMs > now) {
+              next[normName] = {
+                customerId: d.customerId || doc.id,
+                name: normName,
+                otpCode: String(d.otpCode),
+                otpExpiresAtMs: expMs,
+                otpStatus: 'pending'
+              };
+            }
+          });
+          _pmsPendingOtpMap = next;
+          renderPmsCardHomeIndicators();
+          renderCustomers();
+          refreshCustomerDetailIfOpen();
+        }, () => {});
+
+      // 2. Watch otp_requests created by PMS Card when customer enters mobile number
+      _pmsOtpUnsubReqs = _pmsFbDb.collection('otp_requests')
+        .where('status', '==', 'pending')
+        .onSnapshot(async snap => {
+          const fv = window.firebase.firestore.FieldValue;
+          const tsNow = window.firebase.firestore.Timestamp;
+          for (const doc of snap.docs) {
+            const req = doc.data() || {};
+            const reqPhone = normalizeMobile10(req.phone);
+            const matchChit = (state.chits || []).find(c => normalizeMobile10(c.phone) === reqPhone);
+            if (!matchChit) {
+              try { await doc.ref.set({ status: 'no_match' }, { merge: true }); } catch (e) {}
+              continue;
+            }
+            const otpCode = pmsRandomOtp6();
+            const otpExpiresAtMs = Date.now() + 5 * 60 * 1000; // 5-minute validity
+            const custName = normalizeUpper(matchChit.name);
+            const custId = getOrCreatePmsCustomerId(custName);
+            try {
+              const batch = _pmsFbDb.batch();
+              batch.set(_pmsFbDb.collection('customer_cards').doc(custId), {
+                customerId: custId,
+                name: custName,
+                otpCode,
+                otpExpiresAt: tsNow.fromMillis(otpExpiresAtMs),
+                otpStatus: 'pending',
+                updatedAt: fv.serverTimestamp()
+              }, { merge: true });
+              batch.set(doc.ref, { status: 'issued', issuedAt: fv.serverTimestamp() }, { merge: true });
+              await batch.commit();
+              showToast(`Verify code ready for ${custName}: ${otpCode}`);
+            } catch (e) {}
+          }
+        }, () => {});
+
+      // Shared 1-second live countdown ticker
+      _pmsOtpTimerHandle = setInterval(() => {
+        const now = Date.now();
+        let expiredAny = false;
+        Object.keys(_pmsPendingOtpMap).forEach(k => {
+          if ((_pmsPendingOtpMap[k].otpExpiresAtMs || 0) <= now) {
+            delete _pmsPendingOtpMap[k];
+            expiredAny = true;
+          }
+        });
+        document.querySelectorAll('.pms-otp-timer[data-otp-exp]').forEach(el => {
+          const exp = Number(el.getAttribute('data-otp-exp')) || 0;
+          const leftSec = Math.max(0, Math.floor((exp - now) / 1000));
+          const mm = String(Math.floor(leftSec / 60)).padStart(2, '0');
+          const ss = String(leftSec % 60).padStart(2, '0');
+          el.textContent = `${mm}:${ss}`;
+        });
+        if (expiredAny) {
+          renderPmsCardHomeIndicators();
+          renderCustomers();
+          refreshCustomerDetailIfOpen();
+        }
+      }, 1000);
+    }
+
+    function fmtCountdownMMSS(expMs) {
+      const leftSec = Math.max(0, Math.floor((Number(expMs) - Date.now()) / 1000));
+      return `${String(Math.floor(leftSec / 60)).padStart(2, '0')}:${String(leftSec % 60).padStart(2, '0')}`;
+    }
+
+    function getPmsOtpBadgeHtml(name) {
+      const rec = _pmsPendingOtpMap[normalizeUpper(name)];
+      if (!rec || rec.otpExpiresAtMs <= Date.now()) return '';
+      return `<span class="pms-otp-badge" title="Live 6-digit PMS Card Verify Code"><span class="pms-otp-code-mono">${esc(rec.otpCode)}</span><span class="pms-otp-timer" data-otp-exp="${rec.otpExpiresAtMs}">${fmtCountdownMMSS(rec.otpExpiresAtMs)}</span></span>`;
+    }
+
+    function getPmsPairMiniTagHtml(name) {
+      const meta = getPmsLinkMetaMap()[normalizeUpper(name)] || {};
+      if (meta.activeDeviceToken) return ' · 💳 Paired';
+      if (meta.linkToken && Number(meta.linkExpiresAtMs) > Date.now()) return ' · 🔗 Link';
+      return '';
+    }
+
+    function shareGiftMartForCustomer(name) {
+      // Strictly reuses existing PMS Gift Manager flow without modifying it
+      const rows = typeof getGiftRows === 'function' ? getGiftRows(true) : [];
+      const row = rows.find(g => normalizeUpper(g.name) === normalizeUpper(name));
+      if (!row) {
+        showToast('No Gift Mart record for this customer yet');
+        return;
+      }
+      if (row.giftMartUrl) {
+        const phone = normalizeMobile10(row.phone);
+        if (phone.length === 10) {
+          const msg = `Vanakkam ${row.name}, unga PMS Gift Mart redemption link: ${row.giftMartUrl}`;
+          openExternalUrlSafe(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`);
+          copyTextToClipboard(row.giftMartUrl);
+          return;
+        }
+      }
+      const tmpBtn = document.createElement('button');
+      tmpBtn.setAttribute('data-gift-key', row.key);
+      if (typeof sendGiftWa === 'function') sendGiftWa(tmpBtn);
+    }
+
+    function renderPmsCardCustomerPanelHtml(prof, giftMatch) {
+      const normName = normalizeUpper(prof.name);
+      const jsName = esc(JSON.stringify(normName));
+      const meta = getPmsLinkMetaMap()[normName] || {};
+      const otp = _pmsPendingOtpMap[normName];
+      const hasLiveOtp = !!(otp && otp.otpExpiresAtMs > Date.now());
+      const hasActiveLink = !!(meta.linkToken && Number(meta.linkExpiresAtMs) > Date.now());
+      const isPaired = !!meta.activeDeviceToken;
+
+      let statusTag = `<span class="pms-card-status-tag">Not Paired</span>`;
+      if (hasLiveOtp) statusTag = `<span class="pms-card-status-tag otp">OTP Pending</span>`;
+      else if (isPaired) statusTag = `<span class="pms-card-status-tag paired">✓ Device Paired</span>`;
+      else if (hasActiveLink) statusTag = `<span class="pms-card-status-tag link">Link Active (${fmtCountdownMMSS(meta.linkExpiresAtMs)})</span>`;
+
+      const giftBtnHtml = giftMatch
+        ? `<button type="button" class="pms-gift-share-btn" onclick="shareGiftMartForCustomer(${jsName})">🎁 Gift Mart Share</button>`
+        : '';
+
+      return `
+        <div class="pms-card-box">
+          <div class="pms-card-box-head">
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <strong style="font-size:12px;color:#0F172A;">💳 PMS Card Pairing</strong>
+              ${hasLiveOtp ? getPmsOtpBadgeHtml(normName) : ''}
+            </div>
+            ${statusTag}
+          </div>
+          <div class="pms-pair-actions">
+            <button type="button" class="pms-pair-btn" onclick="sendPmsCardLinkWhatsApp(${jsName})">📲 Send Card Link (WA)</button>
+            ${giftBtnHtml}
+            <button type="button" class="pms-reset-btn" onclick="resetPmsCardDevice(${jsName})">↻ Reset Device</button>
+          </div>
+          <div style="font-size:10px;color:#64748B;line-height:1.35;">
+            Pairing links expire in <strong>1 hour</strong>. The 6-digit verify code appears above automatically for <strong>5 minutes</strong> when the customer enters their mobile number on PMS Card.
+          </div>
+        </div>`;
+    }
+
+    function renderPmsCardHomeIndicators() {
+      const bar = document.getElementById('homeCloudSyncBar');
+      const pill = document.getElementById('homeCloudSyncPill');
+      const strip = document.getElementById('homePmsCardOtpStrip');
+      const cfg = getSavedPmsFirebaseConfig();
+      const qLen = getPmsSyncQueue().length;
+
+      if (bar && pill) {
+        if (!cfg && !qLen) {
+          bar.style.display = 'none';
+        } else {
+          bar.style.display = 'flex';
+          const isOnline = typeof navigator === 'undefined' || navigator.onLine !== false;
+          if (!isOnline) {
+            pill.className = 'pms-cloud-pill offline';
+            pill.textContent = qLen ? `● Offline (Queue: ${qLen})` : '● Offline';
+          } else if (!_pmsFbUser) {
+            pill.className = 'pms-cloud-pill pending';
+            pill.textContent = qLen ? `● Sign In (Queue: ${qLen})` : '● Sign In Needed';
+          } else if (qLen > 0) {
+            pill.className = 'pms-cloud-pill pending';
+            pill.textContent = `● Queue: ${qLen}`;
+          } else {
+            pill.className = 'pms-cloud-pill synced';
+            pill.textContent = '✓ Cloud Synced';
+          }
+        }
+      }
+
+      if (strip) {
+        const list = Object.values(_pmsPendingOtpMap).filter(r => r.otpExpiresAtMs > Date.now());
+        if (!list.length) {
+          strip.classList.remove('active');
+          strip.innerHTML = '';
+        } else {
+          strip.classList.add('active');
+          strip.innerHTML = list.map(r => {
+            const jsName = esc(JSON.stringify(r.name));
+            return `
+              <div class="pms-otp-alert-card" onclick="openCustomerDetailModal(${jsName})">
+                <div style="min-width:0;">
+                  <div style="font-size:11px;font-weight:900;color:#92400E;">🔐 PMS Card Verify Code</div>
+                  <div style="font-size:12.5px;font-weight:900;color:#0F172A;">${esc(r.name)}</div>
+                </div>
+                ${getPmsOtpBadgeHtml(r.name)}
+              </div>`;
+          }).join('');
+        }
+      }
+    }
+
+    function openPmsCardCloudSettings() {
+      openModal('settingsModal');
+      openSettingsSection('pmscard');
+    }
+
+    function refreshPmsCardSettingsUI() {
+      const cfg = getSavedPmsFirebaseConfig();
+      const qLen = getPmsSyncQueue().length;
+      const subMenu = document.getElementById('setMenuSubPmsCard');
+      if (subMenu) {
+        if (!cfg) subMenu.textContent = 'Not configured • Separate Spark DB';
+        else if (_pmsFbUser) subMenu.textContent = `Connected: ${cfg.projectId}${qLen ? ` • Queue: ${qLen}` : ''}`;
+        else subMenu.textContent = `Config saved (${cfg.projectId}) • Sign in`;
+      }
+      const cfgPill = document.getElementById('pmsCfgStatePill');
+      const cfgSum = document.getElementById('pmsFbConfigSummary');
+      const cfgInp = document.getElementById('pmsFbConfigInput');
+      if (cfgPill) {
+        cfgPill.className = `pms-cloud-pill ${cfg ? 'synced' : 'offline'}`;
+        cfgPill.textContent = cfg ? 'Saved' : 'Not Saved';
+      }
+      if (cfgSum) cfgSum.textContent = cfg ? `Project: ${cfg.projectId} • Auth: ${cfg.authDomain}` : '';
+      if (cfgInp && cfg && !cfgInp.value) cfgInp.value = JSON.stringify(cfg, null, 2);
+
+      const authPill = document.getElementById('pmsAuthStatePill');
+      const loginForm = document.getElementById('pmsAuthLoginForm');
+      const signedRow = document.getElementById('pmsAuthSignedInRow');
+      const emailTxt = document.getElementById('pmsAuthEmailText');
+      if (authPill) {
+        authPill.className = `pms-cloud-pill ${_pmsFbUser ? 'synced' : 'offline'}`;
+        authPill.textContent = _pmsFbUser ? 'Signed In' : 'Signed Out';
+      }
+      if (loginForm) loginForm.style.display = _pmsFbUser ? 'none' : 'flex';
+      if (signedRow) signedRow.style.display = _pmsFbUser ? 'flex' : 'none';
+      if (emailTxt) emailTxt.textContent = (_pmsFbUser && _pmsFbUser.email) ? _pmsFbUser.email : '—';
+
+      const qPill = document.getElementById('pmsQueueStatePill');
+      if (qPill) {
+        qPill.className = `pms-cloud-pill ${qLen > 0 ? 'pending' : 'synced'}`;
+        qPill.textContent = `Queue: ${qLen}`;
+      }
+      const statsEl = document.getElementById('pmsSyncStatsText');
+      if (statsEl) {
+        const custCnt = new Set((state.chits || []).map(c => normalizeUpper(c.name)).filter(Boolean)).size;
+        statsEl.textContent = `${custCnt} local customer(s) • ${(state.chits || []).length} chit(s) • Queue: ${qLen} pending`;
+      }
+    }
+
+    function initPmsCardCloudSync() {
+      refreshPmsCardSettingsUI();
+      renderPmsCardHomeIndicators();
+      if (getSavedPmsFirebaseConfig()) {
+        ensurePmsFirebaseReady();
+      }
+      window.addEventListener('online', () => {
+        if (getSavedPmsFirebaseConfig()) {
+          ensurePmsFirebaseReady().then(() => {
+            if (_pmsFbUser) flushPmsSyncQueue({ manual: false });
+          });
+        }
+        renderPmsCardHomeIndicators();
+      });
+      window.addEventListener('offline', () => {
+        renderPmsCardHomeIndicators();
+      });
+    }
+
+    // INIT (runs after all v1.4 and PMS Card Cloud Sync declarations are initialized)
+    attachINRInputFormatters();
+    loadState();
+    populateMonthSelects();
+    renderAll();
+    mediaVaultEnsureReady();
+    renderConnectionPills();
+    checkGiftManagerConnection({ silent: true });
+    if (typeof initPmsCardCloudSync === 'function') initPmsCardCloudSync();
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && location.protocol === 'https:') {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    if (!isLiveAutoUpdateActive()) {
+      setTimeout(() => checkAppUpdate({ silent: true }), 2500);
+    }
+    window.addEventListener('online', () => checkGiftManagerConnection({ silent: true }));
+    window.addEventListener('offline', () => {
+      giftManagerConnected = false;
+      renderConnectionPills();
+      updateSyncSettingsStatus();
+    });
+    window.addEventListener('focus', syncCurrentMonthIfRolledOver);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') syncCurrentMonthIfRolledOver();
+    });
+    if (state.settings && state.settings.pin && state.settings.pin.length === 4) {
+      document.getElementById('pinOverlay').classList.add('open');
     }
 
   </script>

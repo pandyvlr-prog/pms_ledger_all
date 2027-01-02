@@ -1,0 +1,115 @@
+rules_version = '2';
+
+// PMS Ledger — Dedicated Firebase Firestore (Spark Free Plan) Security Rules
+// Paste/deploy into your dedicated PMS Card & PMS Ledger Firebase project.
+// IMPORTANT: Update ADMIN_EMAIL below if you sign in with a different Email/Password account.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      // Single Admin Email/Password authentication only (no customer Gmail login).
+      // Tip: After verifying your admin email in Firebase Auth, add:
+      //   && request.auth.token.email_verified == true
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email == 'pandyvlr@gmail.com';
+    }
+
+    function isValidTokenId(token) {
+      return token is string && token.size() >= 24 && token.size() <= 128;
+    }
+
+    function isValidPhone10(phone) {
+      return phone is string && phone.matches('^[0-9]{10}$');
+    }
+
+    function isActiveCardLink(linkToken) {
+      let path = /databases/$(database)/documents/card_links/$(linkToken);
+      return isValidTokenId(linkToken)
+        && exists(path)
+        && get(path).data.active == true
+        && get(path).data.linkExpiresAt is timestamp
+        && get(path).data.linkExpiresAt > request.time;
+    }
+
+    // ---------------------------------------------------------------------
+    // 1. Public Scheme Charts (12M & 20M reference payout tables)
+    //    Public read allowed so PMS Card can display official scheme charts.
+    //    Write restricted strictly to Admin.
+    // ---------------------------------------------------------------------
+    match /public_schemes/{schemeId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ---------------------------------------------------------------------
+    // 2. Master Customer Cards (Admin source of truth + OTP state)
+    //    LIST and unauthenticated GET are strictly blocked so no customer
+    //    can browse, enumerate, or scrape other customers' records or OTPs.
+    // ---------------------------------------------------------------------
+    match /customer_cards/{customerId} {
+      allow get, list, create, update, delete: if isAdmin();
+    }
+
+    // ---------------------------------------------------------------------
+    // 3. 1-Hour Pairing Link Lookups (card_links/{linkToken})
+    //    No list access for customers. Single-document GET allowed ONLY with
+    //    an exact unguessable >=24-char token while active and unexpired.
+    //    Plaintext otpCode is NEVER stored on this document.
+    // ---------------------------------------------------------------------
+    match /card_links/{linkToken} {
+      allow list: if isAdmin();
+      allow get: if isAdmin() || (
+        isValidTokenId(linkToken)
+        && resource != null
+        && resource.data.active == true
+        && resource.data.linkExpiresAt is timestamp
+        && resource.data.linkExpiresAt > request.time
+      );
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ---------------------------------------------------------------------
+    // 4. Paired Device Lookups (device_links/{deviceToken})
+    //    Serves read-only passbook snapshot to a paired phone until Admin
+    //    taps Reset Device (which sets active = false / deletes the doc).
+    // ---------------------------------------------------------------------
+    match /device_links/{deviceToken} {
+      allow list: if isAdmin();
+      allow get: if isAdmin() || (
+        isValidTokenId(deviceToken)
+        && resource != null
+        && resource.data.active == true
+      );
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ---------------------------------------------------------------------
+    // 5. Pairing OTP Trigger Requests (otp_requests/{linkToken})
+    //    When a customer enters their 10-digit mobile number on PMS Card,
+    //    it creates a pending trigger doc watched in real time by Admin.
+    //    Admin generates/shows the live 6-digit Verify Code (5-min expiry)
+    //    inside PMS Ledger only.
+    // ---------------------------------------------------------------------
+    match /otp_requests/{linkToken} {
+      allow get, list, update, delete: if isAdmin();
+      allow create: if isActiveCardLink(linkToken)
+        && request.resource.data.keys().hasOnly([
+          'linkToken', 'phone', 'status', 'createdAt', 'deviceHint'
+        ])
+        && request.resource.data.linkToken == linkToken
+        && isValidPhone10(request.resource.data.phone)
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt <= request.time
+        && (!('deviceHint' in request.resource.data)
+            || (request.resource.data.deviceHint is string
+                && request.resource.data.deviceHint.size() <= 120));
+    }
+
+    // Deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
