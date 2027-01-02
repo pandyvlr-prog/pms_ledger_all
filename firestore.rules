@@ -1,8 +1,7 @@
 rules_version = '2';
 
 // PMS Ledger — Dedicated Firebase Firestore (Spark Free Plan) Security Rules
-// Paste/deploy into your dedicated PMS Card & PMS Ledger Firebase project.
-// IMPORTANT: Update ADMIN_EMAIL below if you sign in with a different Email/Password account.
+// Project: pmschit (used by PMS Ledger Admin + https://pmscard.vercel.app)
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -12,7 +11,7 @@ service cloud.firestore {
       //   && request.auth.token.email_verified == true
       return request.auth != null
         && request.auth.token.email != null
-        && request.auth.token.email == 'pandyvlr@gmail.com';
+        && request.auth.token.email.lower() == 'pandyvlr@gmail.com';
     }
 
     function isValidTokenId(token) {
@@ -23,13 +22,21 @@ service cloud.firestore {
       return phone is string && phone.matches('^[0-9]{10}$');
     }
 
+    function isUnexpiredCardLinkData(data) {
+      return data != null
+        && data.active == true
+        && (!('revoked' in data) || data.revoked == false)
+        && (
+          ('linkExpiresAt' in data && data.linkExpiresAt is timestamp && data.linkExpiresAt > request.time)
+          || ('expiresAt' in data && data.expiresAt is timestamp && data.expiresAt > request.time)
+        );
+    }
+
     function isActiveCardLink(linkToken) {
       let path = /databases/$(database)/documents/card_links/$(linkToken);
       return isValidTokenId(linkToken)
         && exists(path)
-        && get(path).data.active == true
-        && get(path).data.linkExpiresAt is timestamp
-        && get(path).data.linkExpiresAt > request.time;
+        && isUnexpiredCardLinkData(get(path).data);
     }
 
     // ---------------------------------------------------------------------
@@ -62,17 +69,16 @@ service cloud.firestore {
       allow get: if isAdmin() || (
         isValidTokenId(linkToken)
         && resource != null
-        && resource.data.active == true
-        && resource.data.linkExpiresAt is timestamp
-        && resource.data.linkExpiresAt > request.time
+        && isUnexpiredCardLinkData(resource.data)
       );
       allow create, update, delete: if isAdmin();
     }
 
     // ---------------------------------------------------------------------
     // 4. Paired Device Lookups (device_links/{deviceToken})
+    //    deviceToken is the SHA-256 hex digest of `${linkToken}:${otp}`.
     //    Serves read-only passbook snapshot to a paired phone until Admin
-    //    taps Reset Device (which sets active = false / deletes the doc).
+    //    taps Reset Device (which sets active = false and revoked = true).
     // ---------------------------------------------------------------------
     match /device_links/{deviceToken} {
       allow list: if isAdmin();
@@ -80,6 +86,7 @@ service cloud.firestore {
         isValidTokenId(deviceToken)
         && resource != null
         && resource.data.active == true
+        && (!('revoked' in resource.data) || resource.data.revoked == false)
       );
       allow create, update, delete: if isAdmin();
     }
@@ -88,23 +95,33 @@ service cloud.firestore {
     // 5. Pairing OTP Trigger Requests (otp_requests/{linkToken})
     //    When a customer enters their 10-digit mobile number on PMS Card,
     //    it creates a pending trigger doc watched in real time by Admin.
-    //    Admin generates/shows the live 6-digit Verify Code (5-min expiry)
-    //    inside PMS Ledger only.
+    //    Admin generates a 6-digit OTP (5-min expiry), derives the SHA-256
+    //    device token, writes device_links/{derivedToken}, and displays the
+    //    live OTP inside PMS Ledger only.
     // ---------------------------------------------------------------------
     match /otp_requests/{linkToken} {
       allow get, list, update, delete: if isAdmin();
       allow create: if isActiveCardLink(linkToken)
         && request.resource.data.keys().hasOnly([
-          'linkToken', 'phone', 'status', 'createdAt', 'deviceHint'
+          'linkToken', 'phone', 'status', 'createdAt', 'requestedAt', 'deviceHint', 'userAgent'
         ])
-        && request.resource.data.linkToken == linkToken
+        && (!('linkToken' in request.resource.data) || request.resource.data.linkToken == linkToken)
         && isValidPhone10(request.resource.data.phone)
         && request.resource.data.status == 'pending'
-        && request.resource.data.createdAt is timestamp
-        && request.resource.data.createdAt <= request.time
+        && (
+          ('createdAt' in request.resource.data
+            && request.resource.data.createdAt is timestamp
+            && request.resource.data.createdAt <= request.time)
+          || ('requestedAt' in request.resource.data
+            && request.resource.data.requestedAt is timestamp
+            && request.resource.data.requestedAt <= request.time)
+        )
         && (!('deviceHint' in request.resource.data)
             || (request.resource.data.deviceHint is string
-                && request.resource.data.deviceHint.size() <= 120));
+                && request.resource.data.deviceHint.size() <= 160))
+        && (!('userAgent' in request.resource.data)
+            || (request.resource.data.userAgent is string
+                && request.resource.data.userAgent.size() <= 240));
     }
 
     // Deny everything else by default
